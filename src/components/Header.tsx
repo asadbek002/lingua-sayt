@@ -158,12 +158,12 @@ export default function Header() {
             >
               <Send className="w-[18px] h-[18px]" />
             </a>
-            <a
-              href={anchor("application")}
+            <Link
+              href="/buyurtma"
               className="hidden md:inline-flex items-center h-10 px-5 bg-[#c41e3a] text-white text-[15px] font-semibold rounded-lg hover:bg-[#a01830] transition-colors shadow-sm whitespace-nowrap"
             >
-              {t.nav.apply}
-            </a>
+              {t.nav.order}
+            </Link>
             <button
               className="xl:hidden flex w-10 h-10 items-center justify-center text-gray-700 rounded-lg hover:bg-gray-50"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -191,9 +191,16 @@ export default function Header() {
               </a>
             ))}
             <div className="pt-6 grid gap-3">
+              <Link
+                href="/buyurtma"
+                className="flex items-center justify-center h-12 bg-[#c41e3a] text-white text-base font-semibold rounded-xl"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t.nav.order}
+              </Link>
               <a
                 href={anchor("application")}
-                className="flex items-center justify-center h-12 bg-[#c41e3a] text-white text-base font-semibold rounded-xl"
+                className="flex items-center justify-center h-12 text-[#c41e3a] text-base font-semibold border-2 border-[#c41e3a] rounded-xl"
                 onClick={() => setMenuOpen(false)}
               >
                 {t.nav.apply}

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { priceList } from "@/data/priceList";
-import { Clock, AlertCircle } from "lucide-react";
+import Link from "next/link";
+import { priceList, orderableItems } from "@/data/priceList";
+import { Clock, AlertCircle, ArrowRight } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import type { Locale } from "@/i18n/config";
 
@@ -13,6 +14,7 @@ export default function PriceList() {
   const { t, locale } = useLocale();
   const l = locale as Locale;
 
+  const orderable = new Set(orderableItems.map((i) => i.id));
   const categories = [...new Map(priceList.map((item) => [item.category[l], item.category[l]])).keys()];
 
   return (
@@ -99,9 +101,20 @@ export default function PriceList() {
                       </div>
                     )}
 
-                    <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-500 mt-3 pt-3 border-t border-gray-100">
-                      <Clock className="w-3.5 h-3.5 flex-shrink-0" />
-                      <span>{item.duration[l]}</span>
+                    <div
+                      className={`${activeTab === "regular" && orderable.has(item.id) ? "flex" : "hidden sm:flex"} items-center gap-1.5 text-xs text-gray-500 mt-3 sm:pt-3 sm:border-t sm:border-gray-100`}
+                    >
+                      <Clock className="hidden sm:block w-3.5 h-3.5 flex-shrink-0" />
+                      <span className="hidden sm:inline">{item.duration[l]}</span>
+                      {activeTab === "regular" && orderable.has(item.id) && (
+                        <Link
+                          href={`/buyurtma?item=${item.id}`}
+                          className="ml-auto inline-flex items-center gap-1 font-semibold text-[#c41e3a] hover:underline"
+                        >
+                          {t.prices.orderBtn}
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -118,12 +131,20 @@ export default function PriceList() {
 
         <div className="mt-8 text-center">
           <p className="text-gray-500 text-sm mb-4">{t.prices.exactPrice}</p>
-          <a
-            href="#application"
-            className="inline-flex items-center justify-center w-full sm:w-auto h-12 px-8 bg-[#c41e3a] text-white font-semibold rounded-xl hover:bg-[#a01830] transition-colors shadow-md"
-          >
-            {t.prices.askPriceBtn}
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              href="/buyurtma"
+              className="inline-flex items-center justify-center w-full sm:w-auto h-12 px-8 bg-[#c41e3a] text-white font-semibold rounded-xl hover:bg-[#a01830] transition-colors shadow-md"
+            >
+              {t.prices.orderOnline}
+            </Link>
+            <a
+              href="#application"
+              className="inline-flex items-center justify-center w-full sm:w-auto h-12 px-8 border-2 border-[#c41e3a] text-[#c41e3a] font-semibold rounded-xl hover:bg-red-50 transition-colors"
+            >
+              {t.prices.askPriceBtn}
+            </a>
+          </div>
         </div>
       </div>
     </section>

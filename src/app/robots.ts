@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://linguatranslation.uz";
 
-const DISALLOW = ["/admin", "/api/admin", "/api/files"];
+const DISALLOW = ["/admin", "/api/admin", "/api/files", "/api/payments", "/pay"];
 
 // Search and AI assistants that may read and cite the public pages. Listed explicitly so the
 // intent is clear; everything outside DISALLOW stays open for every other crawler too.

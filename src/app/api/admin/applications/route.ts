@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ApplicationStatus, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/serverAuth";
+import { invoicePayUrl } from "@/lib/payments/invoices";
 
 export async function GET(req: NextRequest) {
   const denied = requireAdmin(req);
@@ -32,6 +33,7 @@ export async function GET(req: NextRequest) {
         orderBy: { createdAt: "desc" },
         skip: (page - 1) * limit,
         take: limit,
+        include: { invoices: { orderBy: { createdAt: "desc" } } },
       }),
       prisma.application.count({ where }),
       prisma.application.groupBy({ by: ["status"], _count: { _all: true } }),
@@ -40,7 +42,12 @@ export async function GET(req: NextRequest) {
     const counts: Record<string, number> = {};
     for (const g of grouped) counts[g.status] = g._count._all;
 
-    return NextResponse.json({ applications, total, page, limit, counts });
+    const withLinks = applications.map((app) => ({
+      ...app,
+      invoices: app.invoices.map((inv) => ({ ...inv, payUrl: invoicePayUrl(inv) })),
+    }));
+
+    return NextResponse.json({ applications: withLinks, total, page, limit, counts });
   } catch (err) {
     console.error("[API/admin/applications] DB error:", err);
     return NextResponse.json(

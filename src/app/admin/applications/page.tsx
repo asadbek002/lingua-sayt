@@ -5,6 +5,7 @@ import { RefreshCw, Download, MessageSquare, Loader2, Search, ChevronLeft, Chevr
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { adminHeaders, openAdminFile } from "@/lib/adminAuth";
 import AdminNav from "@/components/AdminNav";
+import ApplicationInvoices, { type AdminInvoice } from "@/components/admin/ApplicationInvoices";
 
 interface Application {
   id: string;
@@ -24,6 +25,7 @@ interface Application {
   kakaoNotificationStatus: string;
   whatsappNotificationStatus: string;
   createdAt: string;
+  invoices: AdminInvoice[];
 }
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
@@ -339,6 +341,14 @@ export default function AdminApplicationsPage() {
                       </button>
                     )}
                   </div>
+
+                  <ApplicationInvoices
+                    applicationId={app.id}
+                    clientName={app.fullName}
+                    invoices={app.invoices ?? []}
+                    password={password}
+                    onChange={reload}
+                  />
                 </div>
               ))}
             </div>

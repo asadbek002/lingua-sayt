@@ -10,7 +10,7 @@ export type SelectOption = { value: string; label: string };
 export type TranslationSchema = {
   nav: {
     home: string; services: string; prices: string; languages: string;
-    process: string; benefits: string; contacts: string; blog: string; apply: string; telegram: string;
+    process: string; benefits: string; contacts: string; blog: string; apply: string; telegram: string; order: string;
   };
   blog: {
     badge: string; title: string; subtitle: string; empty: string;
@@ -35,7 +35,7 @@ export type TranslationSchema = {
     badge: string; title: string; subtitle: string;
     regularClients: string; partners: string;
     price: string; secondCopy: string; duration: string; tbd: string;
-    note: string; exactPrice: string; askPriceBtn: string;
+    note: string; exactPrice: string; askPriceBtn: string; orderBtn: string; orderOnline: string;
     categoryLabels: { tarjima: string; additional: string };
   };
   form: {
@@ -97,7 +97,7 @@ const ru: TranslationSchema = {
   nav: {
     home: "Главная", services: "Услуги", prices: "Цены", languages: "Языки",
     process: "Как мы работаем", benefits: "Почему мы", blog: "Блог", contacts: "Контакты",
-    apply: "Оставить заявку", telegram: "Telegram",
+    apply: "Оставить заявку", telegram: "Telegram", order: "Заказать онлайн",
   },
   blog: {
     badge: "Блог", title: "Полезные статьи о переводе",
@@ -147,7 +147,7 @@ const ru: TranslationSchema = {
     price: "Цена", secondCopy: "2 экземпляра", duration: "Срок готовности", tbd: "Уточняется",
     note: "Примечание: сроки готовности документов для апостиля могут изменяться в зависимости от работы министерств и государственных органов.",
     exactPrice: "Точная стоимость зависит от объёма и сложности документа",
-    askPriceBtn: "Узнать точную цену",
+    askPriceBtn: "Узнать точную цену", orderBtn: "Заказать", orderOnline: "Заказать и оплатить онлайн",
     categoryLabels: { tarjima: "Перевод", additional: "Дополнительные услуги" },
   },
   form: {
@@ -277,7 +277,7 @@ const uz: TranslationSchema = {
   nav: {
     home: "Bosh sahifa", services: "Xizmatlar", prices: "Narxlar", languages: "Tillar",
     process: "Ish jarayoni", benefits: "Afzalliklar", blog: "Blog", contacts: "Aloqa",
-    apply: "Ariza qoldirish", telegram: "Telegram",
+    apply: "Ariza qoldirish", telegram: "Telegram", order: "Onlayn buyurtma",
   },
   blog: {
     badge: "Blog", title: "Tarjima haqida foydali maqolalar",
@@ -327,7 +327,7 @@ const uz: TranslationSchema = {
     price: "Narx", secondCopy: "2 nusxa", duration: "Tayyor bo'lish muddati", tbd: "Aniqlanadi",
     note: "Eslatma: Apostil qilinadigan hujjatlar tayyor bo'lish muddati vazirliklar ish faoliyatiga qarab o'zgarishi mumkin.",
     exactPrice: "Aniq narx hujjat hajmi va murakkabligiga qarab belgilanadi",
-    askPriceBtn: "Aniq narxni bilish",
+    askPriceBtn: "Aniq narxni bilish", orderBtn: "Buyurtma berish", orderOnline: "Buyurtma berish va onlayn to'lash",
     categoryLabels: { tarjima: "Tarjima", additional: "Qo'shimcha xizmatlar" },
   },
   form: {
@@ -457,7 +457,7 @@ const en: TranslationSchema = {
   nav: {
     home: "Home", services: "Services", prices: "Prices", languages: "Languages",
     process: "How We Work", benefits: "Why Choose Us", blog: "Blog", contacts: "Contacts",
-    apply: "Submit Request", telegram: "Telegram",
+    apply: "Submit Request", telegram: "Telegram", order: "Order online",
   },
   blog: {
     badge: "Blog", title: "Useful articles about translation",
@@ -507,7 +507,7 @@ const en: TranslationSchema = {
     price: "Price", secondCopy: "2 copies", duration: "Processing Time", tbd: "To be clarified",
     note: "Note: The processing time for apostilled documents may vary depending on the work schedule of ministries and government authorities.",
     exactPrice: "Exact price depends on the volume and complexity of the document",
-    askPriceBtn: "Get Exact Price",
+    askPriceBtn: "Get Exact Price", orderBtn: "Order", orderOnline: "Order and pay online",
     categoryLabels: { tarjima: "Translation", additional: "Additional Services" },
   },
   form: {
