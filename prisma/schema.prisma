@@ -39,6 +39,58 @@ model Application {
   whatsappNotificationStatus String            @default("PENDING")
   createdAt                  DateTime          @default(now())
   updatedAt                  DateTime          @updatedAt
+  invoices                   Invoice[]
+}
+
+enum InvoiceStatus {
+  PENDING
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+// A payment request for an application: the admin sets the amount, the client pays it via Payme or Click
+// on /pay/<token>. `number` is the order id the payment systems see (Payme account.order_id, Click merchant_trans_id).
+model Invoice {
+  id            String               @id @default(cuid())
+  number        Int                  @unique @default(autoincrement())
+  token         String               @unique
+  applicationId String
+  amount        Int // UZS (so'm), whole
+  description   String?
+  status        InvoiceStatus        @default(PENDING)
+  paidVia       String?
+  paidAt        DateTime?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  application   Application          @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  transactions  PaymentTransaction[]
+
+  @@index([applicationId])
+}
+
+// One transaction as Payme or Click reports it. `state` follows Payme's codes for both providers:
+// 1 created/prepared, 2 performed/completed, -1 cancelled before payment, -2 cancelled after payment (refund).
+// Times are Unix milliseconds, as Payme expects them back.
+model PaymentTransaction {
+  id           String    @id @default(cuid())
+  seq          Int       @unique @default(autoincrement()) // Click merchant_prepare_id / merchant_confirm_id
+  provider     String // PAYME | CLICK
+  externalId   String
+  invoiceId    String
+  amount       Int // tiyin
+  state        Int
+  reason       Int?
+  providerTime BigInt? // Payme: the "time" of CreateTransaction
+  createTime   BigInt
+  performTime  BigInt?
+  cancelTime   BigInt?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  invoice      Invoice   @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+
+  @@unique([provider, externalId])
+  @@index([invoiceId])
 }
 
 model SeoTask {

@@ -51,3 +51,41 @@ Schedule (server crontab, `Asia/Tashkent`): 2 articles and 3 rounds of Google Bu
 0 11 * * 1,3,6 curl -s -X POST -H "x-agent-secret: $AGENT_CRON_SECRET" "http://127.0.0.1:3001/api/agent/run?job=gbp"
 0 10 * * 4     curl -s -X POST -H "x-agent-secret: $AGENT_CRON_SECRET" "http://127.0.0.1:3001/api/agent/run?job=reel"
 ```
+
+## Online payments (Payme, Click)
+
+Clients pay directly to the company account through Payme and Click; there is no intermediary.
+
+How it works:
+
+1. In `/admin/applications` the admin clicks **Выставить счёт (Payme / Click)** on an application and enters the amount.
+   A link `https://<site>/pay/<token>` is created and a ready message for the client (uz + ru) is copied to the clipboard.
+2. The client opens the link, sees the amount and pays with the Payme or Click button.
+3. Payme / Click call the site; the invoice becomes **Оплачен** and the staff chat (`TELEGRAM_ADMIN_CHAT_IDS`) gets a notice.
+   A refund made in the Payme cabinet marks the invoice **Возврат**. An unpaid invoice can be cancelled from the admin panel.
+
+Setup in the payment cabinets (the company signs the contract with each provider itself):
+
+- **Payme Business** (cashbox): endpoint URL `https://<site>/api/payments/payme`; account field name **`order_id`**.
+  Test first with the test key and `PAYME_CHECKOUT_URL=https://test.paycom.uz` in the Payme sandbox, then switch to the
+  production key and remove `PAYME_CHECKOUT_URL`.
+- **Click merchant cabinet** (service): Prepare URL and Complete URL are both `https://<site>/api/payments/click`.
+
+Environment (`.env`):
+
+```
+PAYME_MERCHANT_ID=<cashbox id>
+PAYME_KEY=<cashbox key>                 # test key while testing in the sandbox
+# PAYME_CHECKOUT_URL=https://test.paycom.uz   # sandbox only
+# Fiscal receipt data (required if the cashbox has fiscalization on): IKPU code and package code from tasnif.soliq.uz
+PAYME_IKPU_CODE=
+PAYME_PACKAGE_CODE=
+PAYME_VAT_PERCENT=0
+
+CLICK_SERVICE_ID=<service id>
+CLICK_MERCHANT_ID=<merchant id>
+CLICK_SECRET_KEY=<secret key>
+```
+
+`NEXT_PUBLIC_SITE_URL` must be the public https address: it is used in the payment links and return URLs.
+Run `npx prisma migrate deploy` after updating (adds the `Invoice` and `PaymentTransaction` tables).
