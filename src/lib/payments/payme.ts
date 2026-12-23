@@ -30,6 +30,8 @@ const E = {
     new PaymeError(-31051, { ru: "Счёт уже оплачен или отменён", uz: "Hisob to'langan yoki bekor qilingan", en: "Order is already paid or cancelled" }, "order_id"),
   orderBusy: () =>
     new PaymeError(-31052, { ru: "Счёт ожидает оплаты другой транзакцией", uz: "Hisob boshqa tranzaksiya bilan to'lanmoqda", en: "Order is awaiting another transaction" }, "order_id"),
+  orderCompleted: () =>
+    new PaymeError(-31007, { ru: "Заказ выполнен, отмена невозможна", uz: "Buyurtma bajarilgan, bekor qilib bo'lmaydi", en: "Order is completed and cannot be cancelled" }),
   txNotFound: () => new PaymeError(-31003, { ru: "Транзакция не найдена", uz: "Tranzaksiya topilmadi", en: "Transaction not found" }),
   cannotPerform: () =>
     new PaymeError(-31008, { ru: "Невозможно выполнить операцию", uz: "Amalni bajarib bo'lmaydi", en: "Unable to perform operation" }),
@@ -202,6 +204,13 @@ async function cancelTransaction(params: Params) {
     return { transaction: cancelled.id, cancel_time: n(cancelled.cancelTime), state: -1 };
   }
   if (tx.state === 2) {
+    // A translation already handed over to the client cannot be refunded through Payme
+    const invoice = await prisma.invoice.findUnique({
+      where: { id: tx.invoiceId },
+      select: { application: { select: { status: true } } },
+    });
+    if (invoice?.application.status === "COMPLETED") throw E.orderCompleted();
+
     // Payme returned the money to the client: the invoice is no longer paid
     const cancelled = await prisma.$transaction(async (db) => {
       await db.invoice.update({ where: { id: tx.invoiceId }, data: { status: "REFUNDED" } });
