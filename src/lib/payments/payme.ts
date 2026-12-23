@@ -28,9 +28,9 @@ const E = {
     new PaymeError(-31050, { ru: "Счёт не найден", uz: "Hisob topilmadi", en: "Order not found" }, "order_id"),
   orderUnavailable: () =>
     new PaymeError(-31051, { ru: "Счёт уже оплачен или отменён", uz: "Hisob to'langan yoki bekor qilingan", en: "Order is already paid or cancelled" }, "order_id"),
-  // The sandbox expects -31008 when a second transaction is created for an order that is already awaiting payment
+  // An order held by another open Payme transaction ("payment in progress" in the sandbox): -31050…-31099
   orderBusy: () =>
-    new PaymeError(-31008, { ru: "Счёт ожидает оплаты другой транзакцией", uz: "Hisob boshqa tranzaksiya bilan to'lanmoqda", en: "Order is awaiting another transaction" }),
+    new PaymeError(-31052, { ru: "Счёт ожидает оплаты другой транзакцией", uz: "Hisob boshqa tranzaksiya bilan to'lanmoqda", en: "Order is awaiting another transaction" }, "order_id"),
   orderCompleted: () =>
     new PaymeError(-31007, { ru: "Заказ выполнен, отмена невозможна", uz: "Buyurtma bajarilgan, bekor qilib bo'lmaydi", en: "Order is completed and cannot be cancelled" }),
   txNotFound: () => new PaymeError(-31003, { ru: "Транзакция не найдена", uz: "Tranzaksiya topilmadi", en: "Transaction not found" }),
@@ -118,6 +118,13 @@ const isExpired = (tx: PaymentTransaction) => Date.now() - Number(tx.createTime)
 
 async function checkPerformTransaction(params: Params) {
   const invoice = await checkPerform(params);
+  const active = await prisma.paymentTransaction.findFirst({
+    where: { invoiceId: invoice.id, provider: "PAYME", state: 1 },
+  });
+  if (active) {
+    if (!isExpired(active)) throw E.orderBusy();
+    await cancelForTimeout(active);
+  }
   const detail = fiscalDetail(invoice);
   return { allow: true, ...(detail ? { detail } : {}) };
 }
