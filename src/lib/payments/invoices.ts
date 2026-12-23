@@ -1,4 +1,5 @@
 import { randomBytes } from "crypto";
+import { after } from "next/server";
 import type { Invoice, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { sendTelegramText } from "@/lib/services/telegramService";
@@ -62,8 +63,15 @@ export async function markInvoicePaid(
   return count === 1;
 }
 
-/** Tells the admin chats about a payment event; never throws (the payment system must get its answer). */
-export async function notifyPayment(invoiceId: string, event: "paid" | "refunded"): Promise<void> {
+/**
+ * Tells the admin chats about a payment event once the response has been sent, so a slow Telegram
+ * never delays Payme's or Click's answer; never throws.
+ */
+export function notifyPayment(invoiceId: string, event: "paid" | "refunded"): void {
+  after(() => sendPaymentNotice(invoiceId, event));
+}
+
+async function sendPaymentNotice(invoiceId: string, event: "paid" | "refunded"): Promise<void> {
   try {
     const invoice = await prisma.invoice.findUnique({
       where: { id: invoiceId },

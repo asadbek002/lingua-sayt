@@ -137,6 +137,6 @@ async function complete(invoice: InvoiceRow, clickTransId: string, prepareId: nu
     const current = await prisma.invoice.findUnique({ where: { id: invoice.id }, select: { status: true } });
     return reply(current?.status === "PAID" ? ERR.alreadyPaid : ERR.cancelled);
   }
-  await notifyPayment(invoice.id, "paid");
+  notifyPayment(invoice.id, "paid");
   return reply(ERR.ok, { merchant_confirm_id: tx.seq });
 }

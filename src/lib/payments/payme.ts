@@ -189,7 +189,7 @@ async function performTransaction(params: Params) {
       data: { state: 2, performTime: BigInt(Date.now()) },
     });
   });
-  await notifyPayment(tx.invoiceId, "paid");
+  notifyPayment(tx.invoiceId, "paid");
   return { transaction: performed.id, perform_time: n(performed.performTime), state: 2 };
 }
 
@@ -220,7 +220,7 @@ async function cancelTransaction(params: Params) {
         data: { state: -2, reason, cancelTime: BigInt(Date.now()) },
       });
     });
-    await notifyPayment(tx.invoiceId, "refunded");
+    notifyPayment(tx.invoiceId, "refunded");
     return { transaction: cancelled.id, cancel_time: n(cancelled.cancelTime), state: -2 };
   }
   return { transaction: tx.id, cancel_time: n(tx.cancelTime), state: tx.state };
