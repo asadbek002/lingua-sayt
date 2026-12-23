@@ -16,10 +16,29 @@ function parseTarget(target: string): { chatId: string; threadId?: string } {
 
 const TG_API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 
+const RETRY_DELAYS_MS = [1000, 3000, 8000];
+
+/**
+ * POSTs to the Bot API, trying again after a network failure ("fetch failed": the connection to Telegram
+ * dropped or timed out). A reply from Telegram, even a refusal, is returned at once and never retried.
+ */
+async function tgFetch(method: string, init: () => RequestInit): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetch(`${TG_API}/${method}`, { ...init(), signal: AbortSignal.timeout(15_000) });
+    } catch (err) {
+      const cause = err instanceof Error && err.cause instanceof Error ? err.cause.message : String(err);
+      if (attempt >= RETRY_DELAYS_MS.length) throw new Error(`${method} failed after ${attempt + 1} attempts: ${cause}`);
+      console.warn(`[TelegramService] ${method} attempt ${attempt + 1} failed (${cause}), retrying`);
+      await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
+    }
+  }
+}
+
 async function sendMessage(target: string, text: string): Promise<boolean> {
   const { chatId, threadId } = parseTarget(target);
   try {
-    const res = await fetch(`${TG_API}/sendMessage`, {
+    const res = await tgFetch("sendMessage", () => ({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -28,7 +47,7 @@ async function sendMessage(target: string, text: string): Promise<boolean> {
         parse_mode: "HTML",
         ...(threadId ? { message_thread_id: Number(threadId) } : {}),
       }),
-    });
+    }));
     const data = await res.json();
     // Telegram explains refusals ("chat not found", "message thread not found", ...): keep that in the logs
     if (data.ok !== true) console.error(`[TelegramService] sendMessage to ${target} refused: ${data.description ?? res.status}`);
@@ -42,16 +61,13 @@ async function sendMessage(target: string, text: string): Promise<boolean> {
 async function sendDocument(target: string, fileBuffer: Buffer, filename: string): Promise<boolean> {
   const { chatId, threadId } = parseTarget(target);
   try {
-    const formData = new FormData();
-    formData.append("chat_id", chatId);
-    if (threadId) formData.append("message_thread_id", threadId);
-    const uint8 = new Uint8Array(fileBuffer);
-    const blob = new Blob([uint8]);
-    formData.append("document", blob, filename);
-
-    const res = await fetch(`${TG_API}/sendDocument`, {
-      method: "POST",
-      body: formData,
+    const res = await tgFetch("sendDocument", () => {
+      // A fresh body for every attempt: a FormData stream cannot be sent twice
+      const formData = new FormData();
+      formData.append("chat_id", chatId);
+      if (threadId) formData.append("message_thread_id", threadId);
+      formData.append("document", new Blob([new Uint8Array(fileBuffer)]), filename);
+      return { method: "POST", body: formData };
     });
     const data = await res.json();
     if (data.ok !== true) console.error(`[TelegramService] sendDocument to ${target} refused: ${data.description ?? res.status}`);
