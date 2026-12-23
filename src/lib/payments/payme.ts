@@ -28,8 +28,9 @@ const E = {
     new PaymeError(-31050, { ru: "Счёт не найден", uz: "Hisob topilmadi", en: "Order not found" }, "order_id"),
   orderUnavailable: () =>
     new PaymeError(-31051, { ru: "Счёт уже оплачен или отменён", uz: "Hisob to'langan yoki bekor qilingan", en: "Order is already paid or cancelled" }, "order_id"),
+  // The sandbox expects -31008 when a second transaction is created for an order that is already awaiting payment
   orderBusy: () =>
-    new PaymeError(-31052, { ru: "Счёт ожидает оплаты другой транзакцией", uz: "Hisob boshqa tranzaksiya bilan to'lanmoqda", en: "Order is awaiting another transaction" }, "order_id"),
+    new PaymeError(-31008, { ru: "Счёт ожидает оплаты другой транзакцией", uz: "Hisob boshqa tranzaksiya bilan to'lanmoqda", en: "Order is awaiting another transaction" }),
   orderCompleted: () =>
     new PaymeError(-31007, { ru: "Заказ выполнен, отмена невозможна", uz: "Buyurtma bajarilgan, bekor qilib bo'lmaydi", en: "Order is completed and cannot be cancelled" }),
   txNotFound: () => new PaymeError(-31003, { ru: "Транзакция не найдена", uz: "Tranzaksiya topilmadi", en: "Transaction not found" }),
