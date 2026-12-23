@@ -85,7 +85,7 @@ Environment (`.env`):
 
 ```
 PAYME_MERCHANT_ID=<cashbox id>
-PAYME_KEY=<cashbox key>                 # test key while testing in the sandbox
+PAYME_KEY='<cashbox key>'               # in single quotes (keys may contain # or %); test key while testing in the sandbox
 # PAYME_CHECKOUT_URL=https://test.paycom.uz   # sandbox only
 # Fiscal receipt data (required if the cashbox has fiscalization on): IKPU code and package code from tasnif.soliq.uz
 PAYME_IKPU_CODE=
@@ -98,4 +98,8 @@ CLICK_SECRET_KEY=<secret key>
 ```
 
 `NEXT_PUBLIC_SITE_URL` must be the public https address: it is used in the payment links and return URLs.
-Run `npx prisma migrate deploy` after updating (adds the `Invoice` and `PaymentTransaction` tables).
+Run `npx prisma migrate deploy` after updating (adds the `Invoice`, `PaymentTransaction` and `PaymentKey` tables).
+
+When Payme changes the cashbox key itself (its `ChangePassword` call), the new key is stored in the `PaymentKey` table
+and used instead of `PAYME_KEY`. Putting a different key into `.env` (e.g. switching from the test key to the production
+key) overrides the stored one again, so `.env` stays the way to set the key by hand.

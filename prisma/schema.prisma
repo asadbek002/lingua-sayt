@@ -73,8 +73,8 @@ model Invoice {
 // 1 created/prepared, 2 performed/completed, -1 cancelled before payment, -2 cancelled after payment (refund).
 // Times are Unix milliseconds, as Payme expects them back.
 model PaymentTransaction {
-  id           String    @id @default(cuid())
-  seq          Int       @unique @default(autoincrement()) // Click merchant_prepare_id / merchant_confirm_id
+  id           String   @id @default(cuid())
+  seq          Int      @unique @default(autoincrement()) // Click merchant_prepare_id / merchant_confirm_id
   provider     String // PAYME | CLICK
   externalId   String
   invoiceId    String
@@ -85,12 +85,21 @@ model PaymentTransaction {
   createTime   BigInt
   performTime  BigInt?
   cancelTime   BigInt?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  invoice      Invoice   @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  invoice      Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
 
   @@unique([provider, externalId])
   @@index([invoiceId])
+}
+
+// A payment system's merchant key changed by the system itself (Payme ChangePassword).
+// `basedOn` is the SHA-256 of the .env key it replaced: once .env holds another key, .env wins again.
+model PaymentKey {
+  provider  String   @id // PAYME
+  value     String
+  basedOn   String
+  updatedAt DateTime @updatedAt
 }
 
 model SeoTask {
@@ -105,16 +114,16 @@ model SeoTask {
 }
 
 model BlogPost {
-  id          String    @id @default(cuid())
-  title       String
-  slug        String    @unique
-  description String?
-  content     String
-  faq         Json?
-  status      String    @default("draft")
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  publishedAt DateTime?
+  id           String                @id @default(cuid())
+  title        String
+  slug         String                @unique
+  description  String?
+  content      String
+  faq          Json?
+  status       String                @default("draft")
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  publishedAt  DateTime?
   translations BlogPostTranslation[]
 }
 
