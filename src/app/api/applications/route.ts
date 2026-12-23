@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { applicationSchema } from "@/lib/validations/applicationSchema";
-import { storageService } from "@/lib/services/storageService";
 import { sendAllNotifications } from "@/lib/services/notificationService";
-import { validateFileType, validateFileSize, validateFileExtension, matchesMagicBytes } from "@/lib/utils/fileValidation";
+import { storeUploadedFile } from "@/lib/utils/uploadedFile";
 import { checkRateLimit } from "@/lib/utils/rateLimit";
 import { sanitizeFormData } from "@/lib/utils/sanitize";
 
@@ -44,41 +43,9 @@ export async function POST(req: NextRequest) {
 
     const sanitizedData = sanitizeFormData(validation.data);
 
-    let fileUrl: string | undefined;
-    let fileName: string | undefined;
-    let fileType: string | undefined;
-    let fileSize: number | undefined;
-    let fileBuffer: Buffer | undefined;
-
-    const file = formData.get("file") as File | null;
-    if (file && file.size > 0) {
-      if (!validateFileType(file.type) || !validateFileExtension(file.name)) {
-        return NextResponse.json(
-          { success: false, message: "Неподдерживаемый тип файла" },
-          { status: 400 }
-        );
-      }
-
-      if (!validateFileSize(file.size)) {
-        return NextResponse.json(
-          { success: false, message: "Файл слишком большой. Максимум 15 МБ." },
-          { status: 400 }
-        );
-      }
-
-      fileBuffer = Buffer.from(await file.arrayBuffer());
-      if (!matchesMagicBytes(fileBuffer, file.type)) {
-        return NextResponse.json(
-          { success: false, message: "Содержимое файла не соответствует его типу" },
-          { status: 400 }
-        );
-      }
-      const uploadResult = await storageService.uploadFile(fileBuffer, file.name, file.type);
-
-      fileUrl = uploadResult.fileUrl;
-      fileName = file.name;
-      fileType = file.type;
-      fileSize = file.size;
+    const stored = await storeUploadedFile(formData);
+    if (stored && "error" in stored) {
+      return NextResponse.json({ success: false, message: stored.error }, { status: 400 });
     }
 
     const application = await prisma.application.create({
@@ -88,17 +55,17 @@ export async function POST(req: NextRequest) {
         sourceLanguage: sanitizedData.sourceLanguage || null,
         targetLanguage: sanitizedData.targetLanguage || null,
         comment: sanitizedData.comment || null,
-        fileUrl: fileUrl || null,
-        fileName: fileName || null,
-        fileType: fileType || null,
-        fileSize: fileSize || null,
+        fileUrl: stored?.fileUrl ?? null,
+        fileName: stored?.fileName ?? null,
+        fileType: stored?.fileType ?? null,
+        fileSize: stored?.fileSize ?? null,
         source: "WEBSITE",
       },
     });
 
     // after() keeps the work alive on serverless runtimes after the response is sent
     after(() =>
-      sendAllNotifications(application, fileBuffer).catch((err) => {
+      sendAllNotifications(application, stored?.buffer).catch((err) => {
         console.error("[API/applications] Notification error:", err);
       })
     );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, XCircle, ShieldCheck, Phone } from "lucide-react";
+import { Check, CheckCircle2, XCircle, ShieldCheck, Phone } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { BrandLogo } from "@/components/Header";
 import { company } from "@/data/company";
@@ -32,6 +32,12 @@ const T: Record<Lang, Record<string, string>> = {
     secure: "Оплата проходит на защищённой странице Payme или Click. Данные карты не передаются нам.",
     questions: "Вопросы по оплате",
     sum: "сум",
+    track: "Статус заказа",
+    stAccepted: "Принят",
+    stWork: "Переводим",
+    stReady: "Готов — можно забирать",
+    pickup: "Где забрать",
+    keepLink: "Сохраните эту ссылку: по ней можно оплатить заказ и следить за его статусом.",
   },
   uz: {
     title: "Buyurtmani to'lash",
@@ -49,6 +55,12 @@ const T: Record<Lang, Record<string, string>> = {
     secure: "To'lov Payme yoki Click'ning himoyalangan sahifasida amalga oshadi. Karta ma'lumotlari bizga berilmaydi.",
     questions: "To'lov bo'yicha savollar",
     sum: "so'm",
+    track: "Buyurtma holati",
+    stAccepted: "Qabul qilindi",
+    stWork: "Tarjima qilinmoqda",
+    stReady: "Tayyor — olib ketishingiz mumkin",
+    pickup: "Qayerdan olasiz",
+    keepLink: "Bu havolani saqlab qo'ying: u orqali buyurtmani to'lash va holatini kuzatish mumkin.",
   },
   en: {
     title: "Order payment",
@@ -66,10 +78,28 @@ const T: Record<Lang, Record<string, string>> = {
     secure: "You pay on the secure Payme or Click page. Your card details are never shared with us.",
     questions: "Payment questions",
     sum: "UZS",
+    track: "Order status",
+    stAccepted: "Accepted",
+    stWork: "Translating",
+    stReady: "Ready for collection",
+    pickup: "Collect at",
+    keepLink: "Keep this link: you can pay for the order and follow its status here.",
   },
 };
 
 const LANGS: Lang[] = ["uz", "ru", "en"];
+
+const OFFICE: Record<string, Record<Lang, string>> = {
+  Наманган: { ru: "Офис в Намангане", uz: "Namangandagi ofis", en: "Namangan office" },
+  Ташкент: { ru: "Офис в Ташкенте", uz: "Toshkentdagi ofis", en: "Tashkent office" },
+};
+
+/** Where the work stands, from the application status the staff set in the admin panel. */
+function progressStep(status: string): number {
+  if (status === "COMPLETED") return 2;
+  if (status === "IN_PROGRESS" || status === "WAITING_CLIENT") return 1;
+  return 0;
+}
 
 export default async function PayPage({
   params,
@@ -161,19 +191,53 @@ export default async function PayPage({
                   <ShieldCheck className="w-4 h-4 flex-shrink-0" />
                   {t.secure}
                 </p>
+                <p className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 mt-3">{t.keepLink}</p>
               </>
             ) : (
               <p className="text-sm text-orange-700 bg-orange-50 rounded-xl p-4">{t.unavailable}</p>
             ))}
 
           {invoice.status === "PAID" && (
-            <div className="flex gap-3 rounded-xl bg-green-50 text-green-800 p-4">
-              <CheckCircle2 className="w-6 h-6 flex-shrink-0" />
-              <div>
-                <p className="font-bold">{t.paid}</p>
-                <p className="text-sm mt-1">{t.paidNote}</p>
+            <>
+              <div className="flex gap-3 rounded-xl bg-green-50 text-green-800 p-4">
+                <CheckCircle2 className="w-6 h-6 flex-shrink-0" />
+                <div>
+                  <p className="font-bold">{t.paid}</p>
+                  <p className="text-sm mt-1">{t.paidNote}</p>
+                </div>
               </div>
-            </div>
+
+              {invoice.application.status !== "CANCELLED" && (
+                <div className="mt-6">
+                  <p className="text-sm font-semibold text-gray-700 mb-3">{t.track}</p>
+                  <ol className="space-y-3">
+                    {[t.stAccepted, t.stWork, t.stReady].map((label, i) => {
+                      const step = progressStep(invoice.application.status);
+                      const done = i <= step;
+                      return (
+                        <li key={label} className="flex items-center gap-3 text-sm">
+                          <span
+                            className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
+                              done ? "bg-[#1a1a2e] text-white" : "border-2 border-gray-200"
+                            }`}
+                          >
+                            {done && <Check className="w-3.5 h-3.5" />}
+                          </span>
+                          <span className={i === step ? "font-semibold text-[#1a1a2e]" : done ? "text-gray-500" : "text-gray-400"}>
+                            {label}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  {OFFICE[invoice.application.city] && (
+                    <p className="mt-4 text-sm text-gray-500">
+                      {t.pickup}: <span className="font-medium text-gray-800">{OFFICE[invoice.application.city][lang]}</span>
+                    </p>
+                  )}
+                </div>
+              )}
+            </>
           )}
 
           {(invoice.status === "CANCELLED" || invoice.status === "REFUNDED") && (

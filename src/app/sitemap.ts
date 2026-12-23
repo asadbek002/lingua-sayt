@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/", priority: 1.0 },
     ...serviceSlugs.map((slug) => ({ path: `/${slug}`, priority: 0.9 })),
     { path: "/blog", priority: 0.7, localized: false },
+    { path: "/buyurtma", priority: 0.8, localized: false },
   ];
 
   let posts: { slug: string; updatedAt: Date }[] = [];

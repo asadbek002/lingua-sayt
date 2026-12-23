@@ -58,6 +58,16 @@ Clients pay directly to the company account through Payme and Click; there is no
 
 How it works:
 
+**Self-service order** — `/buyurtma` (linked from the header and from every price card):
+the client picks a document from the price list (`orderableItems` in `src/data/priceList.ts`: translation items
+with a fixed regular price), the number of documents, uploads a scan and leaves name, phone and pickup office.
+The server prices the order from the price list (never from the browser), creates the application
+(source `ONLINE_ORDER`) with its invoice and sends the client to `/pay/<token>`. After payment the same page
+shows the order's progress (accepted → translating → ready), driven by the application status in the admin panel.
+Documents not on the list go through the regular application form.
+
+**Invoice from the admin panel** — for orders priced individually:
+
 1. In `/admin/applications` the admin clicks **Выставить счёт (Payme / Click)** on an application and enters the amount.
    A link `https://<site>/pay/<token>` is created and a ready message for the client (uz + ru) is copied to the clipboard.
 2. The client opens the link, sees the amount and pays with the Payme or Click button.

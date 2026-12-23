@@ -73,7 +73,7 @@ export default function ContactButtons() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  if (pathname.startsWith("/admin")) return null;
+  if (/^\/(admin|pay|buyurtma)(\/|$)/.test(pathname)) return null;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
