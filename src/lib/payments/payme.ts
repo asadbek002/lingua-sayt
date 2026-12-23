@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "crypto";
+import { createHash, timingSafeEqual } from "crypto";
 import { Prisma, type PaymentTransaction } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { markInvoicePaid, notifyPayment, toTiyin } from "./invoices";
@@ -39,8 +39,21 @@ const E = {
   system: () => new PaymeError(-32400, { ru: "Системная ошибка", uz: "Tizim xatosi", en: "System error" }),
 };
 
-function authorized(header: string | null): boolean {
-  const key = process.env.PAYME_KEY;
+const sha256 = (v: string) => createHash("sha256").update(v).digest("hex");
+
+/**
+ * The cashbox key: the one Payme set through ChangePassword, as long as .env still holds the key it replaced;
+ * otherwise PAYME_KEY from .env (so putting a new key in .env always takes effect).
+ */
+async function currentKey(): Promise<string | null> {
+  const envKey = process.env.PAYME_KEY;
+  if (!envKey) return null;
+  const stored = await prisma.paymentKey.findUnique({ where: { provider: "PAYME" } });
+  return stored && stored.basedOn === sha256(envKey) ? stored.value : envKey;
+}
+
+async function authorized(header: string | null): Promise<boolean> {
+  const key = await currentKey();
   if (!key || !header?.startsWith("Basic ")) return false;
   const expected = Buffer.from(`Paycom:${key}`);
   const given = Buffer.from(Buffer.from(header.slice(6), "base64").toString());
@@ -54,6 +67,7 @@ type Params = {
   reason?: number;
   from?: number;
   to?: number;
+  password?: string;
   account?: { order_id?: string | number };
 };
 
@@ -268,6 +282,19 @@ async function getStatement(params: Params) {
   };
 }
 
+/** Payme replaces the cashbox key; requests signed with the old key are refused from now on. */
+async function changePassword(params: Params) {
+  const password = params.password;
+  if (typeof password !== "string" || !password || password.length > 256) throw E.request();
+  const basedOn = sha256(process.env.PAYME_KEY!);
+  await prisma.paymentKey.upsert({
+    where: { provider: "PAYME" },
+    update: { value: password, basedOn },
+    create: { provider: "PAYME", value: password, basedOn },
+  });
+  return { success: true };
+}
+
 const METHODS: Record<string, (p: Params) => Promise<unknown>> = {
   CheckPerformTransaction: checkPerformTransaction,
   CreateTransaction: createTransaction,
@@ -275,6 +302,7 @@ const METHODS: Record<string, (p: Params) => Promise<unknown>> = {
   CancelTransaction: cancelTransaction,
   CheckTransaction: checkTransaction,
   GetStatement: getStatement,
+  ChangePassword: changePassword,
 };
 
 /** Handles one Merchant API call; always answers with a JSON-RPC body (Payme expects HTTP 200). */
@@ -288,7 +316,7 @@ export async function handlePaymeRequest(authHeader: string | null, rawBody: str
       throw E.parse();
     }
     id = body?.id ?? null;
-    if (!authorized(authHeader)) throw E.auth();
+    if (!(await authorized(authHeader))) throw E.auth();
     if (typeof body.method !== "string") throw E.request();
     const method = METHODS[body.method];
     if (!method) throw E.method(body.method);
