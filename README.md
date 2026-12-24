@@ -133,13 +133,14 @@ With Eskiz configured, the client gets an SMS (to the phone in the application, 
 
 | When | Text (default) | Override |
 |---|---|---|
-| Staff create an invoice in the admin panel ("SMS клиенту" ticked, the default) | `Lingua Translation: tarjima uchun {amount} so'm to'lov (hisob {number}). Payme/Click orqali to'lang: {link}` | `ESKIZ_INVOICE_TEXT` |
+| Staff create an invoice in the admin panel ("SMS клиенту" ticked, the default) | `Lingua Translation: tarjima uchun {amount} so'm to'lov (hisob {number}). Onlayn to'lash: {link}` | `ESKIZ_INVOICE_TEXT` |
 | An invoice is paid (Payme or Click) | `Lingua Translation: to'lovingiz qabul qilindi, {amount} so'm (hisob {number}). Buyurtma holati: {link}` | `ESKIZ_PAID_TEXT` |
 | Staff set the application to "Завершена" (only the first time) | `Lingua Translation: tarjimangiz tayyor. {office} olib ketishingiz mumkin. Tel: {phone}` | `ESKIZ_READY_TEXT` |
 
 `{link}` is the invoice's `/pay/...` page; `{office}`/`{phone}` follow the application's office. The defaults fit in one
 SMS (GSM alphabet, at most 160 characters: avoid `№` and Cyrillic, which cut an SMS to 70). Each text needs its own
 approved template in Eskiz; if Eskiz words it differently, put the approved wording in the override variable with the
-placeholders in place of the values. A failed SMS never blocks a payment or an admin action: it is logged
+placeholders in place of the values. Eskiz refuses some words in templates, among them `payme` and `click`:
+leave payment system names out of the texts. A failed SMS never blocks a payment or an admin action: it is logged
 (`[clientSms]`), and in the admin panel the invoice form says the SMS did not go.
 

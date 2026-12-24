@@ -12,7 +12,7 @@ export type ClientSmsResult = "sent" | "skipped" | "failed";
 const DEFAULTS: Record<ClientSmsKind, { env: string; text: string }> = {
   invoice: {
     env: "ESKIZ_INVOICE_TEXT",
-    text: "Lingua Translation: tarjima uchun {amount} so'm to'lov (hisob {number}). Payme/Click orqali to'lang: {link}",
+    text: "Lingua Translation: tarjima uchun {amount} so'm to'lov (hisob {number}). Onlayn to'lash: {link}",
   },
   paid: {
     env: "ESKIZ_PAID_TEXT",
