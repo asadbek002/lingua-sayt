@@ -3,6 +3,7 @@ import { after } from "next/server";
 import type { Invoice, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { sendTelegramText } from "@/lib/services/telegramService";
+import { sendClientSms } from "@/lib/services/clientSms";
 import { SITE_URL } from "@/i18n/routes";
 
 export type PaymentProvider = "PAYME" | "CLICK";
@@ -88,6 +89,13 @@ async function sendPaymentNotice(invoiceId: string, event: "paid" | "refunded"):
         `📄 ${app.serviceType}\n` +
         `🆔 Заявка: ${app.id}`
     );
+    if (event === "paid") {
+      await sendClientSms(app.phone, "paid", {
+        number: invoice.number,
+        amount: invoice.amount,
+        link: invoicePayUrl(invoice),
+      });
+    }
   } catch (err) {
     console.error("[payments] notify error:", err);
   }

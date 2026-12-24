@@ -53,6 +53,8 @@ export default function ApplicationInvoices({
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
+  const [sendSms, setSendSms] = useState(true);
+  const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
@@ -75,7 +77,7 @@ export default function ApplicationInvoices({
       const res = await fetch(`/api/admin/applications/${applicationId}/invoices`, {
         method: "POST",
         headers: adminHeaders(password, true),
-        body: JSON.stringify({ amount: Number(amount.replace(/\s/g, "")), description }),
+        body: JSON.stringify({ amount: Number(amount.replace(/\s/g, "")), description, sendSms }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || `Ошибка сервера (${res.status})`);
@@ -83,6 +85,13 @@ export default function ApplicationInvoices({
       setDescription("");
       setOpen(false);
       await copy(data.invoice.id, clientMessage(clientName, data.invoice));
+      setNotice(
+        data.sms === "sent"
+          ? "Ссылка отправлена клиенту по SMS, текст для клиента скопирован"
+          : data.sms === "failed"
+            ? "SMS не отправилось — отправьте клиенту скопированный текст сами"
+            : "Ссылка создана, текст для клиента скопирован"
+      );
       onChange();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Не удалось создать счёт");
@@ -159,6 +168,10 @@ export default function ApplicationInvoices({
             placeholder="Описание (необязательно)"
             className="flex-1 min-w-40 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-[#c41e3a]"
           />
+          <label className="flex items-center gap-1.5 text-xs text-gray-600 select-none">
+            <input type="checkbox" checked={sendSms} onChange={(e) => setSendSms(e.target.checked)} className="accent-[#c41e3a]" />
+            SMS клиенту
+          </label>
           <button
             type="submit"
             disabled={busy}
@@ -173,7 +186,10 @@ export default function ApplicationInvoices({
         </form>
       ) : (
         <button
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            setOpen(true);
+            setNotice("");
+          }}
           className="flex items-center gap-1.5 text-xs font-medium text-[#c41e3a] hover:underline"
         >
           <CreditCard className="w-3.5 h-3.5" />
@@ -181,8 +197,8 @@ export default function ApplicationInvoices({
         </button>
       )}
 
-      {copied && invoices.every((i) => i.id !== copied) && (
-        <p className="text-xs text-green-600">Ссылка создана, текст для клиента скопирован</p>
+      {notice && (
+        <p className={`text-xs ${notice.startsWith("SMS не") ? "text-amber-600" : "text-green-600"}`}>{notice}</p>
       )}
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
