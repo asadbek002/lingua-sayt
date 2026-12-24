@@ -108,7 +108,7 @@ export default function ChatWidget() {
   // The button stays hidden until the visitor has had time to look around (time on page or scroll depth),
   // so it appears as a helpful offer rather than as page chrome. Returning chat users see it at once.
   useEffect(() => {
-    if (/^\/(admin|pay|buyurtma)(\/|$)/.test(pathname)) return;
+    if (/^\/(admin|pay|buyurtma|buyurtmam)(\/|$)/.test(pathname)) return;
     if (readStorage(STORAGE_KEY)) {
       const id = setTimeout(() => setRevealed(true), 0);
       return () => clearTimeout(id);
@@ -174,7 +174,7 @@ export default function ChatWidget() {
   }, []);
 
   useEffect(() => {
-    if (/^\/(admin|pay|buyurtma)(\/|$)/.test(pathname)) return;
+    if (/^\/(admin|pay|buyurtma|buyurtmam)(\/|$)/.test(pathname)) return;
     const first = setTimeout(poll, 0);
     const timer = setInterval(poll, open ? OPEN_POLL_MS : CLOSED_POLL_MS);
     return () => {
@@ -188,7 +188,7 @@ export default function ChatWidget() {
   }, [messages, open]);
 
   const visible = revealed || open || unread > 0;
-  if (/^\/(admin|pay|buyurtma)(\/|$)/.test(pathname) || unavailable || !visible) return null;
+  if (/^\/(admin|pay|buyurtma|buyurtmam)(\/|$)/.test(pathname) || unavailable || !visible) return null;
 
   const toggle = () => {
     const next = !open;

@@ -37,7 +37,7 @@ const T: Record<Lang, Record<string, string>> = {
     stWork: "Переводим",
     stReady: "Готов — можно забирать",
     pickup: "Где забрать",
-    keepLink: "Сохраните эту ссылку: по ней можно оплатить заказ и следить за его статусом.",
+    keepLink: "Сохраните эту ссылку: по ней можно оплатить заказ и следить за его статусом. Потеряли её — найдите заказ по номеру телефона на странице «Мой заказ».",
   },
   uz: {
     title: "Buyurtmani to'lash",
@@ -60,7 +60,7 @@ const T: Record<Lang, Record<string, string>> = {
     stWork: "Tarjima qilinmoqda",
     stReady: "Tayyor — olib ketishingiz mumkin",
     pickup: "Qayerdan olasiz",
-    keepLink: "Bu havolani saqlab qo'ying: u orqali buyurtmani to'lash va holatini kuzatish mumkin.",
+    keepLink: "Bu havolani saqlab qo'ying: u orqali buyurtmani to'lash va holatini kuzatish mumkin. Yo'qotib qo'ysangiz, buyurtmani «Buyurtmam» sahifasida telefon raqami orqali topasiz.",
   },
   en: {
     title: "Order payment",
@@ -83,7 +83,7 @@ const T: Record<Lang, Record<string, string>> = {
     stWork: "Translating",
     stReady: "Ready for collection",
     pickup: "Collect at",
-    keepLink: "Keep this link: you can pay for the order and follow its status here.",
+    keepLink: "Keep this link: you can pay for the order and follow its status here. Lost it? Find the order by phone number on the “My order” page.",
   },
 };
 
@@ -191,7 +191,10 @@ export default async function PayPage({
                   <ShieldCheck className="w-4 h-4 flex-shrink-0" />
                   {t.secure}
                 </p>
-                <p className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 mt-3">{t.keepLink}</p>
+                <p className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 mt-3">
+                  {t.keepLink}{" "}
+                  <Link href="/buyurtmam" className="font-medium text-[#c41e3a] hover:underline">/buyurtmam</Link>
+                </p>
               </>
             ) : (
               <p className="text-sm text-orange-700 bg-orange-50 rounded-xl p-4">{t.unavailable}</p>

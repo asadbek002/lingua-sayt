@@ -159,6 +159,12 @@ export default function Header() {
               <Send className="w-[18px] h-[18px]" />
             </a>
             <Link
+              href="/buyurtmam"
+              className="hidden lg:inline-flex items-center h-10 px-3 text-[15px] font-medium text-gray-600 hover:text-[#c41e3a] transition-colors whitespace-nowrap"
+            >
+              {t.nav.track}
+            </Link>
+            <Link
               href="/buyurtma"
               className="hidden md:inline-flex items-center h-10 px-5 bg-[#c41e3a] text-white text-[15px] font-semibold rounded-lg hover:bg-[#a01830] transition-colors shadow-sm whitespace-nowrap"
             >
@@ -197,6 +203,13 @@ export default function Header() {
                 onClick={() => setMenuOpen(false)}
               >
                 {t.nav.order}
+              </Link>
+              <Link
+                href="/buyurtmam"
+                className="flex items-center justify-center h-12 text-[#1a1a2e] text-base font-semibold border-2 border-gray-200 rounded-xl"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t.nav.track}
               </Link>
               <a
                 href={anchor("application")}

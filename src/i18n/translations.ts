@@ -10,7 +10,7 @@ export type SelectOption = { value: string; label: string };
 export type TranslationSchema = {
   nav: {
     home: string; services: string; prices: string; languages: string;
-    process: string; benefits: string; contacts: string; blog: string; apply: string; telegram: string; order: string;
+    process: string; benefits: string; contacts: string; blog: string; apply: string; telegram: string; order: string; track: string;
   };
   blog: {
     badge: string; title: string; subtitle: string; empty: string;
@@ -97,7 +97,7 @@ const ru: TranslationSchema = {
   nav: {
     home: "Главная", services: "Услуги", prices: "Цены", languages: "Языки",
     process: "Как мы работаем", benefits: "Почему мы", blog: "Блог", contacts: "Контакты",
-    apply: "Оставить заявку", telegram: "Telegram", order: "Заказать онлайн",
+    apply: "Оставить заявку", telegram: "Telegram", order: "Заказать онлайн", track: "Мой заказ",
   },
   blog: {
     badge: "Блог", title: "Полезные статьи о переводе",
@@ -277,7 +277,7 @@ const uz: TranslationSchema = {
   nav: {
     home: "Bosh sahifa", services: "Xizmatlar", prices: "Narxlar", languages: "Tillar",
     process: "Ish jarayoni", benefits: "Afzalliklar", blog: "Blog", contacts: "Aloqa",
-    apply: "Ariza qoldirish", telegram: "Telegram", order: "Onlayn buyurtma",
+    apply: "Ariza qoldirish", telegram: "Telegram", order: "Onlayn buyurtma", track: "Buyurtmam",
   },
   blog: {
     badge: "Blog", title: "Tarjima haqida foydali maqolalar",
@@ -457,7 +457,7 @@ const en: TranslationSchema = {
   nav: {
     home: "Home", services: "Services", prices: "Prices", languages: "Languages",
     process: "How We Work", benefits: "Why Choose Us", blog: "Blog", contacts: "Contacts",
-    apply: "Submit Request", telegram: "Telegram", order: "Order online",
+    apply: "Submit Request", telegram: "Telegram", order: "Order online", track: "My order",
   },
   blog: {
     badge: "Blog", title: "Useful articles about translation",

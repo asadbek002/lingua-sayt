@@ -103,3 +103,43 @@ Run `npx prisma migrate deploy` after updating (adds the `Invoice`, `PaymentTran
 When Payme changes the cashbox key itself (its `ChangePassword` call), the new key is stored in the `PaymentKey` table
 and used instead of `PAYME_KEY`. Putting a different key into `.env` (e.g. switching from the test key to the production
 key) overrides the stored one again, so `.env` stays the way to set the key by hand.
+
+## Order lookup by phone (Eskiz SMS)
+
+`/buyurtmam`: the client enters the phone number from their order, gets a 6-digit code by SMS and sees all their
+orders with their status and payment links (pay a pending invoice, reopen a paid one). Linked from the header,
+the footer and the pay page.
+
+- A code is sent only if some application was placed with that number (matched on the last 9 digits, however it was
+  typed); the answer is the same either way, so the page never reveals whether a number has orders.
+- A code lives 5 minutes and allows 5 tries; a new one can be asked after 60 s, at most 5 an hour per number.
+
+Environment (`.env`), the same Eskiz account as another project can be used:
+
+```
+ESKIZ_EMAIL=<login email of the Eskiz account>
+ESKIZ_PASSWORD='<secret key from the Eskiz cabinet>'
+# ESKIZ_FROM=4546                        # sender name, if the account has its own
+# ESKIZ_CODE_TEXT="Lingua Translation: buyurtmalaringizni ko'rish uchun kod: {code}. Kodni hech kimga bermang."
+```
+
+Eskiz sends only texts that match a template approved in its cabinet: register the code text (with the code as the
+variable) before going live; `ESKIZ_CODE_TEXT` must then be exactly that text with `{code}` in place of the code.
+Run `npx prisma migrate deploy` (adds the `PhoneCode` table).
+
+### SMS to the client about their order
+
+With Eskiz configured, the client gets an SMS (to the phone in the application, Uzbek numbers only):
+
+| When | Text (default) | Override |
+|---|---|---|
+| Staff create an invoice in the admin panel ("SMS клиенту" ticked, the default) | `Lingua Translation: tarjima uchun {amount} so'm to'lov (hisob {number}). Payme/Click orqali to'lang: {link}` | `ESKIZ_INVOICE_TEXT` |
+| An invoice is paid (Payme or Click) | `Lingua Translation: to'lovingiz qabul qilindi, {amount} so'm (hisob {number}). Buyurtma holati: {link}` | `ESKIZ_PAID_TEXT` |
+| Staff set the application to "Завершена" (only the first time) | `Lingua Translation: tarjimangiz tayyor. {office} olib ketishingiz mumkin. Tel: {phone}` | `ESKIZ_READY_TEXT` |
+
+`{link}` is the invoice's `/pay/...` page; `{office}`/`{phone}` follow the application's office. The defaults fit in one
+SMS (GSM alphabet, at most 160 characters: avoid `№` and Cyrillic, which cut an SMS to 70). Each text needs its own
+approved template in Eskiz; if Eskiz words it differently, put the approved wording in the override variable with the
+placeholders in place of the values. A failed SMS never blocks a payment or an admin action: it is logged
+(`[clientSms]`), and in the admin panel the invoice form says the SMS did not go.
+
