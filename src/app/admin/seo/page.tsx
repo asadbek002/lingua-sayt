@@ -14,6 +14,7 @@ const SEO_PAGES = [
   { title: "Tibbiy tarjima", slug: "/tibbiy-hujjatlar-tarjimasi", service: "Медицинский перевод" },
   { title: "Tarjima Namangan", slug: "/tarjima-namangan", service: "Переводы в Намангане" },
   { title: "Tarjima Tashkent", slug: "/tarjima-tashkent", service: "Переводы в Ташкенте" },
+  { title: "Notarial tarjima Toshkent", slug: "/notarial-tarjima-toshkent", service: "Нотариальный перевод в Ташкенте" },
 ];
 
 export default function AdminSeoPage() {

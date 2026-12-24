@@ -42,6 +42,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   verification: {
     google: process.env.GOOGLE_SEARCH_CONSOLE_SITE_URL || "",
+    // Yandex.Webmaster: the code from its "Meta tag" confirmation method (content="..." only)
+    ...(process.env.YANDEX_VERIFICATION ? { yandex: process.env.YANDEX_VERIFICATION } : {}),
   },
 };
 

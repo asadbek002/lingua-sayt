@@ -1,6 +1,7 @@
 /** Kept separate from the page copy so client components can import it without bundling all texts. */
 export const serviceSlugs = [
   "notarial-tarjima",
+  "notarial-tarjima-toshkent",
   "apostil",
   "apostil-namangan",
   "apostil-tashkent",
