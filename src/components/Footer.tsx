@@ -75,6 +75,11 @@ export default function Footer() {
                   {t.nav.blog}
                 </Link>
               </li>
+              <li>
+                <Link href="/buyurtmam" className="text-sm text-gray-400 hover:text-white transition-colors">
+                  {t.nav.track}
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -102,6 +102,19 @@ model PaymentKey {
   updatedAt DateTime @updatedAt
 }
 
+// One-time SMS code for a client checking their orders by phone (/buyurtmam).
+// `phone` is normalized to 998XXXXXXXXX; only a hash of the code is stored.
+model PhoneCode {
+  id        String   @id @default(cuid())
+  phone     String
+  codeHash  String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([phone, createdAt])
+}
+
 model SeoTask {
   id          String   @id @default(cuid())
   type        String
