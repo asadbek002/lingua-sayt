@@ -144,3 +144,18 @@ placeholders in place of the values. Eskiz refuses some words in templates, amon
 leave payment system names out of the texts. A failed SMS never blocks a payment or an admin action: it is logged
 (`[clientSms]`), and in the admin panel the invoice form says the SMS did not go.
 
+
+## Local SEO
+
+See [docs/local-seo.md](docs/local-seo.md): texts for Google Business Profile, Yandex, 2GIS, directories and OLX, the
+review routine and the steps after a deploy. Related settings:
+
+```
+YANDEX_VERIFICATION=<content of the Yandex.Webmaster meta tag>
+GOOGLE_REVIEW_URL_NAMANGAN=<"ask for reviews" link of the Namangan Google Business Profile>
+GOOGLE_REVIEW_URL_TASHKENT=<same for Tashkent>
+```
+
+`/baho/namangan` and `/baho/toshkent` redirect to those review links (to the office on the map until they are set);
+`{review}` in the SMS texts is the office's short link. `node scripts/seed-blog-posts.mjs` publishes the SEO articles
+once (existing slugs are skipped).

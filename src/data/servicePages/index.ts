@@ -5,6 +5,7 @@ import { apostilNamangan } from "./apostil-namangan";
 import { apostilTashkent } from "./apostil-tashkent";
 import { apostilDiplom } from "./apostil-diplom";
 import { notarialTarjima } from "./notarial-tarjima";
+import { notarialTarjimaToshkent } from "./notarial-tarjima-toshkent";
 import { diplomTarjimasi } from "./diplom-tarjimasi";
 import { metrkaTarjimasi } from "./metrka-tarjimasi";
 import { nikohGuvohnomasiTarjimasi } from "./nikoh-guvohnomasi-tarjimasi";
@@ -19,6 +20,7 @@ export type { ServiceCopy, ServiceDef } from "./types";
 
 export const serviceDefs: ServiceDef[] = [
   notarialTarjima,
+  notarialTarjimaToshkent,
   apostil,
   apostilNamangan,
   apostilTashkent,

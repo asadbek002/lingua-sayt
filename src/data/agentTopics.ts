@@ -27,7 +27,7 @@ export const BLOG_TOPICS: string[] = [
 // For each office the city-specific page is used when one exists.
 export const GBP_TOPICS: { topic: string; slug: string; namangan?: string; tashkent?: string }[] = [
   { topic: "Апостиль на диплом и аттестат за 3–5 рабочих дней", slug: "apostil-diplom", namangan: "apostil-namangan", tashkent: "apostil-tashkent" },
-  { topic: "Нотариальный перевод документов", slug: "notarial-tarjima", namangan: "tarjima-namangan", tashkent: "tarjima-tashkent" },
+  { topic: "Нотариальный перевод документов", slug: "notarial-tarjima", namangan: "tarjima-namangan", tashkent: "notarial-tarjima-toshkent" },
   { topic: "Перевод диплома и аттестата для учёбы за рубежом", slug: "diplom-tarjimasi" },
   { topic: "Перевод на корейский язык для учёбы и работы в Корее", slug: "koreys-tiliga-tarjima" },
   { topic: "Перевод свидетельства о рождении и браке", slug: "metrka-tarjimasi" },

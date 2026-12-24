@@ -1,10 +1,12 @@
 // SMS to the client about their order, through Eskiz. Each text must match a template approved
 // in the Eskiz cabinet; the defaults below can be replaced from .env to match the approved wording.
-// Placeholders: {number} invoice number, {amount} sum in so'm, {link} payment/status page, {office}, {phone}.
+// Placeholders: {number} invoice number, {amount} sum in so'm, {link} payment/status page, {office}, {phone},
+// {review} the office's short review link (/baho/namangan or /baho/toshkent).
 
 import { company } from "@/data/company";
 import { isEskizConfigured, sendSms } from "@/lib/services/eskizService";
 import { normalizeUzPhone } from "@/lib/utils/phone";
+import { SITE_URL } from "@/i18n/routes";
 
 export type ClientSmsKind = "invoice" | "paid" | "ready";
 export type ClientSmsResult = "sent" | "skipped" | "failed";
@@ -23,6 +25,8 @@ const DEFAULTS: Record<ClientSmsKind, { env: string; text: string }> = {
     text: "Lingua Translation: tarjimangiz tayyor. {office} olib ketishingiz mumkin. Tel: {phone}",
   },
 };
+
+const REVIEW_SLUG: Record<string, string> = { Наманган: "namangan", Ташкент: "toshkent" };
 
 const OFFICE_TEXT: Record<string, string> = {
   Наманган: "Namangandagi ofisimizdan",
@@ -49,6 +53,7 @@ export function clientSmsText(kind: ClientSmsKind, vars: ClientSmsVars): string 
     link: vars.link ?? "",
     office: (office && OFFICE_TEXT[office.city]) || "Ofisimizdan",
     phone: office?.phone ?? company.offices[0].phone,
+    review: `${SITE_URL}/baho/${REVIEW_SLUG[office?.city ?? "Наманган"]}`,
   };
   return (process.env[env] || text).replace(/\{(\w+)\}/g, (m, key: string) => values[key] ?? m);
 }
