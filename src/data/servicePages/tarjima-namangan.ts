@@ -2,7 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const tarjimaNamangan: ServiceDef = {
   slug: "tarjima-namangan",
-  related: ["apostil-namangan", "notarial-tarjima", "apostil", "diplom-tarjimasi", "tarjima-tashkent"],
+  related: ["notarial-tarjima-namangan", "apostil-namangan", "notarial-tarjima", "apostil", "diplom-tarjimasi", "tarjima-tashkent"],
   copy: {
     ru: {
       label: "Переводы в Намангане",

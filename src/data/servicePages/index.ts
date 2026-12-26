@@ -6,6 +6,10 @@ import { apostilTashkent } from "./apostil-tashkent";
 import { apostilDiplom } from "./apostil-diplom";
 import { notarialTarjima } from "./notarial-tarjima";
 import { notarialTarjimaToshkent } from "./notarial-tarjima-toshkent";
+import { notarialTarjimaNamangan } from "./notarial-tarjima-namangan";
+import { pasportTarjimasi } from "./pasport-tarjimasi";
+import { sudlanmaganlikTarjimasi } from "./sudlanmaganlik-malumotnomasi-tarjimasi";
+import { haydovchilikTarjimasi } from "./haydovchilik-guvohnomasi-tarjimasi";
 import { diplomTarjimasi } from "./diplom-tarjimasi";
 import { metrkaTarjimasi } from "./metrka-tarjimasi";
 import { nikohGuvohnomasiTarjimasi } from "./nikoh-guvohnomasi-tarjimasi";
@@ -21,6 +25,10 @@ export type { ServiceCopy, ServiceDef } from "./types";
 export const serviceDefs: ServiceDef[] = [
   notarialTarjima,
   notarialTarjimaToshkent,
+  notarialTarjimaNamangan,
+  pasportTarjimasi,
+  sudlanmaganlikTarjimasi,
+  haydovchilikTarjimasi,
   apostil,
   apostilNamangan,
   apostilTashkent,
