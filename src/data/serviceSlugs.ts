@@ -2,6 +2,7 @@
 export const serviceSlugs = [
   "notarial-tarjima",
   "notarial-tarjima-toshkent",
+  "notarial-tarjima-namangan",
   "apostil",
   "apostil-namangan",
   "apostil-tashkent",
@@ -10,6 +11,9 @@ export const serviceSlugs = [
   "metrka-tarjimasi",
   "nikoh-guvohnomasi-tarjimasi",
   "tibbiy-hujjatlar-tarjimasi",
+  "pasport-tarjimasi",
+  "sudlanmaganlik-malumotnomasi-tarjimasi",
+  "haydovchilik-guvohnomasi-tarjimasi",
   "tarjima-namangan",
   "tarjima-tashkent",
   "ingliz-tiliga-tarjima",

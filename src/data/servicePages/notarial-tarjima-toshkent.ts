@@ -2,7 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const notarialTarjimaToshkent: ServiceDef = {
   slug: "notarial-tarjima-toshkent",
-  related: ["tarjima-tashkent", "apostil-tashkent", "notarial-tarjima", "diplom-tarjimasi", "metrka-tarjimasi"],
+  related: ["tarjima-tashkent", "apostil-tashkent", "notarial-tarjima", "diplom-tarjimasi", "metrka-tarjimasi", "pasport-tarjimasi"],
   copy: {
     ru: {
       label: "Нотариальный перевод в Ташкенте",

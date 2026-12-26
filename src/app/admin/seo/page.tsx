@@ -15,6 +15,10 @@ const SEO_PAGES = [
   { title: "Tarjima Namangan", slug: "/tarjima-namangan", service: "Переводы в Намангане" },
   { title: "Tarjima Tashkent", slug: "/tarjima-tashkent", service: "Переводы в Ташкенте" },
   { title: "Notarial tarjima Toshkent", slug: "/notarial-tarjima-toshkent", service: "Нотариальный перевод в Ташкенте" },
+  { title: "Notarial tarjima Namangan", slug: "/notarial-tarjima-namangan", service: "Нотариальный перевод в Намангане" },
+  { title: "Pasport tarjimasi", slug: "/pasport-tarjimasi", service: "Перевод паспорта" },
+  { title: "Sudlanmaganlik tarjimasi", slug: "/sudlanmaganlik-malumotnomasi-tarjimasi", service: "Перевод справки о несудимости" },
+  { title: "Prava tarjimasi", slug: "/haydovchilik-guvohnomasi-tarjimasi", service: "Перевод водительского удостоверения" },
 ];
 
 export default function AdminSeoPage() {
