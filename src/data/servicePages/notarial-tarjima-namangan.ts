@@ -2,13 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const notarialTarjimaNamangan: ServiceDef = {
   "slug": "notarial-tarjima-namangan",
-  "related": [
-    "tarjima-namangan",
-    "apostil-namangan",
-    "notarial-tarjima",
-    "diplom-tarjimasi",
-    "notarial-tarjima-toshkent"
-  ],
+  "related": ["tarjima-narxlari", "tarjima-namangan", "apostil-namangan", "notarial-tarjima", "diplom-tarjimasi", "notarial-tarjima-toshkent", "onlayn-notarial-tarjima"],
   "copy": {
     "ru": {
       "label": "Нотариальный перевод в Намангане",

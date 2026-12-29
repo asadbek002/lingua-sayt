@@ -19,6 +19,9 @@ const SEO_PAGES = [
   { title: "Pasport tarjimasi", slug: "/pasport-tarjimasi", service: "Перевод паспорта" },
   { title: "Sudlanmaganlik tarjimasi", slug: "/sudlanmaganlik-malumotnomasi-tarjimasi", service: "Перевод справки о несудимости" },
   { title: "Prava tarjimasi", slug: "/haydovchilik-guvohnomasi-tarjimasi", service: "Перевод водительского удостоверения" },
+  { title: "Tarjima narxlari", slug: "/tarjima-narxlari", service: "Цены на перевод документов" },
+  { title: "Onlayn notarial tarjima", slug: "/onlayn-notarial-tarjima", service: "Нотариальный перевод онлайн" },
+  { title: "O'zbek tiliga tarjima", slug: "/uzbek-tiliga-tarjima", service: "Перевод на узбекский язык" },
 ];
 
 export default function AdminSeoPage() {

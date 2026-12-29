@@ -19,5 +19,7 @@ export interface ServiceDef {
   slug: string;
   /** slugs of related services */
   related: string[];
+  /** Show the full price list (regular prices) as a table after the article */
+  priceTable?: boolean;
   copy: Record<Locale, ServiceCopy>;
 }

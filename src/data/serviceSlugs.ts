@@ -3,6 +3,8 @@ export const serviceSlugs = [
   "notarial-tarjima",
   "notarial-tarjima-toshkent",
   "notarial-tarjima-namangan",
+  "onlayn-notarial-tarjima",
+  "tarjima-narxlari",
   "apostil",
   "apostil-namangan",
   "apostil-tashkent",
@@ -19,4 +21,5 @@ export const serviceSlugs = [
   "ingliz-tiliga-tarjima",
   "koreys-tiliga-tarjima",
   "rus-tiliga-tarjima",
+  "uzbek-tiliga-tarjima",
 ] as const;
