@@ -2,7 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const koreysTiligaTarjima: ServiceDef = {
   slug: "koreys-tiliga-tarjima",
-  related: ["ingliz-tiliga-tarjima", "rus-tiliga-tarjima", "tibbiy-hujjatlar-tarjimasi"],
+  related: ["ingliz-tiliga-tarjima", "rus-tiliga-tarjima", "tibbiy-hujjatlar-tarjimasi", "sudlanmaganlik-malumotnomasi-tarjimasi", "haydovchilik-guvohnomasi-tarjimasi"],
   copy: {
     ru: {
       label: "Перевод на корейский",

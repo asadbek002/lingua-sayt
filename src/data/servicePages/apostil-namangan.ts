@@ -2,7 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const apostilNamangan: ServiceDef = {
   slug: "apostil-namangan",
-  related: ["apostil-diplom", "apostil-tashkent", "notarial-tarjima", "tarjima-namangan"],
+  related: ["apostil-diplom", "apostil-tashkent", "notarial-tarjima", "tarjima-namangan", "notarial-tarjima-namangan"],
   copy: {
     ru: {
       label: "Апостиль в Намангане",

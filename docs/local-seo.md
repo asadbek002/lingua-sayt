@@ -8,7 +8,7 @@
 |---|---|---|
 | Название | Lingua Translation | Lingua Translation |
 | Адрес (RU) | Наманган, улица Бобуршох, 3 | Ташкент, Юнусабадский район, улица Богишамол, 21-Б |
-| Manzil (UZ) | Namangan, Boburshoh ko'chasi, 3 (mo'ljal: Andijon petak) | Toshkent, Yunusobod tumani, Bog'ishamol ko'chasi, 21-B |
+| Manzil (UZ) | Namangan, Boburshoh ko'chasi, 3 | Toshkent, Yunusobod tumani, Bog'ishamol ko'chasi, 21-B |
 | Телефон | +998 90 789 61 61 | +998 77 705 62 62 |
 | Сайт | https://linguatranslation.uz/tarjima-namangan | https://linguatranslation.uz/tarjima-tashkent |
 | Часы | 09:00–19:00 (дни недели укажите фактические) | 09:00–19:00 |

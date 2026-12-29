@@ -7,12 +7,18 @@ import { localizedPath } from "@/i18n/routes";
 import { getServiceDef, serviceLabel } from "@/data/servicePages";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/jsonLd";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { priceList } from "@/data/priceList";
 
 const UI = {
-  ru: { home: "Главная", cta: "Оставить заявку", benefits: "Преимущества", faq: "Часто задаваемые вопросы", other: "Другие услуги" },
-  uz: { home: "Bosh sahifa", cta: "Ariza qoldirish", benefits: "Afzalliklar", faq: "Ko'p so'raladigan savollar", other: "Boshqa xizmatlar" },
-  en: { home: "Home", cta: "Send a request", benefits: "Benefits", faq: "Frequently asked questions", other: "Other services" },
+  ru: { prices: "Прайс-лист", doc: "Документ", price: "Цена", term: "Срок", order: "Заказать онлайн", home: "Главная", cta: "Оставить заявку", benefits: "Преимущества", faq: "Часто задаваемые вопросы", other: "Другие услуги" },
+  uz: { prices: "Narxlar ro'yxati", doc: "Hujjat", price: "Narx", term: "Muddat", order: "Onlayn buyurtma", home: "Bosh sahifa", cta: "Ariza qoldirish", benefits: "Afzalliklar", faq: "Ko'p so'raladigan savollar", other: "Boshqa xizmatlar" },
+  en: { prices: "Price list", doc: "Document", price: "Price", term: "Turnaround", order: "Order online", home: "Home", cta: "Send a request", benefits: "Benefits", faq: "Frequently asked questions", other: "Other services" },
 } as const;
+
+function formatPrice(price: string, lang: Locale) {
+  return lang === "ru" ? price.replace("so'm", "сум") : lang === "en" ? price.replace("so'm", "UZS") : price;
+}
 
 export default function ServicePage({ slug, lang }: { slug: string; lang: Locale }) {
   const def = getServiceDef(slug);
@@ -92,6 +98,40 @@ export default function ServicePage({ slug, lang }: { slug: string; lang: Locale
             ))}
           </div>
         </section>
+
+        {def.priceTable && (
+          <section className="py-14 bg-white" id="price-table">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 className="text-2xl font-bold text-[#1a1a2e] mb-6">{ui.prices}</h2>
+              <div className="overflow-x-auto rounded-xl border border-gray-200">
+                <table className="w-full text-left text-sm sm:text-base">
+                  <thead className="bg-gray-50 text-gray-600">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">{ui.doc}</th>
+                      <th className="px-4 py-3 font-semibold whitespace-nowrap">{ui.price}</th>
+                      <th className="px-4 py-3 font-semibold">{ui.term}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {priceList.map((item) => (
+                      <tr key={item.id} className="border-t border-gray-100">
+                        <td className="px-4 py-3 text-[#1a1a2e]">{item.title[lang]}</td>
+                        <td className="px-4 py-3 font-semibold whitespace-nowrap">{formatPrice(item.regularPrice, lang)}</td>
+                        <td className="px-4 py-3 text-gray-600">{item.duration[lang]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <Link
+                href="/buyurtma"
+                className="mt-6 inline-flex items-center rounded-xl bg-[#c41e3a] px-6 py-3 font-semibold text-white hover:bg-[#a01830]"
+              >
+                {ui.order}
+              </Link>
+            </div>
+          </section>
+        )}
 
         <ContactForm />
 
