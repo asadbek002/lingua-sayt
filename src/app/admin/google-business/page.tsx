@@ -247,7 +247,7 @@ export default function AdminGoogleBusinessPage() {
   if (!ready) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#c41e3a] animate-spin" />
+        <Loader2 className="w-6 h-6 text-accent animate-spin" />
       </div>
     );
   }
@@ -263,14 +263,14 @@ export default function AdminGoogleBusinessPage() {
 
         {/* Google Business Connection Block */}
         <div className="bg-white rounded-2xl border p-6">
-          <h2 className="font-bold text-[#1a1a2e] mb-1">Google Business подключение</h2>
+          <h2 className="font-bold text-ink mb-1">Google Business подключение</h2>
           <p className="text-xs text-gray-400 mb-5">Проверка учётных данных OAuth2 и доступных ресурсов</p>
 
           <div className="flex flex-wrap gap-3 mb-6">
             <button
               onClick={handleCheckConnection}
               disabled={checkLoading}
-              className="flex items-center gap-2 px-4 py-2 bg-[#1a1a2e] text-white text-sm font-semibold rounded-xl hover:bg-[#2a2a4e] disabled:opacity-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-semibold rounded-xl hover:bg-ink-2 disabled:opacity-50 transition-colors"
             >
               {checkLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4" />}
               Check connection
@@ -278,7 +278,7 @@ export default function AdminGoogleBusinessPage() {
             <button
               onClick={handleListAccounts}
               disabled={accountsLoading}
-              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-xl hover:border-[#c41e3a] hover:text-[#c41e3a] disabled:opacity-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-xl hover:border-accent hover:text-accent disabled:opacity-50 transition-colors"
             >
               {accountsLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               List accounts
@@ -286,7 +286,7 @@ export default function AdminGoogleBusinessPage() {
             <button
               onClick={handleListLocations}
               disabled={locationsLoading}
-              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-xl hover:border-[#c41e3a] hover:text-[#c41e3a] disabled:opacity-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-xl hover:border-accent hover:text-accent disabled:opacity-50 transition-colors"
             >
               {locationsLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               List locations
@@ -427,27 +427,27 @@ export default function AdminGoogleBusinessPage() {
               key={o}
               onClick={() => setOffice(o)}
               className={`px-5 py-2 rounded-xl font-semibold text-sm transition-colors ${
-                office === o ? "bg-[#c41e3a] text-white" : "bg-white border border-gray-200 text-gray-600 hover:border-[#c41e3a]"
+                office === o ? "bg-accent text-white" : "bg-white border border-gray-200 text-gray-600 hover:border-accent"
               }`}
             >
               {o === "namangan" ? "Наманган" : "Ташкент"}
             </button>
           ))}
-          <button onClick={fetchReviews} className="ml-auto flex items-center gap-1.5 px-3 py-2 text-sm text-gray-500 hover:text-[#c41e3a]">
+          <button onClick={fetchReviews} className="ml-auto flex items-center gap-1.5 px-3 py-2 text-sm text-gray-500 hover:text-accent">
             <RefreshCw className="w-4 h-4" /> Обновить
           </button>
         </div>
 
         {/* Google Posts Generator */}
         <div className="bg-white rounded-2xl border p-6">
-          <h2 className="font-bold text-[#1a1a2e] mb-4">Генератор постов</h2>
+          <h2 className="font-bold text-ink mb-4">Генератор постов</h2>
           <div className="flex flex-wrap gap-2 mb-4">
             {POST_TOPICS.map((topic) => (
               <button
                 key={topic}
                 onClick={() => setPostTopic(topic)}
                 className={`px-3 py-1.5 text-xs rounded-lg border transition-colors ${
-                  postTopic === topic ? "border-[#c41e3a] text-[#c41e3a] bg-red-50" : "border-gray-200 text-gray-600 hover:border-gray-300"
+                  postTopic === topic ? "border-accent text-accent bg-red-50" : "border-gray-200 text-gray-600 hover:border-gray-300"
                 }`}
               >
                 {topic}
@@ -458,7 +458,7 @@ export default function AdminGoogleBusinessPage() {
             <button
               onClick={handleGeneratePost}
               disabled={!postTopic || generatingPost}
-              className="flex items-center gap-2 px-4 py-2 bg-[#c41e3a] text-white text-sm font-semibold rounded-xl disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 bg-accent text-white text-sm font-semibold rounded-xl disabled:opacity-50"
             >
               {generatingPost ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               Сгенерировать
@@ -470,7 +470,7 @@ export default function AdminGoogleBusinessPage() {
                 value={postContent}
                 onChange={(e) => setPostContent(e.target.value)}
                 rows={4}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm resize-none outline-none focus:border-[#c41e3a]"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm resize-none outline-none focus:border-accent"
               />
               <button
                 onClick={handlePublishPost}
@@ -484,7 +484,7 @@ export default function AdminGoogleBusinessPage() {
 
         {/* Reviews */}
         <div className="bg-white rounded-2xl border p-6">
-          <h2 className="font-bold text-[#1a1a2e] mb-4">
+          <h2 className="font-bold text-ink mb-4">
             Отзывы {office === "namangan" ? "Намангана" : "Ташкента"}
           </h2>
           <label className="flex items-center gap-2 text-xs text-gray-500 mb-4 cursor-pointer">
@@ -530,7 +530,7 @@ export default function AdminGoogleBusinessPage() {
                       <button
                         onClick={() => handleGenerateReviewResponse(review.reviewId, review.comment || "", review.starRating)}
                         disabled={generatingReview === review.reviewId}
-                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-gray-200 rounded-lg hover:border-[#c41e3a] hover:text-[#c41e3a] transition-colors disabled:opacity-50"
+                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-gray-200 rounded-lg hover:border-accent hover:text-accent transition-colors disabled:opacity-50"
                       >
                         {generatingReview === review.reviewId ? <Loader2 className="w-3 h-3 animate-spin" /> : "✨"}
                         Сгенерировать ответ AI
@@ -542,7 +542,7 @@ export default function AdminGoogleBusinessPage() {
                             value={reviewResponses[review.reviewId]}
                             onChange={(e) => setReviewResponses((prev) => ({ ...prev, [review.reviewId]: e.target.value }))}
                             rows={3}
-                            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl resize-none outline-none focus:border-[#c41e3a]"
+                            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl resize-none outline-none focus:border-accent"
                           />
                           <button
                             onClick={() => handlePublishReviewReply(review.reviewId)}

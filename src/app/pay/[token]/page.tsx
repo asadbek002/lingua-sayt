@@ -132,7 +132,7 @@ export default async function PayPage({
               <Link
                 key={l}
                 href={`/pay/${token}?lang=${l}`}
-                className={`px-2 py-1 rounded-md uppercase ${l === lang ? "bg-[#1a1a2e] text-white" : "text-gray-500 hover:bg-gray-200"}`}
+                className={`px-2 py-1 rounded-md uppercase ${l === lang ? "bg-ink text-white" : "text-gray-500 hover:bg-gray-200"}`}
               >
                 {l}
               </Link>
@@ -145,7 +145,7 @@ export default async function PayPage({
             {t.invoice}
             {invoice.number}
           </p>
-          <h1 className="text-xl font-bold text-[#1a1a2e] mt-1 mb-5">{t.title}</h1>
+          <h1 className="text-xl font-bold text-ink mt-1 mb-5">{t.title}</h1>
 
           <dl className="space-y-3 text-sm border-y border-gray-100 py-4 mb-5">
             <div className="flex justify-between gap-4">
@@ -160,7 +160,7 @@ export default async function PayPage({
 
           <div className="flex items-baseline justify-between mb-6">
             <span className="text-sm text-gray-500">{t.amount}</span>
-            <span className="text-3xl font-extrabold text-[#1a1a2e] tabular-nums">
+            <span className="text-3xl font-extrabold text-ink tabular-nums">
               {amount} <span className="text-base font-semibold text-gray-400">{t.sum}</span>
             </span>
           </div>
@@ -193,7 +193,7 @@ export default async function PayPage({
                 </p>
                 <p className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 mt-3">
                   {t.keepLink}{" "}
-                  <Link href="/buyurtmam" className="font-medium text-[#c41e3a] hover:underline">/buyurtmam</Link>
+                  <Link href="/buyurtmam" className="font-medium text-accent hover:underline">/buyurtmam</Link>
                 </p>
               </>
             ) : (
@@ -221,12 +221,12 @@ export default async function PayPage({
                         <li key={label} className="flex items-center gap-3 text-sm">
                           <span
                             className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
-                              done ? "bg-[#1a1a2e] text-white" : "border-2 border-gray-200"
+                              done ? "bg-ink text-white" : "border-2 border-gray-200"
                             }`}
                           >
                             {done && <Check className="w-3.5 h-3.5" />}
                           </span>
-                          <span className={i === step ? "font-semibold text-[#1a1a2e]" : done ? "text-gray-500" : "text-gray-400"}>
+                          <span className={i === step ? "font-semibold text-ink" : done ? "text-gray-500" : "text-gray-400"}>
                             {label}
                           </span>
                         </li>
@@ -258,7 +258,7 @@ export default async function PayPage({
           <p className="flex items-center justify-center gap-2 text-sm text-gray-500 mt-5">
             <Phone className="w-4 h-4" />
             {t.questions}:{" "}
-            <a href={`tel:${phone}`} className="font-semibold text-[#1a1a2e] hover:text-[#c41e3a]">
+            <a href={`tel:${phone}`} className="font-semibold text-ink hover:text-accent">
               {formatPhone(phone)}
             </a>
           </p>

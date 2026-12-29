@@ -242,7 +242,7 @@ export default function ChatWidget() {
     <div className="fixed bottom-4 right-4 z-50">
       {open && (
         <div className="mb-3 w-[min(22rem,calc(100vw-2rem))] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden">
-          <div className="bg-[#c41e3a] text-white px-4 py-3 flex items-center justify-between">
+          <div className="bg-accent text-white px-4 py-3 flex items-center justify-between">
             <span className="font-semibold text-sm">{t.title}</span>
             <button onClick={toggle} aria-label={t.close} className="p-1 hover:bg-white/10 rounded-lg">
               <X className="w-4 h-4" />
@@ -258,7 +258,7 @@ export default function ChatWidget() {
                 key={m.id}
                 className={`max-w-[85%] text-sm px-3 py-2 rounded-2xl whitespace-pre-wrap break-words ${
                   m.direction === "incoming"
-                    ? "ml-auto bg-[#c41e3a] text-white rounded-br-sm"
+                    ? "ml-auto bg-accent text-white rounded-br-sm"
                     : "bg-white border border-gray-100 text-gray-700 rounded-bl-sm"
                 }`}
               >
@@ -275,7 +275,7 @@ export default function ChatWidget() {
                 placeholder={t.phone}
                 inputMode="tel"
                 maxLength={30}
-                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#c41e3a]"
+                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-accent"
               />
             )}
             {error && <p className="text-xs text-red-500">{t.error}</p>}
@@ -285,13 +285,13 @@ export default function ChatWidget() {
                 onChange={(e) => setText(e.target.value)}
                 placeholder={t.placeholder}
                 maxLength={1000}
-                className="flex-1 px-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#c41e3a]"
+                className="flex-1 px-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-accent"
               />
               <button
                 type="submit"
                 disabled={sending || !text.trim()}
                 aria-label={t.send}
-                className="px-3 bg-[#c41e3a] text-white rounded-xl disabled:opacity-50"
+                className="px-3 bg-accent text-white rounded-xl disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -313,12 +313,12 @@ export default function ChatWidget() {
       <button
         onClick={toggle}
         aria-label={open ? t.close : t.open}
-        className="relative ml-auto flex w-16 h-16 items-center justify-center rounded-full bg-[#c41e3a] text-white shadow-lg hover:bg-[#a01830] transition-colors"
+        className="relative ml-auto flex w-16 h-16 items-center justify-center rounded-full bg-accent text-white shadow-lg hover:bg-accent-hover transition-colors"
       >
-        {teaser && !open && <span className="absolute inset-0 rounded-full bg-[#c41e3a] opacity-40 animate-ping" aria-hidden />}
+        {teaser && !open && <span className="absolute inset-0 rounded-full bg-accent opacity-40 animate-ping" aria-hidden />}
         {open ? <X className="w-7 h-7" /> : <MessageCircle className="w-7 h-7" />}
         {!open && unread > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-yellow-400 text-[#1a1a2e] text-xs font-bold flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-yellow-400 text-ink text-xs font-bold flex items-center justify-center">
             {unread}
           </span>
         )}

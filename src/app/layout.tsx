@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Golos_Text, Yeseva_One } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import { LocaleProvider } from "@/i18n/LocaleContext";
@@ -7,7 +7,8 @@ import ChatWidget from "@/components/ChatWidget";
 import ContactButtons from "@/components/ContactButtons";
 import PageViewTracker from "@/components/PageViewTracker";
 
-const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter" });
+const golos = Golos_Text({ subsets: ["latin", "cyrillic"], variable: "--font-golos", display: "swap" });
+const yeseva = Yeseva_One({ weight: "400", subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-yeseva", display: "swap" });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://linguatranslation.uz";
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" suppressHydrationWarning className={inter.variable}>
+    <html lang="ru" suppressHydrationWarning className={`${golos.variable} ${yeseva.variable}`}>
       <head>
         {GTM_ID && (
           <Script id="gtm-head" strategy="afterInteractive">

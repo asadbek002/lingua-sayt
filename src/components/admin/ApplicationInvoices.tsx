@@ -159,23 +159,23 @@ export default function ApplicationInvoices({
             placeholder="Сумма, сум"
             required
             autoFocus
-            className="w-36 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-[#c41e3a]"
+            className="w-36 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-accent"
           />
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             maxLength={200}
             placeholder="Описание (необязательно)"
-            className="flex-1 min-w-40 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-[#c41e3a]"
+            className="flex-1 min-w-40 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-accent"
           />
           <label className="flex items-center gap-1.5 text-xs text-gray-600 select-none">
-            <input type="checkbox" checked={sendSms} onChange={(e) => setSendSms(e.target.checked)} className="accent-[#c41e3a]" />
+            <input type="checkbox" checked={sendSms} onChange={(e) => setSendSms(e.target.checked)} className="accent-accent" />
             SMS клиенту
           </label>
           <button
             type="submit"
             disabled={busy}
-            className="flex items-center gap-1.5 text-sm px-3 py-1.5 bg-[#c41e3a] text-white font-semibold rounded-lg disabled:opacity-50"
+            className="flex items-center gap-1.5 text-sm px-3 py-1.5 bg-accent text-white font-semibold rounded-lg disabled:opacity-50"
           >
             {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             Создать ссылку
@@ -190,7 +190,7 @@ export default function ApplicationInvoices({
             setOpen(true);
             setNotice("");
           }}
-          className="flex items-center gap-1.5 text-xs font-medium text-[#c41e3a] hover:underline"
+          className="flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
         >
           <CreditCard className="w-3.5 h-3.5" />
           Выставить счёт (Payme / Click)

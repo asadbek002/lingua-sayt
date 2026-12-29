@@ -112,11 +112,11 @@ export default function ContactButtons() {
                 onClick={() => trackEvent("click_phone", { office: p.city })}
                 className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors"
               >
-                <span className="w-10 h-10 rounded-xl bg-red-50 text-[#c41e3a] flex items-center justify-center flex-shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-red-50 text-accent flex items-center justify-center flex-shrink-0">
                   <Phone className="w-[18px] h-[18px]" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-[#1a1a2e]">{p.cityI18n[locale] ?? p.city}</span>
+                  <span className="block text-sm font-semibold text-ink">{p.cityI18n[locale] ?? p.city}</span>
                   <span className="block text-xs text-gray-500 tabular-nums">{formatPhone(p.phone)}</span>
                 </span>
               </a>
@@ -128,10 +128,10 @@ export default function ContactButtons() {
               onClick={() => trackEvent("click_telegram")}
               className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors"
             >
-              <span className="w-10 h-10 rounded-xl bg-[#229ed9] text-white flex items-center justify-center flex-shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-telegram text-white flex items-center justify-center flex-shrink-0">
                 <Send className="w-[18px] h-[18px]" />
               </span>
-              <span className="flex-1 text-sm font-semibold text-[#1a1a2e]">Telegram</span>
+              <span className="flex-1 text-sm font-semibold text-ink">Telegram</span>
               <ChevronRight className="w-4 h-4 text-gray-300" />
             </a>
             <a
@@ -141,10 +141,10 @@ export default function ContactButtons() {
               onClick={() => trackEvent("click_whatsapp")}
               className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors"
             >
-              <span className="w-10 h-10 rounded-xl bg-[#25d366] text-white flex items-center justify-center flex-shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-whatsapp text-white flex items-center justify-center flex-shrink-0">
                 <MessageCircle className="w-[18px] h-[18px]" />
               </span>
-              <span className="flex-1 text-sm font-semibold text-[#1a1a2e]">WhatsApp</span>
+              <span className="flex-1 text-sm font-semibold text-ink">WhatsApp</span>
               <ChevronRight className="w-4 h-4 text-gray-300" />
             </a>
             <div className="border-t border-gray-100 mt-1 pt-2 px-1 pb-1">
@@ -155,7 +155,7 @@ export default function ContactButtons() {
                   setState("idle");
                   trackEvent("open_callback_form");
                 }}
-                className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#1a1a2e] text-white text-sm font-semibold rounded-xl hover:bg-[#2a2a4e] transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-2.5 bg-ink text-white text-sm font-semibold rounded-xl hover:bg-ink-2 transition-colors"
               >
                 <PhoneCall className="w-4 h-4" />
                 {t.callback}
@@ -169,7 +169,7 @@ export default function ContactButtons() {
           aria-label={open ? t.close : t.menu}
           aria-expanded={open}
           aria-controls="contact-menu"
-          className="flex w-14 h-14 items-center justify-center rounded-full bg-[#c41e3a] text-white shadow-lg shadow-[#c41e3a]/30 hover:bg-[#a01830] transition-colors"
+          className="flex w-14 h-14 items-center justify-center rounded-full bg-accent text-white shadow-lg shadow-accent/30 hover:bg-accent-hover transition-colors"
         >
           {open ? <X className="w-6 h-6" /> : <Phone className="w-6 h-6" />}
         </button>
@@ -179,7 +179,7 @@ export default function ContactButtons() {
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => setForm(false)}>
           <div className="bg-white rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between mb-1">
-              <h3 className="font-bold text-lg text-[#1a1a2e]">{t.title}</h3>
+              <h3 className="font-bold text-lg text-ink">{t.title}</h3>
               <button onClick={() => setForm(false)} aria-label={t.close} className="p-1 -mr-1 text-gray-400 hover:text-gray-600">
                 <X className="w-5 h-5" />
               </button>
@@ -198,7 +198,7 @@ export default function ContactButtons() {
                   minLength={2}
                   maxLength={60}
                   autoComplete="name"
-                  className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#c41e3a]"
+                  className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl outline-none focus:border-accent"
                 />
                 <input
                   value={phone}
@@ -208,13 +208,13 @@ export default function ContactButtons() {
                   inputMode="tel"
                   autoComplete="tel"
                   maxLength={25}
-                  className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#c41e3a]"
+                  className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl outline-none focus:border-accent"
                 />
                 {state === "error" && <p className="text-xs text-red-500">{t.error}</p>}
                 <button
                   type="submit"
                   disabled={state === "sending"}
-                  className="w-full py-2.5 bg-[#c41e3a] text-white text-sm font-semibold rounded-xl hover:bg-[#a01830] disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="w-full py-2.5 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent-hover disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {state === "sending" && <Loader2 className="w-4 h-4 animate-spin" />}
                   {t.send}

@@ -77,11 +77,11 @@ export default function ReviewsSection({ data }: { data: PublicReviews }) {
     <section id="reviews" className="py-16 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-[#c41e3a] text-sm font-semibold uppercase tracking-wider">{t.badge}</span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-[#1a1a2e]">{t.title}</h2>
+          <span className="text-accent text-sm font-semibold uppercase tracking-wider">{t.badge}</span>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-ink">{t.title}</h2>
           {data.averageRating && (
             <div className="mt-4 flex items-center justify-center gap-3 flex-wrap">
-              <span className="text-4xl font-black text-[#1a1a2e]">{data.averageRating.toFixed(1)}</span>
+              <span className="text-4xl font-black text-ink">{data.averageRating.toFixed(1)}</span>
               <Stars value={data.averageRating} />
               <span className="text-sm text-gray-500">
                 {t.from}
@@ -103,8 +103,8 @@ export default function ReviewsSection({ data }: { data: PublicReviews }) {
                 }}
                 className={`px-4 py-2 text-sm font-medium rounded-full border transition-colors ${
                   filter === o
-                    ? "bg-[#c41e3a] text-white border-[#c41e3a]"
-                    : "bg-white text-gray-600 border-gray-200 hover:border-[#c41e3a]"
+                    ? "bg-accent text-white border-accent"
+                    : "bg-white text-gray-600 border-gray-200 hover:border-accent"
                 }`}
               >
                 {o === "all" ? t.all : t.office[o]}
@@ -121,7 +121,7 @@ export default function ReviewsSection({ data }: { data: PublicReviews }) {
                 {r.text}
               </blockquote>
               <figcaption className="mt-4 pt-4 border-t border-gray-200 text-sm">
-                <span className="font-semibold text-[#1a1a2e]">{r.author || t.anonymous}</span>
+                <span className="font-semibold text-ink">{r.author || t.anonymous}</span>
                 <span className="block text-xs text-gray-500">
                   {t.office[r.office]} ·{" "}
                   {new Date(r.date).toLocaleDateString(DATE_LOCALE[locale] ?? "ru-RU", {
@@ -140,7 +140,7 @@ export default function ReviewsSection({ data }: { data: PublicReviews }) {
             <button
               type="button"
               onClick={() => setVisible((v) => v + PAGE_SIZE * 2)}
-              className="px-6 py-3 text-sm font-semibold text-white bg-[#c41e3a] rounded-xl hover:bg-[#a51830] transition-colors"
+              className="px-6 py-3 text-sm font-semibold text-white bg-accent rounded-xl hover:bg-[#a51830] transition-colors"
             >
               {t.showMore} (+{Math.min(PAGE_SIZE * 2, filtered.length - shown.length)})
             </button>
@@ -154,7 +154,7 @@ export default function ReviewsSection({ data }: { data: PublicReviews }) {
               href={REVIEW_LINKS[o]}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 text-sm font-semibold text-[#c41e3a] border border-[#c41e3a] rounded-xl hover:bg-red-50 transition-colors"
+              className="px-5 py-2.5 text-sm font-semibold text-accent border border-accent rounded-xl hover:bg-red-50 transition-colors"
             >
               {t.leave} · {t.office[o]}
             </a>

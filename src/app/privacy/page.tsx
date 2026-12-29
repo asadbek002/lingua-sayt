@@ -106,12 +106,12 @@ export default function PrivacyPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
           {POLICY.map((lang) => (
             <article key={lang.id} id={lang.id} lang={lang.id}>
-              <h1 className="text-3xl font-bold text-[#1a1a2e] mb-2">{lang.title}</h1>
+              <h1 className="text-3xl font-bold text-ink mb-2">{lang.title}</h1>
               <p className="text-sm text-gray-500 mb-6">{lang.updated}</p>
               <div className="space-y-5">
                 {lang.blocks.map((b) => (
                   <section key={b.h}>
-                    <h2 className="text-lg font-semibold text-[#1a1a2e] mb-1.5">{b.h}</h2>
+                    <h2 className="text-lg font-semibold text-ink mb-1.5">{b.h}</h2>
                     <p className="text-gray-700 leading-relaxed">{b.p}</p>
                   </section>
                 ))}

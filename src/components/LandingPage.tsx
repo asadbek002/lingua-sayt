@@ -25,8 +25,8 @@ export default function LandingPage({
       <Header />
       <main className="pt-16 lg:pt-20">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#1a1a2e] to-[#16213e] py-14 sm:py-20 text-white">
-          <div aria-hidden="true" className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#c41e3a]/20 blur-3xl" />
+        <section className="relative overflow-hidden bg-gradient-to-br from-ink to-ink-2 py-14 sm:py-20 text-white">
+          <div aria-hidden="true" className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-accent/20 blur-3xl" />
           <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-[32px] sm:text-5xl font-bold tracking-tight leading-[1.15] mb-4 text-balance">{title}</h1>
             <p className="text-base sm:text-lg text-gray-300 leading-relaxed mb-8 max-w-2xl mx-auto">{subtitle}</p>
@@ -39,7 +39,7 @@ export default function LandingPage({
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="#application"
-                className="inline-flex items-center justify-center h-12 px-7 bg-[#c41e3a] text-white font-semibold rounded-xl hover:bg-[#a01830] transition-colors shadow-lg shadow-black/20 whitespace-nowrap"
+                className="inline-flex items-center justify-center h-12 px-7 bg-accent text-white font-semibold rounded-xl hover:bg-accent-hover transition-colors shadow-lg shadow-black/20 whitespace-nowrap"
               >
                 Оставить заявку
               </a>
@@ -59,11 +59,11 @@ export default function LandingPage({
         {/* Benefits */}
         <section className="py-12 sm:py-16 bg-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a2e] mb-6">Преимущества</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-6">Преимущества</h2>
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
               {benefits.map((b) => (
                 <div key={b} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#c41e3a] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                   <p className="text-gray-700">{b}</p>
                 </div>
               ))}
@@ -79,14 +79,14 @@ export default function LandingPage({
                 <a
                   key={p.phone}
                   href={`tel:${p.phone}`}
-                  className="flex items-center gap-3 p-3 bg-white rounded-xl border border-gray-200 hover:border-[#c41e3a] transition-colors group"
+                  className="flex items-center gap-3 p-3 bg-white rounded-xl border border-gray-200 hover:border-accent transition-colors group"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-red-50 text-[#c41e3a] flex items-center justify-center flex-shrink-0">
+                  <span className="w-10 h-10 rounded-lg bg-red-50 text-accent flex items-center justify-center flex-shrink-0">
                     <Phone className="w-4 h-4" />
                   </span>
                   <span>
                     <span className="block text-xs text-gray-500">{p.label}</span>
-                    <span className="block text-sm font-semibold text-[#1a1a2e] tabular-nums group-hover:text-[#c41e3a]">{formatPhone(p.phone)}</span>
+                    <span className="block text-sm font-semibold text-ink tabular-nums group-hover:text-accent">{formatPhone(p.phone)}</span>
                   </span>
                 </a>
               ))}
@@ -100,11 +100,11 @@ export default function LandingPage({
         {/* FAQ */}
         <section className="py-12 sm:py-16 bg-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a2e] mb-6">Вопросы и ответы</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-6">Вопросы и ответы</h2>
             <div className="space-y-3">
               {faqs.map((faq) => (
                 <details key={faq.question} className="group bg-gray-50 rounded-2xl border border-transparent open:border-gray-100 open:bg-white open:shadow-sm transition-colors">
-                  <summary className="flex items-center justify-between gap-4 p-4 sm:p-5 font-semibold text-[#1a1a2e] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 p-4 sm:p-5 font-semibold text-ink cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                     {faq.question}
                     <ChevronDown className="w-5 h-5 text-gray-500 flex-shrink-0 transition-transform group-open:rotate-180" />
                   </summary>

@@ -1,7 +1,8 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
-import { ChevronRight, CheckCircle2 } from "lucide-react";
+import { ChevronRight, Check, Phone } from "lucide-react";
+import { company } from "@/data/company";
 import type { Locale } from "@/i18n/config";
 import { localizedPath } from "@/i18n/routes";
 import { getServiceDef, serviceLabel } from "@/data/servicePages";
@@ -11,9 +12,9 @@ import Link from "next/link";
 import { priceList } from "@/data/priceList";
 
 const UI = {
-  ru: { prices: "Прайс-лист", doc: "Документ", price: "Цена", term: "Срок", order: "Заказать онлайн", home: "Главная", cta: "Оставить заявку", benefits: "Преимущества", faq: "Часто задаваемые вопросы", other: "Другие услуги" },
-  uz: { prices: "Narxlar ro'yxati", doc: "Hujjat", price: "Narx", term: "Muddat", order: "Onlayn buyurtma", home: "Bosh sahifa", cta: "Ariza qoldirish", benefits: "Afzalliklar", faq: "Ko'p so'raladigan savollar", other: "Boshqa xizmatlar" },
-  en: { prices: "Price list", doc: "Document", price: "Price", term: "Turnaround", order: "Order online", home: "Home", cta: "Send a request", benefits: "Benefits", faq: "Frequently asked questions", other: "Other services" },
+  ru: { prices: "Прайс-лист", doc: "Документ", price: "Цена", term: "Срок", order: "Заказать онлайн", home: "Главная", cta: "Оставить заявку", call: "Позвонить", benefits: "Преимущества", faq: "Часто задаваемые вопросы", other: "Другие услуги" },
+  uz: { prices: "Narxlar ro'yxati", doc: "Hujjat", price: "Narx", term: "Muddat", order: "Onlayn buyurtma", home: "Bosh sahifa", cta: "Ariza qoldirish", call: "Qo'ng'iroq", benefits: "Afzalliklar", faq: "Ko'p so'raladigan savollar", other: "Boshqa xizmatlar" },
+  en: { prices: "Price list", doc: "Document", price: "Price", term: "Turnaround", order: "Order online", home: "Home", cta: "Send a request", call: "Call", benefits: "Benefits", faq: "Frequently asked questions", other: "Other services" },
 } as const;
 
 function formatPrice(price: string, lang: Locale) {
@@ -36,22 +37,24 @@ export default function ServicePage({ slug, lang }: { slug: string; lang: Locale
     breadcrumbSchema(breadcrumbs),
   ];
 
+  const phone = company.offices[0]?.phone;
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
-      <main className="pt-16 lg:pt-20">
+      <main className="pt-[var(--nav-height)]">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-[#1a1a2e] to-[#16213e] py-12 sm:py-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-1 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <section className="py-10 sm:py-16 lg:py-20">
+          <div className="container">
+            <nav className="flex flex-wrap items-center gap-1 small mb-8" aria-label="Breadcrumb">
               {breadcrumbs.map((crumb, idx) => (
                 <span key={crumb.url} className="flex items-center gap-1">
-                  {idx > 0 && <ChevronRight className="w-3 h-3" />}
+                  {idx > 0 && <ChevronRight aria-hidden="true" className="w-3 h-3" />}
                   {idx === breadcrumbs.length - 1 ? (
-                    <span className="text-gray-300">{crumb.name}</span>
+                    <span className="text-ink-2">{crumb.name}</span>
                   ) : (
-                    <a href={crumb.url} className="hover:text-white transition-colors">
+                    <a href={crumb.url} className="link">
                       {crumb.name}
                     </a>
                   )}
@@ -59,74 +62,82 @@ export default function ServicePage({ slug, lang }: { slug: string; lang: Locale
               ))}
             </nav>
 
-            <h1 className="text-[32px] sm:text-5xl font-bold tracking-tight leading-[1.15] text-white mb-4 text-balance">{copy.h1}</h1>
-            <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-8">{copy.intro}</p>
-            <a
-              href="#application"
-              className="inline-flex items-center justify-center h-12 px-7 bg-[#c41e3a] shadow-lg shadow-black/20 whitespace-nowrap text-white font-semibold rounded-xl hover:bg-[#a01830] transition-colors"
-            >
-              {ui.cta}
-            </a>
-          </div>
-        </section>
-
-        {/* Benefits */}
-        <section className="py-14 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-[#1a1a2e] mb-8">{ui.benefits}</h2>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {copy.benefits.map((b) => (
-                <div key={b} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#c41e3a] flex-shrink-0 mt-0.5" />
-                  <p className="text-gray-700">{b}</p>
+            <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-20 items-start">
+              <div>
+                <h1 className="text-ink !text-[clamp(2.25rem,3.6vw+1rem,4.25rem)]">{copy.h1}</h1>
+                <p className="lead mt-6 text-ink-2">{copy.intro}</p>
+                <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <Link href="/buyurtma" className="btn">
+                    {ui.order}
+                  </Link>
+                  <a href="#application" className="btn--plain">
+                    {ui.cta}
+                  </a>
+                  {phone && (
+                    <a href={`tel:${phone}`} className="btn--plain">
+                      <Phone aria-hidden="true" className="w-4 h-4" />
+                      {ui.call}
+                    </a>
+                  )}
                 </div>
-              ))}
+              </div>
+              <div className="well p-6 sm:p-8">
+                <h2 className="!text-[clamp(1.375rem,1vw+1rem,1.75rem)] text-ink pb-4 border-b border-gold">{ui.benefits}</h2>
+                <ul>
+                  {copy.benefits.map((b) => (
+                    <li key={b} className="flex items-start gap-3 py-3.5 border-b border-dotted border-gold last:border-0">
+                      <Check aria-hidden="true" className="w-4 h-4 mt-1 text-accent flex-shrink-0" />
+                      <span className="text-ink">{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Article */}
-        <section className="py-14 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <section className="py-[var(--section-gap-s)] bg-paper-2 border-y border-rule">
+          <div className="container">
             {copy.sections.map((section) => (
-              <div key={section.heading}>
-                <h2 className="text-2xl font-bold text-[#1a1a2e] mb-4">{section.heading}</h2>
-                {section.paragraphs.map((p, i) => (
-                  <p key={i} className="text-gray-700 leading-relaxed mb-3">{p}</p>
-                ))}
+              <div key={section.heading} className="grid lg:grid-cols-12 gap-x-8 gap-y-4 py-10 first:pt-0 last:pb-0 border-b border-rule last:border-0">
+                <h2 className="lg:col-span-5 text-ink !text-[clamp(1.75rem,1.6vw+1rem,2.75rem)]">{section.heading}</h2>
+                <div className="lg:col-span-6 lg:col-start-7 space-y-4">
+                  {section.paragraphs.map((p, i) => (
+                    <p key={i} className="text-ink-2 leading-relaxed max-w-[65ch]">{p}</p>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
         </section>
 
         {def.priceTable && (
-          <section className="py-14 bg-white" id="price-table">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-              <h2 className="text-2xl font-bold text-[#1a1a2e] mb-6">{ui.prices}</h2>
-              <div className="overflow-x-auto rounded-xl border border-gray-200">
-                <table className="w-full text-left text-sm sm:text-base">
-                  <thead className="bg-gray-50 text-gray-600">
-                    <tr>
-                      <th className="px-4 py-3 font-semibold">{ui.doc}</th>
-                      <th className="px-4 py-3 font-semibold whitespace-nowrap">{ui.price}</th>
-                      <th className="px-4 py-3 font-semibold">{ui.term}</th>
+          <section className="py-[var(--section-gap-s)]" id="price-table">
+            <div className="container">
+              <h2 className="text-ink">{ui.prices}</h2>
+              <table className="mt-10 w-full text-left border-t-2 border-ink">
+                <thead>
+                  <tr className="border-b border-rule">
+                    <th className="py-3 pr-4 small font-semibold">{ui.doc}</th>
+                    <th className="py-3 pr-4 small font-semibold hidden sm:table-cell">{ui.term}</th>
+                    <th className="py-3 small font-semibold text-right whitespace-nowrap">{ui.price}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceList.map((item) => (
+                    <tr key={item.id} className="border-b border-dotted border-gold align-baseline">
+                      <td className="py-4 pr-4 text-ink font-medium">
+                        {item.title[lang]}
+                        <span className="block sm:hidden small mt-1">{item.duration[lang]}</span>
+                      </td>
+                      <td className="py-4 pr-4 text-ink-2 hidden sm:table-cell">{item.duration[lang]}</td>
+                      <td className="py-4 text-right font-display text-xl text-ink whitespace-nowrap num">{formatPrice(item.regularPrice, lang)}</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {priceList.map((item) => (
-                      <tr key={item.id} className="border-t border-gray-100">
-                        <td className="px-4 py-3 text-[#1a1a2e]">{item.title[lang]}</td>
-                        <td className="px-4 py-3 font-semibold whitespace-nowrap">{formatPrice(item.regularPrice, lang)}</td>
-                        <td className="px-4 py-3 text-gray-600">{item.duration[lang]}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <Link
-                href="/buyurtma"
-                className="mt-6 inline-flex items-center rounded-xl bg-[#c41e3a] px-6 py-3 font-semibold text-white hover:bg-[#a01830]"
-              >
+                  ))}
+                </tbody>
+              </table>
+              <Link href="/buyurtma" className="btn mt-10">
                 {ui.order}
               </Link>
             </div>
@@ -136,17 +147,17 @@ export default function ServicePage({ slug, lang }: { slug: string; lang: Locale
         <ContactForm />
 
         {/* FAQ */}
-        <section className="py-14 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-[#1a1a2e] mb-8">{ui.faq}</h2>
-            <div className="space-y-4">
+        <section className="py-[var(--section-gap-s)]">
+          <div className="container grid lg:grid-cols-12 gap-x-8 gap-y-10">
+            <h2 className="lg:col-span-4 text-ink">{ui.faq}</h2>
+            <div className="lg:col-span-8 rule-top">
               {copy.faqs.map((faq) => (
-                <details key={faq.question} className="group p-5 bg-gray-50 rounded-2xl border border-gray-100 cursor-pointer">
-                  <summary className="font-semibold text-[#1a1a2e] list-none flex items-center justify-between">
+                <details key={faq.question} className="group border-b border-rule">
+                  <summary className="cursor-pointer list-none flex items-center justify-between gap-6 py-6 font-display text-[clamp(1.125rem,0.6vw+1rem,1.5rem)] leading-snug text-ink hover:text-accent transition-colors">
                     {faq.question}
-                    <ChevronRight className="w-5 h-5 text-gray-500 group-open:rotate-90 transition-transform flex-shrink-0" />
+                    <ChevronRight aria-hidden="true" className="w-5 h-5 text-muted group-open:rotate-90 transition-transform flex-shrink-0" />
                   </summary>
-                  <p className="mt-3 text-gray-600 text-sm leading-relaxed">{faq.answer}</p>
+                  <p className="pb-6 text-ink-2 leading-relaxed max-w-[65ch]">{faq.answer}</p>
                 </details>
               ))}
             </div>
@@ -154,20 +165,18 @@ export default function ServicePage({ slug, lang }: { slug: string; lang: Locale
         </section>
 
         {/* Related Services */}
-        <section className="py-12 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl font-bold text-[#1a1a2e] mb-6">{ui.other}</h2>
-            <div className="flex flex-wrap gap-3">
+        <section className="pb-[var(--section-gap-s)]">
+          <div className="container">
+            <h2 className="text-ink !text-[clamp(1.5rem,1vw+1rem,2.25rem)]">{ui.other}</h2>
+            <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-rule">
               {def.related.map((rel) => (
-                <a
-                  key={rel}
-                  href={localizedPath(`/${rel}`, lang)}
-                  className="px-4 py-2 bg-white rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:border-[#c41e3a] hover:text-[#c41e3a] transition-colors"
-                >
-                  {serviceLabel(rel, lang)}
-                </a>
+                <li key={rel} className="border-b border-rule">
+                  <a href={localizedPath(`/${rel}`, lang)} className="block py-4 font-medium text-ink hover:text-accent transition-colors">
+                    {serviceLabel(rel, lang)}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       </main>

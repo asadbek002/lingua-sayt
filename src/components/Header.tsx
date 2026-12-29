@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, Send, ChevronDown, Check } from "lucide-react";
+import { Menu, X, Send, ChevronDown, Check, Phone } from "lucide-react";
 import { company } from "@/data/company";
 import { useLocale } from "@/i18n/LocaleContext";
 import { locales, localeLabels, localeLongLabels, type Locale } from "@/i18n/config";
@@ -12,21 +12,23 @@ import { isLocalizedPage, localizedPath, splitLocalePath } from "@/i18n/routes";
 
 export function BrandLogo({ dark = false, compact = false }: { dark?: boolean; compact?: boolean }) {
   return (
-    <span className="flex items-center gap-3">
-      <span className={`relative flex-shrink-0 ${compact ? "w-10 h-10" : "w-11 h-11"}`}>
+    <span className="flex items-center gap-2.5 sm:gap-3">
+      <span className={`relative flex-shrink-0 ${compact ? "w-9 h-9" : "w-9 h-9 sm:w-11 sm:h-11"}`}>
         <Image src="/images/logo-mark.png" alt="" fill sizes="44px" className="object-contain" priority={!dark} />
       </span>
       <span className="leading-none">
-        <span className={`block text-xl font-extrabold tracking-tight ${dark ? "text-white" : "text-[#1a1a2e]"}`}>
+        <span className={`block text-xl font-extrabold tracking-tight ${dark ? "text-paper" : "text-ink"}`}>
           LINGUA
         </span>
-        <span className={`block mt-1 text-[11px] font-semibold tracking-[0.22em] uppercase ${dark ? "text-red-400" : "text-[#c41e3a]"}`}>
+        <span className={`block mt-1 text-[11px] font-semibold tracking-[0.22em] uppercase ${dark ? "text-gold-2" : "text-accent"}`}>
           Translation
         </span>
       </span>
     </span>
   );
 }
+
+const SHORT_ORDER: Record<string, string> = { ru: "Заказать", uz: "Buyurtma", en: "Order" };
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -94,26 +96,26 @@ export default function Header() {
         onClick={() => setLangOpen(!langOpen)}
         aria-haspopup="listbox"
         aria-expanded={langOpen}
-        className="flex items-center gap-1 h-10 px-3 text-sm font-semibold text-gray-700 border border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors"
+        className="flex items-center gap-1 h-11 px-3 text-sm font-semibold text-ink border border-rule rounded-pill hover:border-ink-2 active:bg-paper-3 transition-colors"
       >
         {localeLabels[locale]}
-        <ChevronDown className={`w-3.5 h-3.5 text-gray-500 transition-transform ${langOpen ? "rotate-180" : ""}`} />
+        <ChevronDown aria-hidden="true" className={`w-3.5 h-3.5 text-muted transition-transform ${langOpen ? "rotate-180" : ""}`} />
       </button>
       {langOpen && (
-        <div className="absolute right-0 top-full mt-2 bg-white border border-gray-100 rounded-xl shadow-lg p-1 z-50 min-w-[160px]" role="listbox">
+        <div className="absolute right-0 top-full mt-2 bg-paper-2 border-2 border-ink shadow-card p-1 z-50 min-w-[170px]" role="listbox">
           {locales.map((l) => (
             <button
               key={l}
               role="option"
               aria-selected={l === locale}
               onClick={() => handleLocale(l)}
-              className={`w-full text-left px-3 py-2 text-sm rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-2.5 ${
-                l === locale ? "text-[#c41e3a] font-semibold" : "text-gray-700"
+              className={`w-full text-left px-3 py-2.5 text-sm hover:bg-paper-3 active:bg-paper transition-colors flex items-center gap-2.5 ${
+                l === locale ? "text-accent font-semibold" : "text-ink-2"
               }`}
             >
-              <span className="w-6 text-xs font-bold text-gray-500">{localeLabels[l]}</span>
+              <span className="w-6 text-xs font-bold text-muted">{localeLabels[l]}</span>
               <span className="flex-1">{localeLongLabels[l]}</span>
-              {l === locale && <Check className="w-4 h-4" />}
+              {l === locale && <Check aria-hidden="true" className="w-4 h-4" />}
             </button>
           ))}
         </div>
@@ -121,25 +123,27 @@ export default function Header() {
     </div>
   );
 
+  const phone = company.phones[0]?.phone;
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b transition-shadow ${
-        scrolled ? "border-gray-100 shadow-sm" : "border-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 bg-paper/95 backdrop-blur-sm border-b transition-colors ${
+        scrolled ? "border-rule" : "border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-6 h-16 lg:h-20">
+      <div className="container">
+        <div className="flex items-center justify-between gap-4 h-[var(--nav-height)]">
           <Link href={home} className="flex-shrink-0" aria-label="Lingua Translation" onClick={() => setMenuOpen(false)}>
             <BrandLogo />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main">
+          <nav className="hidden xl:flex items-center gap-5" aria-label="Main">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 rounded-lg text-[15px] font-medium text-gray-600 hover:text-[#1a1a2e] hover:bg-gray-50 transition-colors whitespace-nowrap"
+                className="py-2 text-[15px] font-medium text-ink-2 hover:text-accent underline-offset-8 hover:underline decoration-2 transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -147,36 +151,33 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {LangSwitch}
-            <a
-              href={company.socialLinks.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Telegram"
-              title="Telegram"
-              className="hidden sm:flex w-10 h-10 items-center justify-center text-[#0088cc] border border-gray-200 rounded-lg hover:bg-blue-50 hover:border-blue-100 transition-colors"
-            >
-              <Send className="w-[18px] h-[18px]" />
-            </a>
+            <span className="hidden sm:block">{LangSwitch}</span>
             <Link
               href="/buyurtmam"
-              className="hidden lg:inline-flex items-center h-10 px-3 text-[15px] font-medium text-gray-600 hover:text-[#c41e3a] transition-colors whitespace-nowrap"
+              className="hidden lg:inline-flex items-center h-11 px-2 text-[15px] font-medium text-ink-2 hover:text-accent transition-colors whitespace-nowrap"
             >
               {t.nav.track}
             </Link>
-            <Link
-              href="/buyurtma"
-              className="hidden md:inline-flex items-center h-10 px-5 bg-[#c41e3a] text-white text-[15px] font-semibold rounded-lg hover:bg-[#a01830] transition-colors shadow-sm whitespace-nowrap"
-            >
-              {t.nav.order}
+            {phone && (
+              <a
+                href={`tel:${phone}`}
+                aria-label={t.contacts.call}
+                className="md:hidden flex w-11 h-11 items-center justify-center text-ink border border-rule rounded-pill active:bg-paper-3"
+              >
+                <Phone aria-hidden="true" className="w-[18px] h-[18px]" />
+              </a>
+            )}
+            <Link href="/buyurtma" className="btn !min-h-11 !px-4 sm:!px-5 text-[15px]">
+              <span className="sm:hidden">{SHORT_ORDER[locale] ?? SHORT_ORDER.ru}</span>
+              <span className="hidden sm:inline">{t.nav.order}</span>
             </Link>
             <button
-              className="xl:hidden flex w-10 h-10 items-center justify-center text-gray-700 rounded-lg hover:bg-gray-50"
+              className="xl:hidden flex w-11 h-11 items-center justify-center text-ink"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? "Close menu" : "Menu"}
               aria-expanded={menuOpen}
             >
-              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {menuOpen ? <X aria-hidden="true" className="w-6 h-6" /> : <Menu aria-hidden="true" className="w-6 h-6" />}
             </button>
           </div>
         </div>
@@ -184,54 +185,42 @@ export default function Header() {
 
       {/* Mobile / tablet menu */}
       {menuOpen && (
-        <div className="xl:hidden absolute inset-x-0 top-full h-[calc(100dvh-4rem)] lg:h-[calc(100dvh-5rem)] bg-white border-t border-gray-100 overflow-y-auto overscroll-contain">
-          <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4" aria-label="Mobile">
+        <div className="xl:hidden absolute inset-x-0 top-full h-[calc(100dvh-var(--nav-height))] bg-paper border-t-2 border-ink overflow-y-auto overscroll-contain">
+          <nav className="container py-4" aria-label="Mobile">
+            <div className="sm:hidden pb-3">{LangSwitch}</div>
             {[{ label: t.nav.home, href: path === "/" ? "#hero" : home }, ...navLinks].map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="flex items-center py-3.5 text-lg font-semibold text-[#1a1a2e] border-b border-gray-100"
+                className="flex items-center py-3.5 font-display text-2xl text-ink border-b border-rule"
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}
               </a>
             ))}
             <div className="pt-6 grid gap-3">
-              <Link
-                href="/buyurtma"
-                className="flex items-center justify-center h-12 bg-[#c41e3a] text-white text-base font-semibold rounded-xl"
-                onClick={() => setMenuOpen(false)}
-              >
+              <Link href="/buyurtma" className="btn w-full" onClick={() => setMenuOpen(false)}>
                 {t.nav.order}
               </Link>
-              <Link
-                href="/buyurtmam"
-                className="flex items-center justify-center h-12 text-[#1a1a2e] text-base font-semibold border-2 border-gray-200 rounded-xl"
-                onClick={() => setMenuOpen(false)}
-              >
+              <Link href="/buyurtmam" className="btn btn--ink w-full" onClick={() => setMenuOpen(false)}>
                 {t.nav.track}
               </Link>
-              <a
-                href={anchor("application")}
-                className="flex items-center justify-center h-12 text-[#c41e3a] text-base font-semibold border-2 border-[#c41e3a] rounded-xl"
-                onClick={() => setMenuOpen(false)}
-              >
+              <a href={anchor("application")} className="btn--plain justify-center" onClick={() => setMenuOpen(false)}>
                 {t.nav.apply}
               </a>
               <a
                 href={company.socialLinks.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 h-12 text-[#0088cc] text-base font-semibold border-2 border-[#0088cc] rounded-xl"
+                className="btn--plain justify-center !text-telegram"
               >
-                <Send className="w-4 h-4" />
+                <Send aria-hidden="true" className="w-4 h-4" />
                 {t.nav.telegram}
               </a>
             </div>
           </nav>
         </div>
       )}
-
     </header>
   );
 }

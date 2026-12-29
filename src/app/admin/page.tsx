@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
   if (checking) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#c41e3a] animate-spin" />
+        <Loader2 className="w-6 h-6 text-accent animate-spin" />
       </div>
     );
   }
@@ -69,10 +69,10 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 bg-[#c41e3a] rounded-xl flex items-center justify-center mb-4">
+          <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center mb-4">
             <span className="text-white text-xl font-black">L</span>
           </div>
-          <h1 className="text-xl font-bold text-[#1a1a2e]">Lingua Translation</h1>
+          <h1 className="text-xl font-bold text-ink">Lingua Translation</h1>
           <p className="text-sm text-gray-400 mt-1">Панель управления</p>
         </div>
 
@@ -87,7 +87,7 @@ export default function AdminLoginPage() {
             }}
             onKeyDown={(e) => e.key === "Enter" && handleLogin()}
             className={`w-full px-4 py-2.5 rounded-xl border text-sm outline-none transition-colors ${
-              error ? "border-red-300 bg-red-50" : "border-gray-200 focus:border-[#c41e3a]"
+              error ? "border-red-300 bg-red-50" : "border-gray-200 focus:border-accent"
             }`}
             autoFocus
           />
@@ -95,7 +95,7 @@ export default function AdminLoginPage() {
           <button
             onClick={handleLogin}
             disabled={loading}
-            className="w-full py-2.5 bg-[#c41e3a] text-white text-sm font-semibold rounded-xl hover:bg-[#a01830] transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+            className="w-full py-2.5 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent-hover transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             Войти

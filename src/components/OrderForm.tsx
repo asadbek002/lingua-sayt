@@ -200,23 +200,22 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
   };
 
   const input = (bad?: string) =>
-    `w-full px-4 py-3 rounded-xl border text-base sm:text-sm text-[#1a1a2e] placeholder:text-gray-400 outline-none transition-colors focus:ring-4 ${
-      bad ? "border-red-300 bg-red-50 focus:ring-red-100" : "border-gray-200 hover:border-gray-300 focus:border-[#c41e3a] focus:ring-red-50"
+    `w-full px-4 py-3 rounded-xl border text-base sm:text-sm text-ink placeholder:text-gray-400 outline-none transition-colors focus:ring-4 ${
+      bad ? "border-red-300 bg-red-50 focus:ring-red-100" : "border-gray-200 hover:border-gray-300 focus:border-accent focus:ring-red-50"
     }`;
 
   return (
     <section className="pt-24 lg:pt-32 pb-32 lg:pb-20 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-8 lg:mb-10">
-          <span className="text-[#c41e3a] text-sm font-semibold uppercase tracking-wider">{t.badge}</span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#1a1a2e] leading-tight">{t.title}</h1>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-ink leading-tight">{t.title}</h1>
           <p className="mt-3 text-gray-500">{t.subtitle}</p>
         </div>
 
         <form onSubmit={submit} noValidate className="grid lg:grid-cols-[1fr_340px] gap-6 lg:gap-8 items-start">
           <div className="space-y-6">
             {/* 1. Document */}
-            <div id="order-itemId" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
+            <div id="order-itemId" className="bg-white rounded-none border border-gray-100 shadow-sm p-5 sm:p-6">
               <Step n={1} title={t.step1} />
               <div role="radiogroup" aria-label={t.step1} className="grid sm:grid-cols-2 gap-2.5">
                 {orderableItems.map((it) => {
@@ -232,21 +231,21 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                         setErrors((er) => ({ ...er, itemId: undefined }));
                       }}
                       className={`relative text-left rounded-xl border-2 p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-100 ${
-                        active ? "border-[#c41e3a] bg-red-50/40" : "border-gray-100 hover:border-gray-200"
+                        active ? "border-accent bg-red-50/40" : "border-gray-100 hover:border-gray-200"
                       }`}
                     >
                       {active && (
-                        <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-[#c41e3a] text-white flex items-center justify-center">
+                        <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-accent text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" />
                         </span>
                       )}
-                      <span className="block pr-7 text-sm font-semibold text-[#1a1a2e] leading-snug">{it.title[locale]}</span>
+                      <span className="block pr-7 text-sm font-semibold text-ink leading-snug">{it.title[locale]}</span>
                       <span className="mt-2 flex items-center justify-between gap-2 text-xs">
                         <span className="flex items-center gap-1 text-gray-500">
                           <Clock className="w-3.5 h-3.5" />
                           {it.duration[locale]}
                         </span>
-                        <span className="font-bold text-[#c41e3a] tabular-nums whitespace-nowrap">
+                        <span className="font-bold text-accent tabular-nums whitespace-nowrap">
                           {fmt(parsePrice(it.regularPrice)!)} {t.sum}
                         </span>
                       </span>
@@ -268,7 +267,7 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-10 text-center font-bold text-[#1a1a2e] tabular-nums" aria-live="polite">{quantity}</span>
+                  <span className="w-10 text-center font-bold text-ink tabular-nums" aria-live="polite">{quantity}</span>
                   <button
                     type="button"
                     aria-label="+"
@@ -283,18 +282,18 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
 
               <p className="mt-4 text-sm text-gray-500">
                 {t.other}{" "}
-                <Link href={`${localizedPath("/", locale)}#application`} className="font-semibold text-[#c41e3a] hover:underline">
+                <Link href={`${localizedPath("/", locale)}#application`} className="font-semibold text-accent hover:underline">
                   {t.otherLink}
                 </Link>
               </p>
             </div>
 
             {/* 2. File */}
-            <div id="order-file" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
+            <div id="order-file" className="bg-white rounded-none border border-gray-100 shadow-sm p-5 sm:p-6">
               <Step n={2} title={t.step2} />
               {file ? (
                 <div className="flex items-center gap-3 rounded-xl bg-gray-50 border border-gray-100 p-3.5">
-                  <FileText className="w-5 h-5 text-[#c41e3a] flex-shrink-0" />
+                  <FileText className="w-5 h-5 text-accent flex-shrink-0" />
                   <span className="flex-1 min-w-0 truncate text-sm font-medium text-gray-800">{file.name}</span>
                   <button
                     type="button"
@@ -311,11 +310,11 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
               ) : (
                 <label
                   className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed py-8 px-4 text-center cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-red-50 ${
-                    errors.file ? "border-red-300 bg-red-50" : "border-gray-200 hover:border-[#c41e3a] hover:bg-red-50/30"
+                    errors.file ? "border-red-300 bg-red-50" : "border-gray-200 hover:border-accent hover:bg-red-50/30"
                   }`}
                 >
-                  <Upload className="w-6 h-6 text-[#c41e3a]" />
-                  <span className="text-sm font-semibold text-[#1a1a2e]">{t.upload}</span>
+                  <Upload className="w-6 h-6 text-accent" />
+                  <span className="text-sm font-semibold text-ink">{t.upload}</span>
                   <input ref={fileRef} type="file" accept={ACCEPT} onChange={pickFile} className="sr-only" />
                 </label>
               )}
@@ -324,7 +323,7 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
             </div>
 
             {/* 3. Details */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
+            <div className="bg-white rounded-none border border-gray-100 shadow-sm p-5 sm:p-6">
               <Step n={3} title={t.step3} />
               <div className="grid sm:grid-cols-2 gap-4">
                 <label id="order-fullName" className="block">
@@ -346,7 +345,7 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                     <label
                       key={c}
                       className={`flex items-center justify-center h-12 rounded-xl border-2 text-sm font-semibold cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-red-100 ${
-                        city === c ? "border-[#c41e3a] text-[#c41e3a] bg-red-50/40" : "border-gray-100 text-gray-600 hover:border-gray-200"
+                        city === c ? "border-accent text-accent bg-red-50/40" : "border-gray-100 text-gray-600 hover:border-gray-200"
                       }`}
                     >
                       <input type="radio" name="city" checked={city === c} onChange={() => setCity(c)} className="sr-only" />
@@ -371,9 +370,9 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
 
           {/* Order slip: sticky on desktop, a bottom bar on mobile */}
           <aside className="lg:sticky lg:top-28">
-            <div className="hidden lg:block bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-              <div className="bg-[#1a1a2e] text-white px-6 py-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/60">{t.summary}</p>
+            <div className="hidden lg:block bg-white rounded-none border border-gray-100 shadow-sm overflow-hidden">
+              <div className="bg-ink text-white px-6 py-4">
+                <p className="text-xs font-semibold text-white/60">{t.summary}</p>
                 <p className="mt-1 font-semibold leading-snug">{item ? item.title[locale] : t.pickDoc}</p>
               </div>
               <div className="px-6 py-5 space-y-2 text-sm border-b border-dashed border-gray-200">
@@ -391,7 +390,7 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
               <div className="px-6 py-5">
                 <div className="flex items-baseline justify-between mb-4">
                   <span className="text-sm text-gray-500">{t.total}</span>
-                  <span className="text-3xl font-extrabold text-[#1a1a2e] tabular-nums">
+                  <span className="text-3xl font-extrabold text-ink tabular-nums">
                     {fmt(total)} <span className="text-sm font-semibold text-gray-400">{t.sum}</span>
                   </span>
                 </div>
@@ -428,7 +427,7 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
               <div className="flex items-center gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="text-xs text-gray-500 truncate">{item ? `${item.title[locale]} × ${quantity}` : t.pickDoc}</p>
-                  <p className="text-xl font-extrabold text-[#1a1a2e] tabular-nums">
+                  <p className="text-xl font-extrabold text-ink tabular-nums">
                     {fmt(total)} <span className="text-xs font-semibold text-gray-400">{t.sum}</span>
                   </p>
                 </div>
@@ -446,8 +445,8 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
 
 function Step({ n, title }: { n: number; title: string }) {
   return (
-    <h2 className="flex items-center gap-3 text-lg font-bold text-[#1a1a2e] mb-4">
-      <span className="w-7 h-7 rounded-full bg-[#1a1a2e] text-white text-sm flex items-center justify-center">{n}</span>
+    <h2 className="flex items-center gap-3 text-lg font-bold text-ink mb-4">
+      <span className="w-7 h-7 rounded-full bg-ink text-white text-sm flex items-center justify-center">{n}</span>
       {title}
     </h2>
   );
@@ -458,7 +457,7 @@ function PayButton({ submitting, label }: { submitting: boolean; label: string }
     <button
       type="submit"
       disabled={submitting}
-      className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#c41e3a] text-white font-semibold hover:bg-[#a01830] disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
+      className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-accent text-white font-semibold hover:bg-accent-hover disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
     >
       {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
       {label}

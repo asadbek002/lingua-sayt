@@ -62,7 +62,7 @@ export default function BlogPreviewPage() {
   if (!ready || (!post && !error)) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#c41e3a] animate-spin" />
+        <Loader2 className="w-6 h-6 text-accent animate-spin" />
       </div>
     );
   }
@@ -108,17 +108,17 @@ export default function BlogPreviewPage() {
 function ArticleBody({ view }: { post: Post; view: Fields }) {
   return (
         <article className="max-w-3xl mx-auto px-4 py-10">
-          <h1 className="text-3xl font-bold text-[#1a1a2e] mb-4">{view.title}</h1>
+          <h1 className="text-3xl font-bold text-ink mb-4">{view.title}</h1>
           {view.description && (
             <p className="text-lg text-gray-600 mb-8 pb-8 border-b border-gray-100">{view.description}</p>
           )}
           <div className="text-gray-700 leading-relaxed whitespace-pre-wrap">{view.content}</div>
           {view.faq && view.faq.length > 0 && (
             <section className="mt-10 space-y-3">
-              <h2 className="text-2xl font-bold text-[#1a1a2e]">Часто задаваемые вопросы</h2>
+              <h2 className="text-2xl font-bold text-ink">Часто задаваемые вопросы</h2>
               {view.faq.map((f, i) => (
                 <div key={i} className="p-4 bg-gray-50 rounded-2xl">
-                  <p className="font-semibold text-[#1a1a2e]">{f.question}</p>
+                  <p className="font-semibold text-ink">{f.question}</p>
                   <p className="mt-2 text-sm text-gray-600">{f.answer}</p>
                 </div>
               ))}

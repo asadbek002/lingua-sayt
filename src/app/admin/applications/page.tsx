@@ -169,7 +169,7 @@ export default function AdminApplicationsPage() {
   if (!ready) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#c41e3a] animate-spin" />
+        <Loader2 className="w-6 h-6 text-accent animate-spin" />
       </div>
     );
   }
@@ -182,7 +182,7 @@ export default function AdminApplicationsPage() {
       <AdminNav title="Lingua Translation Admin" subtitle="Заявки" onLogout={logout}>
         <button
           onClick={reload}
-          className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-[#c41e3a] px-3 py-1.5 rounded-lg hover:bg-gray-50"
+          className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-accent px-3 py-1.5 rounded-lg hover:bg-gray-50"
         >
           <RefreshCw className="w-4 h-4" />
           Обновить
@@ -190,7 +190,7 @@ export default function AdminApplicationsPage() {
         <button
           onClick={handleChatCheck}
           disabled={chatChecking}
-          className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-[#c41e3a] px-3 py-1.5 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+          className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-accent px-3 py-1.5 rounded-lg hover:bg-gray-50 disabled:opacity-50"
         >
           {chatChecking ? <Loader2 className="w-4 h-4 animate-spin" /> : <MessageSquare className="w-4 h-4" />}
           Проверить чат
@@ -202,18 +202,18 @@ export default function AdminApplicationsPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
           <button
             onClick={() => applyFilter("")}
-            className={`text-left bg-white rounded-xl border p-4 ${statusFilter === "" ? "border-[#c41e3a]" : "border-gray-100"}`}
+            className={`text-left bg-white rounded-xl border p-4 ${statusFilter === "" ? "border-accent" : "border-gray-100"}`}
           >
-            <p className="text-2xl font-bold text-[#1a1a2e]">{totalAll}</p>
+            <p className="text-2xl font-bold text-ink">{totalAll}</p>
             <p className="text-xs text-gray-400">Всего</p>
           </button>
           {STATUSES.map((s) => (
             <button
               key={s}
               onClick={() => applyFilter(s)}
-              className={`text-left bg-white rounded-xl border p-4 ${statusFilter === s ? "border-[#c41e3a]" : "border-gray-100"}`}
+              className={`text-left bg-white rounded-xl border p-4 ${statusFilter === s ? "border-accent" : "border-gray-100"}`}
             >
-              <p className="text-2xl font-bold text-[#1a1a2e]">{counts[s] ?? 0}</p>
+              <p className="text-2xl font-bold text-ink">{counts[s] ?? 0}</p>
               <p className="text-xs text-gray-400">{STATUS_LABELS[s].label}</p>
             </button>
           ))}
@@ -226,10 +226,10 @@ export default function AdminApplicationsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Поиск по имени, телефону, городу"
-              className="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#c41e3a] bg-white"
+              className="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-accent bg-white"
             />
           </div>
-          <button type="submit" className="px-4 py-2 text-sm bg-[#c41e3a] text-white rounded-xl font-semibold">
+          <button type="submit" className="px-4 py-2 text-sm bg-accent text-white rounded-xl font-semibold">
             Найти
           </button>
         </form>
@@ -278,9 +278,9 @@ export default function AdminApplicationsPage() {
                           })}
                         </span>
                       </div>
-                      <h3 className="font-bold text-[#1a1a2e]">{app.fullName}</h3>
+                      <h3 className="font-bold text-ink">{app.fullName}</h3>
                       <p className="text-sm text-gray-500">
-                        <a href={`tel:${app.phone}`} className="hover:text-[#c41e3a]">{app.phone}</a> · {app.city} · {app.preferredMessenger}
+                        <a href={`tel:${app.phone}`} className="hover:text-accent">{app.phone}</a> · {app.city} · {app.preferredMessenger}
                       </p>
                     </div>
 
@@ -288,7 +288,7 @@ export default function AdminApplicationsPage() {
                       value={app.status}
                       disabled={updatingId === app.id}
                       onChange={(e) => handleStatusChange(app.id, e.target.value)}
-                      className="text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-[#c41e3a] bg-white"
+                      className="text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-accent bg-white"
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s}>{STATUS_LABELS[s].label}</option>
@@ -322,7 +322,7 @@ export default function AdminApplicationsPage() {
                     {app.fileName && app.fileUrl && (
                       <button
                         onClick={() => handleOpenFile(app.fileUrl!)}
-                        className="flex items-center gap-1 text-[#c41e3a] hover:underline"
+                        className="flex items-center gap-1 text-accent hover:underline"
                       >
                         <Download className="w-3.5 h-3.5" />
                         {app.fileName}
@@ -379,7 +379,7 @@ export default function AdminApplicationsPage() {
       {reviewMsg && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl p-6 max-w-md w-full">
-            <h3 className="font-bold text-[#1a1a2e] mb-4">Сообщение для клиента</h3>
+            <h3 className="font-bold text-ink mb-4">Сообщение для клиента</h3>
             <textarea
               value={reviewMsg}
               readOnly
@@ -389,7 +389,7 @@ export default function AdminApplicationsPage() {
             <div className="flex gap-3 mt-4">
               <button
                 onClick={() => navigator.clipboard.writeText(reviewMsg)}
-                className="flex-1 py-2.5 bg-[#c41e3a] text-white font-semibold rounded-xl text-sm"
+                className="flex-1 py-2.5 bg-accent text-white font-semibold rounded-xl text-sm"
               >
                 Скопировать
               </button>

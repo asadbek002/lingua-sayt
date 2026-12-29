@@ -26,10 +26,10 @@ export default function HomeContent() {
         <Hero />
         <Services />
         <PriceList />
-        <Languages />
         <Process />
         <Benefits />
         <Guarantees />
+        <Languages />
         <GoogleReviews />
         <LatestPosts />
         <ContactForm />

@@ -142,7 +142,7 @@ export default function AdminAgentPage() {
   if (!ready) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#c41e3a] animate-spin" />
+        <Loader2 className="w-6 h-6 text-accent animate-spin" />
       </div>
     );
   }
@@ -150,14 +150,14 @@ export default function AdminAgentPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <AdminNav title="Агент контента" subtitle="Черновики статей и постов на одобрение" onLogout={logout}>
-        <button onClick={load} className="flex items-center gap-1 text-sm text-gray-500 px-3 py-1.5 hover:text-[#c41e3a]">
+        <button onClick={load} className="flex items-center gap-1 text-sm text-gray-500 px-3 py-1.5 hover:text-accent">
           <RefreshCw className="w-4 h-4" /> Обновить
         </button>
       </AdminNav>
 
       <div className="p-4 sm:p-6 space-y-6 max-w-5xl">
         <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5 text-sm text-gray-700">
-          <h2 className="font-bold text-[#1a1a2e] mb-2">Как работает агент</h2>
+          <h2 className="font-bold text-ink mb-2">Как работает агент</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li>По расписанию агент пишет статьи (RU, перевод на UZ и EN) и посты Google Business для обоих офисов.</li>
             <li>Ничего не публикуется само: статьи ждут в «Блоге» как черновики, посты — здесь.</li>
@@ -183,30 +183,30 @@ export default function AdminAgentPage() {
           <button
             onClick={() => run("blog")}
             disabled={!!busy}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#c41e3a] rounded-xl disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-accent rounded-xl disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4" /> Написать статью сейчас
           </button>
           <button
             onClick={() => run("gbp")}
             disabled={!!busy}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#c41e3a] border border-[#c41e3a] rounded-xl disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-accent border border-accent rounded-xl disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4" /> Подготовить посты Google сейчас
           </button>
           <button
             onClick={() => run("reel")}
             disabled={!!busy}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#c41e3a] border border-[#c41e3a] rounded-xl disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-accent border border-accent rounded-xl disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4" /> Сценарий рилса сейчас
           </button>
         </div>
 
         <section className="bg-white rounded-2xl border p-5 sm:p-6">
-          <h2 className="font-bold text-[#1a1a2e] mb-4">На одобрение ({data?.pending.length ?? 0})</h2>
+          <h2 className="font-bold text-ink mb-4">На одобрение ({data?.pending.length ?? 0})</h2>
           {!data ? (
-            <Loader2 className="w-5 h-5 text-[#c41e3a] animate-spin" />
+            <Loader2 className="w-5 h-5 text-accent animate-spin" />
           ) : data.pending.length === 0 ? (
             <p className="text-sm text-gray-500">Новых черновиков нет.</p>
           ) : (
@@ -214,10 +214,10 @@ export default function AdminAgentPage() {
               {data.pending.map((d) => (
                 <div key={d.id} className="border border-gray-100 rounded-xl p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-semibold text-[#c41e3a] bg-red-50 px-2 py-1 rounded-lg">{target(d)}</span>
+                    <span className="text-xs font-semibold text-accent bg-red-50 px-2 py-1 rounded-lg">{target(d)}</span>
                     <span className="text-xs text-gray-400">{fmt(d.createdAt)}</span>
                   </div>
-                  <p className="text-sm font-semibold text-[#1a1a2e] mb-2">{d.title}</p>
+                  <p className="text-sm font-semibold text-ink mb-2">{d.title}</p>
                   {d.type !== "AGENT_REEL" && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -230,13 +230,13 @@ export default function AdminAgentPage() {
                     value={texts[d.id] ?? ""}
                     onChange={(e) => setTexts((t) => ({ ...t, [d.id]: e.target.value }))}
                     rows={d.type === "AGENT_REEL" ? 16 : 7}
-                    className="w-full text-sm border border-gray-200 rounded-xl p-3 outline-none focus:border-[#c41e3a]"
+                    className="w-full text-sm border border-gray-200 rounded-xl p-3 outline-none focus:border-accent"
                   />
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       onClick={() => act("publish", d)}
                       disabled={busy === d.id}
-                      className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#c41e3a] rounded-xl disabled:opacity-50"
+                      className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-accent rounded-xl disabled:opacity-50"
                     >
                       {busy === d.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}{" "}
                       {d.type === "AGENT_REEL" ? "Отметить использованным" : "Опубликовать"}
@@ -273,27 +273,27 @@ export default function AdminAgentPage() {
         </section>
 
         <section className="bg-white rounded-2xl border p-5 sm:p-6">
-          <h2 className="font-bold text-[#1a1a2e] mb-1">Статьи-черновики</h2>
+          <h2 className="font-bold text-ink mb-1">Статьи-черновики</h2>
           <p className="text-xs text-gray-500 mb-4">Откройте в разделе «Блог», проверьте и опубликуйте.</p>
           {data && data.blogDrafts.length === 0 && <p className="text-sm text-gray-500">Черновиков статей нет.</p>}
           <ul className="space-y-2">
             {data?.blogDrafts.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="text-[#1a1a2e]">{p.title}</span>
+                <span className="text-ink">{p.title}</span>
                 <span className="text-xs text-gray-400">
                   RU{p.translations.map((t) => ", " + t.locale.toUpperCase()).join("")} · {fmt(p.createdAt)}
                 </span>
               </li>
             ))}
           </ul>
-          <Link href="/admin/blog" className="inline-block mt-4 text-sm font-semibold text-[#c41e3a]">
+          <Link href="/admin/blog" className="inline-block mt-4 text-sm font-semibold text-accent">
             Перейти в Блог →
           </Link>
         </section>
 
         {data && data.recent.length > 0 && (
           <section className="bg-white rounded-2xl border p-5 sm:p-6">
-            <h2 className="font-bold text-[#1a1a2e] mb-4">История</h2>
+            <h2 className="font-bold text-ink mb-4">История</h2>
             <ul className="space-y-2 text-sm">
               {data.recent.map((d) => (
                 <li key={d.id} className="flex flex-wrap items-center justify-between gap-2">

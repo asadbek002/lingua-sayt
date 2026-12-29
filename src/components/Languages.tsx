@@ -6,31 +6,22 @@ export default function Languages() {
   const { t } = useLocale();
 
   return (
-    <section id="languages" className="py-16 sm:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <span className="text-[#c41e3a] text-sm font-semibold uppercase tracking-wider">
-            {t.languages.badge}
-          </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-[#1a1a2e]">{t.languages.title}</h2>
-          <p className="mt-4 text-gray-500 max-w-2xl mx-auto">{t.languages.subtitle}</p>
+    <section id="languages" className="py-[var(--section-gap-s)] bg-paper-2 border-y border-rule">
+      <div className="container grid lg:grid-cols-12 gap-x-8 gap-y-10">
+        <div className="lg:col-span-4">
+          <h2 className="text-ink">{t.languages.title}</h2>
+          <p className="lead mt-5 text-ink-2">{t.languages.subtitle}</p>
         </div>
-
-        <div className="grid grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <ul className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 border-l border-t border-gold">
           {t.languages.items.map((lang) => (
-            <div
+            <li
               key={lang.code}
-              className="flex flex-col items-center px-2 py-4 sm:p-5 bg-gray-50 rounded-2xl hover:bg-red-50 hover:shadow-md transition-all group cursor-default"
+              className="border-r border-b border-gold px-5 py-6 sm:py-8 font-display text-[clamp(1.5rem,1.4vw+1rem,2.25rem)] leading-tight text-ink"
             >
-              <span className="text-3xl sm:text-4xl mb-2 sm:mb-3" role="img" aria-label={lang.name}>
-                {lang.flag}
-              </span>
-              <span className="text-sm font-semibold text-gray-700 group-hover:text-[#c41e3a] transition-colors text-center">
-                {lang.name}
-              </span>
-            </div>
+              {lang.name}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

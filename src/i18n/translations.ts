@@ -111,8 +111,8 @@ const ru: TranslationSchema = {
   },
   hero: {
     badge: "Lingua Translation",
-    title: "Бюро переводов в Намангане и Ташкенте: нотариальный перевод и апостиль",
-    subtitle: "Lingua Translation помогает быстро подготовить переводы дипломов, свидетельств, справок, медицинских и официальных документов. Работаем онлайн и в офисах Намангана и Ташкента.",
+    title: "Бюро переводов в Намангане и Ташкенте",
+    subtitle: "Нотариальный перевод и апостиль документов. Заказ и оплата онлайн.",
     primaryButton: "Оставить заявку",
     telegramButton: "Написать в Telegram",
     officesButton: "Посмотреть офисы",
@@ -291,8 +291,8 @@ const uz: TranslationSchema = {
   },
   hero: {
     badge: "Lingua Translation",
-    title: "Namangan va Toshkentda tarjima byurosi: notarial tarjima va apostil",
-    subtitle: "Lingua Translation diplom, guvohnoma, ma'lumotnoma, tibbiy va rasmiy hujjatlarni tez va sifatli tarjima qilishga yordam beradi. Onlayn hamda Namangan va Toshkent ofislarida xizmat ko'rsatamiz.",
+    title: "Namangan va Toshkentda tarjima byurosi",
+    subtitle: "Hujjatlarni notarial tarjima va apostil. Onlayn buyurtma va to'lov.",
     primaryButton: "Ariza qoldirish",
     telegramButton: "Telegram orqali yozish",
     officesButton: "Ofislarni ko'rish",
@@ -471,8 +471,8 @@ const en: TranslationSchema = {
   },
   hero: {
     badge: "Lingua Translation",
-    title: "Translation agency in Namangan and Tashkent: notarized translation and apostille",
-    subtitle: "Lingua Translation helps prepare translations of diplomas, certificates, references, medical and official documents quickly and accurately. We work online and in our Namangan and Tashkent offices.",
+    title: "Translation agency in Namangan and Tashkent",
+    subtitle: "Notarized translation and apostille, ordered and paid online.",
     primaryButton: "Submit Request",
     telegramButton: "Message on Telegram",
     officesButton: "View Offices",

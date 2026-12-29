@@ -27,7 +27,7 @@ export default function AdminNav({
   return (
     <div className="bg-white border-b border-gray-100 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 className="text-lg font-bold text-[#1a1a2e]">{title}</h1>
+        <h1 className="text-lg font-bold text-ink">{title}</h1>
         <p className="text-xs text-gray-400">{subtitle}</p>
       </div>
       <div className="flex flex-wrap items-center gap-1">
@@ -36,7 +36,7 @@ export default function AdminNav({
             key={l.href}
             href={l.href}
             className={`text-sm px-3 py-1.5 rounded-lg ${
-              pathname === l.href ? "text-[#c41e3a] font-semibold bg-red-50" : "text-gray-500 hover:text-[#c41e3a]"
+              pathname === l.href ? "text-accent font-semibold bg-red-50" : "text-gray-500 hover:text-accent"
             }`}
           >
             {l.label}

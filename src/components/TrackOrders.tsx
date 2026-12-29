@@ -198,15 +198,15 @@ export default function TrackOrders() {
   };
 
   const input =
-    "w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-gray-300 text-base text-[#1a1a2e] placeholder:text-gray-400 outline-none transition-colors focus:border-[#c41e3a] focus:ring-4 focus:ring-red-50";
+    "w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-gray-300 text-base text-ink placeholder:text-gray-400 outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-red-50";
   const button =
-    "w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-[#c41e3a] text-white font-semibold hover:bg-[#a01830] disabled:opacity-60 transition-colors";
+    "w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-white font-semibold hover:bg-accent-hover disabled:opacity-60 transition-colors";
 
   return (
     <section className="pt-24 lg:pt-32 pb-20 bg-gray-50 min-h-[80vh]">
       <div className="max-w-xl mx-auto px-4 sm:px-6">
-        <span className="text-[#c41e3a] text-sm font-semibold uppercase tracking-wider">{t.badge}</span>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#1a1a2e] leading-tight">{t.title}</h1>
+        <span className="text-accent text-sm font-semibold uppercase tracking-wider">{t.badge}</span>
+        <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-ink leading-tight">{t.title}</h1>
         {step !== "orders" && <p className="mt-3 text-gray-500">{t.subtitle}</p>}
 
         <div className="mt-8 bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
@@ -272,7 +272,7 @@ export default function TrackOrders() {
                 {resendIn > 0 ? (
                   <span className="text-gray-400 tabular-nums">{t.resendIn.replace("{s}", String(resendIn))}</span>
                 ) : (
-                  <button type="button" onClick={() => requestCode()} disabled={busy} className="font-medium text-[#c41e3a] hover:underline">
+                  <button type="button" onClick={() => requestCode()} disabled={busy} className="font-medium text-accent hover:underline">
                     {t.resend}
                   </button>
                 )}
@@ -282,7 +282,7 @@ export default function TrackOrders() {
 
           {step === "orders" && (
             <div>
-              <h2 className="text-lg font-bold text-[#1a1a2e]">{t.yourOrders}</h2>
+              <h2 className="text-lg font-bold text-ink">{t.yourOrders}</h2>
               {orders.length === 0 ? (
                 <p className="mt-3 text-sm text-gray-600">{t.none}</p>
               ) : (
@@ -291,7 +291,7 @@ export default function TrackOrders() {
                     <li key={o.createdAt} className="py-4 first:pt-0 last:pb-0">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#1a1a2e]">{o.invoices[0]?.description || o.service}</p>
+                          <p className="font-semibold text-ink">{o.invoices[0]?.description || o.service}</p>
                           <p className="mt-0.5 text-xs text-gray-400">
                             {t.from} {new Date(o.createdAt).toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU")}
                             {t.office[o.city as keyof typeof t.office] && <> · {t.pickup}: {t.office[o.city as keyof typeof t.office]}</>}
@@ -305,7 +305,7 @@ export default function TrackOrders() {
                         <div key={inv.number} className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-gray-50 px-4 py-3">
                           <div className="text-sm">
                             <span className="text-gray-500">{t.invoice}{inv.number}</span>{" "}
-                            <span className="font-semibold text-[#1a1a2e] tabular-nums">
+                            <span className="font-semibold text-ink tabular-nums">
                               {fmt(inv.amount)} {t.sum}
                             </span>
                             <span
@@ -321,8 +321,8 @@ export default function TrackOrders() {
                             href={`${inv.payPath}?lang=${lang}`}
                             className={`flex-shrink-0 inline-flex items-center gap-1 text-sm font-semibold ${
                               inv.status === "PENDING"
-                                ? "px-3 py-1.5 rounded-lg bg-[#c41e3a] text-white hover:bg-[#a01830]"
-                                : "text-[#c41e3a] hover:underline"
+                                ? "px-3 py-1.5 rounded-lg bg-accent text-white hover:bg-accent-hover"
+                                : "text-accent hover:underline"
                             }`}
                           >
                             {inv.status === "PENDING" ? t.pay : t.open}
@@ -341,7 +341,7 @@ export default function TrackOrders() {
         <p className="mt-6 flex items-center justify-center gap-2 text-sm text-gray-500">
           <Phone className="w-4 h-4" />
           {t.help}:{" "}
-          <a href={`tel:${company.phones[0].phone}`} className="font-semibold text-gray-800 hover:text-[#c41e3a]">
+          <a href={`tel:${company.phones[0].phone}`} className="font-semibold text-gray-800 hover:text-accent">
             {formatPhone(company.phones[0].phone)}
           </a>
         </p>

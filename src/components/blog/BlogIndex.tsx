@@ -11,9 +11,9 @@ export default function BlogIndex({ posts }: { posts: PublicPost[] }) {
 
   return (
     <>
-      <section className="py-14 bg-gradient-to-br from-[#1a1a2e] to-[#16213e]">
+      <section className="py-14 bg-gradient-to-br from-ink to-ink-2">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-[#c41e3a] text-sm font-semibold uppercase tracking-wider">{t.blog.badge}</span>
+          <span className="text-accent text-sm font-semibold uppercase tracking-wider">{t.blog.badge}</span>
           <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-white">{t.blog.title}</h1>
           <p className="mt-4 text-gray-400">{t.blog.subtitle}</p>
         </div>
@@ -33,10 +33,10 @@ export default function BlogIndex({ posts }: { posts: PublicPost[] }) {
                     href={`/blog/${encodeURIComponent(post.slug)}`}
                     className="group p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-red-100 transition-all"
                   >
-                    <div className="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#c41e3a] transition-colors">
-                      <BookOpen className="w-5 h-5 text-[#c41e3a] group-hover:text-white" />
+                    <div className="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent transition-colors">
+                      <BookOpen className="w-5 h-5 text-accent group-hover:text-white" />
                     </div>
-                    <h2 className="font-bold text-[#1a1a2e] mb-2 group-hover:text-[#c41e3a] transition-colors">{c.title}</h2>
+                    <h2 className="font-bold text-ink mb-2 group-hover:text-accent transition-colors">{c.title}</h2>
                     {c.description && <p className="text-sm text-gray-500 mb-3">{c.description}</p>}
                     {post.publishedAt && (
                       <div className="flex items-center gap-1 text-xs text-gray-500">

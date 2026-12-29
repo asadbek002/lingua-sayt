@@ -238,7 +238,7 @@ export default function AdminBlogPage() {
   if (!ready) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#c41e3a] animate-spin" />
+        <Loader2 className="w-6 h-6 text-accent animate-spin" />
       </div>
     );
   }
@@ -246,14 +246,14 @@ export default function AdminBlogPage() {
   const current = langs[activeLang];
   const filled = (l: Lang) => !!(langs[l].title.trim() && langs[l].content.trim());
   const inputCls =
-    "w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-[#c41e3a]";
+    "w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-accent";
 
   return (
     <div className="min-h-screen bg-gray-50">
       <AdminNav title="Блог" subtitle="Управление статьями" onLogout={logout}>
         <button
           onClick={() => openNew()}
-          className="flex items-center gap-1.5 px-4 py-2 bg-[#c41e3a] text-white text-sm font-semibold rounded-lg hover:bg-[#a01830] ml-2"
+          className="flex items-center gap-1.5 px-4 py-2 bg-accent text-white text-sm font-semibold rounded-lg hover:bg-accent-hover ml-2"
         >
           <Plus className="w-4 h-4" />
           Новая статья
@@ -266,7 +266,7 @@ export default function AdminBlogPage() {
         )}
 
         <div className="bg-white rounded-2xl border p-6 mb-6">
-          <h2 className="font-bold text-[#1a1a2e] mb-1">Предлагаемые темы</h2>
+          <h2 className="font-bold text-ink mb-1">Предлагаемые темы</h2>
           <p className="text-xs text-gray-400 mb-4">Нажмите на тему — откроется редактор, ИИ напишет русский текст, затем его можно перевести на узбекский и английский.</p>
           <div className="flex flex-wrap gap-2">
             {SUGGESTED_TOPICS.map((topic) => (
@@ -276,7 +276,7 @@ export default function AdminBlogPage() {
                   openNew(topic);
                   void generateTextFor(topic);
                 }}
-                className="px-3 py-1.5 text-xs border border-gray-200 rounded-lg hover:border-[#c41e3a] hover:text-[#c41e3a] transition-colors"
+                className="px-3 py-1.5 text-xs border border-gray-200 rounded-lg hover:border-accent hover:text-accent transition-colors"
               >
                 {topic}
               </button>
@@ -285,7 +285,7 @@ export default function AdminBlogPage() {
         </div>
 
         <div className="bg-white rounded-2xl border p-6">
-          <h2 className="font-bold text-[#1a1a2e] mb-4">Статьи ({posts.length})</h2>
+          <h2 className="font-bold text-ink mb-4">Статьи ({posts.length})</h2>
           {posts.length === 0 ? (
             <p className="text-gray-400 text-sm text-center py-6">Статей пока нет</p>
           ) : (
@@ -336,7 +336,7 @@ export default function AdminBlogPage() {
                     </a>
                     <button
                       onClick={() => handlePublish(post.id, post.status)}
-                      className="px-3 py-1 text-xs font-medium bg-white border border-gray-200 rounded-lg hover:border-[#c41e3a] hover:text-[#c41e3a]"
+                      className="px-3 py-1 text-xs font-medium bg-white border border-gray-200 rounded-lg hover:border-accent hover:text-accent"
                     >
                       {post.status === "published" ? "Снять" : "Опубликовать"}
                     </button>
@@ -354,7 +354,7 @@ export default function AdminBlogPage() {
       {editorOpen && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-3xl max-h-[92vh] overflow-y-auto">
-            <h3 className="font-bold text-[#1a1a2e] mb-4">{editingId ? "Редактирование статьи" : "Новая статья"}</h3>
+            <h3 className="font-bold text-ink mb-4">{editingId ? "Редактирование статьи" : "Новая статья"}</h3>
 
             {/* language tabs */}
             <div className="flex flex-wrap items-center gap-2 mb-4 border-b border-gray-100 pb-3">
@@ -363,7 +363,7 @@ export default function AdminBlogPage() {
                   key={l.code}
                   onClick={() => setActiveLang(l.code)}
                   className={`px-4 py-1.5 text-sm font-semibold rounded-lg transition-colors ${
-                    activeLang === l.code ? "bg-[#c41e3a] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                    activeLang === l.code ? "bg-accent text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
                   {l.label}
@@ -374,7 +374,7 @@ export default function AdminBlogPage() {
                 <button
                   onClick={translateAll}
                   disabled={!!busy}
-                  className="ml-auto flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[#c41e3a] text-[#c41e3a] rounded-lg hover:bg-red-50 disabled:opacity-50"
+                  className="ml-auto flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-accent text-accent rounded-lg hover:bg-red-50 disabled:opacity-50"
                 >
                   {busy?.startsWith("tr-") ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Languages className="w-3.5 h-3.5" />}
                   Перевести на все языки (ИИ)
@@ -424,7 +424,7 @@ export default function AdminBlogPage() {
                       <button
                         onClick={() => translateTo(activeLang as "uz" | "en")}
                         disabled={!!busy}
-                        className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium border border-gray-200 rounded-lg hover:border-[#c41e3a] hover:text-[#c41e3a] disabled:opacity-50"
+                        className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium border border-gray-200 rounded-lg hover:border-accent hover:text-accent disabled:opacity-50"
                       >
                         {busy === `tr-${activeLang}` ? <Loader2 className="w-3 h-3 animate-spin" /> : <Languages className="w-3 h-3" />}
                         Перевести с русского
@@ -433,7 +433,7 @@ export default function AdminBlogPage() {
                     <button
                       onClick={() => generateText(activeLang)}
                       disabled={!!busy}
-                      className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium border border-gray-200 rounded-lg hover:border-[#c41e3a] hover:text-[#c41e3a] disabled:opacity-50"
+                      className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium border border-gray-200 rounded-lg hover:border-accent hover:text-accent disabled:opacity-50"
                     >
                       {busy === `gen-${activeLang}` ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
                       Написать с ИИ
@@ -444,7 +444,7 @@ export default function AdminBlogPage() {
                   value={current.content}
                   onChange={(e) => setField(activeLang, "content", e.target.value)}
                   rows={12}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-[#c41e3a] resize-y"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-accent resize-y"
                 />
                 {activeLang !== "ru" && !filled(activeLang) && (
                   <p className="mt-1 text-xs text-gray-400">
@@ -474,7 +474,7 @@ export default function AdminBlogPage() {
               <button
                 onClick={handleSave}
                 disabled={saving || !!busy || !langs.ru.title || !slug || !langs.ru.content}
-                className="flex-1 py-2.5 bg-[#c41e3a] text-white font-semibold rounded-xl disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 py-2.5 bg-accent text-white font-semibold rounded-xl disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                 Сохранить
