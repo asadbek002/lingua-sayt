@@ -200,22 +200,22 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
   };
 
   const input = (bad?: string) =>
-    `w-full px-4 py-3 rounded-xl border text-base sm:text-sm text-ink placeholder:text-gray-400 outline-none transition-colors focus:ring-4 ${
-      bad ? "border-red-300 bg-red-50 focus:ring-red-100" : "border-gray-200 hover:border-gray-300 focus:border-accent focus:ring-red-50"
+    `w-full px-4 py-3 rounded-none border text-base sm:text-sm text-ink placeholder:text-muted outline-none transition-colors focus:ring-4 ${
+      bad ? "border-red-300 bg-red-50 focus:ring-red-100" : "border-rule hover:border-gray-300 focus:border-accent focus:ring-red-50"
     }`;
 
   return (
-    <section className="pt-24 lg:pt-32 pb-32 lg:pb-20 bg-gray-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="pt-[calc(var(--nav-height)+2.5rem)] lg:pt-[calc(var(--nav-height)+4rem)] pb-32 lg:pb-20 bg-paper">
+      <div className="container">
         <div className="max-w-2xl mb-8 lg:mb-10">
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-ink leading-tight">{t.title}</h1>
-          <p className="mt-3 text-gray-500">{t.subtitle}</p>
+          <h1 className="text-ink">{t.title}</h1>
+          <p className="lead mt-4 text-ink-2">{t.subtitle}</p>
         </div>
 
         <form onSubmit={submit} noValidate className="grid lg:grid-cols-[1fr_340px] gap-6 lg:gap-8 items-start">
           <div className="space-y-6">
             {/* 1. Document */}
-            <div id="order-itemId" className="bg-white rounded-none border border-gray-100 shadow-sm p-5 sm:p-6">
+            <div id="order-itemId" className="bg-paper border-t-2 border-ink pb-8">
               <Step n={1} title={t.step1} />
               <div role="radiogroup" aria-label={t.step1} className="grid sm:grid-cols-2 gap-2.5">
                 {orderableItems.map((it) => {
@@ -230,8 +230,8 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                         setItemId(it.id);
                         setErrors((er) => ({ ...er, itemId: undefined }));
                       }}
-                      className={`relative text-left rounded-xl border-2 p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-100 ${
-                        active ? "border-accent bg-red-50/40" : "border-gray-100 hover:border-gray-200"
+                      className={`relative text-left rounded-none border-2 p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rule ${
+                        active ? "border-accent bg-red-50/40" : "border-rule hover:border-rule"
                       }`}
                     >
                       {active && (
@@ -241,7 +241,7 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                       )}
                       <span className="block pr-7 text-sm font-semibold text-ink leading-snug">{it.title[locale]}</span>
                       <span className="mt-2 flex items-center justify-between gap-2 text-xs">
-                        <span className="flex items-center gap-1 text-gray-500">
+                        <span className="flex items-center gap-1 text-muted">
                           <Clock className="w-3.5 h-3.5" />
                           {it.duration[locale]}
                         </span>
@@ -253,17 +253,17 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                   );
                 })}
               </div>
-              {errors.itemId && <p className="mt-3 text-sm text-red-600">{errors.itemId}</p>}
+              {errors.itemId && <p className="mt-3 text-sm text-error">{errors.itemId}</p>}
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-gray-100">
-                <span className="text-sm font-medium text-gray-700">{t.copies}</span>
-                <div className="flex items-center rounded-xl border border-gray-200">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-rule">
+                <span className="text-sm font-medium text-ink-2">{t.copies}</span>
+                <div className="flex items-center rounded-none border border-rule">
                   <button
                     type="button"
                     aria-label="−"
                     disabled={quantity <= 1}
                     onClick={() => setQuantity((q) => q - 1)}
-                    className="w-11 h-11 flex items-center justify-center text-gray-600 disabled:text-gray-300"
+                    className="w-11 h-11 flex items-center justify-center text-ink-2 disabled:text-gray-300"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -273,14 +273,14 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                     aria-label="+"
                     disabled={quantity >= MAX_ORDER_QUANTITY}
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="w-11 h-11 flex items-center justify-center text-gray-600 disabled:text-gray-300"
+                    className="w-11 h-11 flex items-center justify-center text-ink-2 disabled:text-gray-300"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <p className="mt-4 text-sm text-gray-500">
+              <p className="mt-4 text-sm text-muted">
                 {t.other}{" "}
                 <Link href={`${localizedPath("/", locale)}#application`} className="font-semibold text-accent hover:underline">
                   {t.otherLink}
@@ -289,12 +289,12 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
             </div>
 
             {/* 2. File */}
-            <div id="order-file" className="bg-white rounded-none border border-gray-100 shadow-sm p-5 sm:p-6">
+            <div id="order-file" className="bg-paper border-t-2 border-ink pb-8">
               <Step n={2} title={t.step2} />
               {file ? (
-                <div className="flex items-center gap-3 rounded-xl bg-gray-50 border border-gray-100 p-3.5">
+                <div className="flex items-center gap-3 rounded-none bg-paper-2 border border-rule p-3.5">
                   <FileText className="w-5 h-5 text-accent flex-shrink-0" />
-                  <span className="flex-1 min-w-0 truncate text-sm font-medium text-gray-800">{file.name}</span>
+                  <span className="flex-1 min-w-0 truncate text-sm font-medium text-ink">{file.name}</span>
                   <button
                     type="button"
                     aria-label="Remove file"
@@ -302,15 +302,15 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                       setFile(null);
                       if (fileRef.current) fileRef.current.value = "";
                     }}
-                    className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-200"
+                    className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:bg-gray-200"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               ) : (
                 <label
-                  className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed py-8 px-4 text-center cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-red-50 ${
-                    errors.file ? "border-red-300 bg-red-50" : "border-gray-200 hover:border-accent hover:bg-red-50/30"
+                  className={`flex flex-col items-center justify-center gap-2 rounded-none border-2 border-dashed py-8 px-4 text-center cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-red-50 ${
+                    errors.file ? "border-red-300 bg-red-50" : "border-rule hover:border-accent hover:bg-red-50/30"
                   }`}
                 >
                   <Upload className="w-6 h-6 text-accent" />
@@ -318,34 +318,34 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
                   <input ref={fileRef} type="file" accept={ACCEPT} onChange={pickFile} className="sr-only" />
                 </label>
               )}
-              <p className="mt-3 text-xs text-gray-500">{t.uploadHint}</p>
-              {errors.file && <p className="mt-2 text-sm text-red-600">{errors.file}</p>}
+              <p className="mt-3 text-xs text-muted">{t.uploadHint}</p>
+              {errors.file && <p className="mt-2 text-sm text-error">{errors.file}</p>}
             </div>
 
             {/* 3. Details */}
-            <div className="bg-white rounded-none border border-gray-100 shadow-sm p-5 sm:p-6">
+            <div className="bg-paper border-t-2 border-ink pb-8">
               <Step n={3} title={t.step3} />
               <div className="grid sm:grid-cols-2 gap-4">
                 <label id="order-fullName" className="block">
-                  <span className="block text-sm font-medium text-gray-700 mb-1.5">{t.name}</span>
+                  <span className="block text-sm font-medium text-ink-2 mb-1.5">{t.name}</span>
                   <input value={fullName} onChange={(e) => { setFullName(e.target.value); setErrors((er) => ({ ...er, fullName: undefined })); }} autoComplete="name" maxLength={100} className={input(errors.fullName)} />
-                  {errors.fullName && <span className="mt-1 block text-sm text-red-600">{errors.fullName}</span>}
+                  {errors.fullName && <span className="mt-1 block text-sm text-error">{errors.fullName}</span>}
                 </label>
                 <label id="order-phone" className="block">
-                  <span className="block text-sm font-medium text-gray-700 mb-1.5">{t.phone}</span>
+                  <span className="block text-sm font-medium text-ink-2 mb-1.5">{t.phone}</span>
                   <input value={phone} onChange={(e) => { setPhone(e.target.value); setErrors((er) => ({ ...er, phone: undefined })); }} type="tel" autoComplete="tel" maxLength={20} className={input(errors.phone)} />
-                  {errors.phone && <span className="mt-1 block text-sm text-red-600">{errors.phone}</span>}
+                  {errors.phone && <span className="mt-1 block text-sm text-error">{errors.phone}</span>}
                 </label>
               </div>
 
               <fieldset className="mt-4">
-                <legend className="text-sm font-medium text-gray-700 mb-1.5">{t.office}</legend>
+                <legend className="text-sm font-medium text-ink-2 mb-1.5">{t.office}</legend>
                 <div className="grid grid-cols-2 gap-2.5">
                   {(["Наманган", "Ташкент"] as const).map((c) => (
                     <label
                       key={c}
-                      className={`flex items-center justify-center h-12 rounded-xl border-2 text-sm font-semibold cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-red-100 ${
-                        city === c ? "border-accent text-accent bg-red-50/40" : "border-gray-100 text-gray-600 hover:border-gray-200"
+                      className={`flex items-center justify-center h-12 rounded-none border-2 text-sm font-semibold cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-rule ${
+                        city === c ? "border-accent text-accent bg-red-50/40" : "border-rule text-ink-2 hover:border-rule"
                       }`}
                     >
                       <input type="radio" name="city" checked={city === c} onChange={() => setCity(c)} className="sr-only" />
@@ -357,11 +357,11 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
 
               <div className="grid sm:grid-cols-2 gap-4 mt-4">
                 <label className="block">
-                  <span className="block text-sm font-medium text-gray-700 mb-1.5">{t.telegram}</span>
+                  <span className="block text-sm font-medium text-ink-2 mb-1.5">{t.telegram}</span>
                   <input value={telegram} onChange={(e) => setTelegram(e.target.value)} placeholder={t.telegramPh} maxLength={64} className={input()} />
                 </label>
                 <label className="block">
-                  <span className="block text-sm font-medium text-gray-700 mb-1.5">{t.comment}</span>
+                  <span className="block text-sm font-medium text-ink-2 mb-1.5">{t.comment}</span>
                   <input value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t.commentPh} maxLength={1000} className={input()} />
                 </label>
               </div>
@@ -370,18 +370,18 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
 
           {/* Order slip: sticky on desktop, a bottom bar on mobile */}
           <aside className="lg:sticky lg:top-28">
-            <div className="hidden lg:block bg-white rounded-none border border-gray-100 shadow-sm overflow-hidden">
-              <div className="bg-ink text-white px-6 py-4">
-                <p className="text-xs font-semibold text-white/60">{t.summary}</p>
+            <div className="hidden lg:block well overflow-hidden">
+              <div className="px-6 py-4 border-b border-rule">
+                <p className="small">{t.summary}</p>
                 <p className="mt-1 font-semibold leading-snug">{item ? item.title[locale] : t.pickDoc}</p>
               </div>
-              <div className="px-6 py-5 space-y-2 text-sm border-b border-dashed border-gray-200">
-                <div className="flex justify-between text-gray-500">
+              <div className="px-6 py-5 space-y-2 text-sm border-b border-dashed border-rule">
+                <div className="flex justify-between text-muted">
                   <span>{item ? `${fmt(unitPrice)} × ${quantity}` : "—"}</span>
                   <span className="tabular-nums">{item ? `${fmt(total)} ${t.sum}` : ""}</span>
                 </div>
                 {item && (
-                  <div className="flex items-center gap-1.5 text-gray-500">
+                  <div className="flex items-center gap-1.5 text-muted">
                     <Clock className="w-3.5 h-3.5" />
                     {item.duration[locale]}
                   </div>
@@ -389,32 +389,32 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
               </div>
               <div className="px-6 py-5">
                 <div className="flex items-baseline justify-between mb-4">
-                  <span className="text-sm text-gray-500">{t.total}</span>
-                  <span className="text-3xl font-extrabold text-ink tabular-nums">
-                    {fmt(total)} <span className="text-sm font-semibold text-gray-400">{t.sum}</span>
+                  <span className="text-sm text-muted">{t.total}</span>
+                  <span className="text-3xl font-display font-normal text-ink tabular-nums">
+                    {fmt(total)} <span className="text-sm font-semibold text-muted">{t.sum}</span>
                   </span>
                 </div>
                 <PayButton submitting={submitting} label={submitting ? t.paying : t.pay} />
-                {serverError && <p role="alert" className="mt-3 text-sm text-red-600">{serverError}</p>}
-                <p className="mt-4 flex gap-2 text-xs text-gray-500">
+                {serverError && <p role="alert" className="mt-3 text-sm text-error">{serverError}</p>}
+                <p className="mt-4 flex gap-2 text-xs text-muted">
                   <ShieldCheck className="w-4 h-4 flex-shrink-0" />
                   {t.note}
                 </p>
-                <p className="mt-3 text-xs text-gray-400">
+                <p className="mt-3 text-xs text-muted">
                   {t.agree}{" "}
-                  <Link href="/privacy" className="underline hover:text-gray-600">
+                  <Link href="/privacy" className="underline hover:text-ink-2">
                     {t.privacy}
                   </Link>
                 </p>
               </div>
             </div>
 
-            <div className="lg:hidden space-y-3 text-xs text-gray-500">
+            <div className="lg:hidden space-y-3 text-xs text-muted">
               <p className="flex gap-2">
                 <ShieldCheck className="w-4 h-4 flex-shrink-0" />
                 {t.note}
               </p>
-              <p className="text-gray-400">
+              <p className="text-muted">
                 {t.agree}{" "}
                 <Link href="/privacy" className="underline">
                   {t.privacy}
@@ -422,13 +422,13 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
               </p>
             </div>
 
-            <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t border-gray-200 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(26,26,46,0.08)]">
-              {serverError && <p role="alert" className="mb-2 text-sm text-red-600">{serverError}</p>}
+            <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t border-rule px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(26,26,46,0.08)]">
+              {serverError && <p role="alert" className="mb-2 text-sm text-error">{serverError}</p>}
               <div className="flex items-center gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-gray-500 truncate">{item ? `${item.title[locale]} × ${quantity}` : t.pickDoc}</p>
-                  <p className="text-xl font-extrabold text-ink tabular-nums">
-                    {fmt(total)} <span className="text-xs font-semibold text-gray-400">{t.sum}</span>
+                  <p className="text-xs text-muted truncate">{item ? `${item.title[locale]} × ${quantity}` : t.pickDoc}</p>
+                  <p className="text-xl font-display font-normal text-ink tabular-nums">
+                    {fmt(total)} <span className="text-xs font-semibold text-muted">{t.sum}</span>
                   </p>
                 </div>
                 <div className="w-44">
@@ -445,8 +445,8 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
 
 function Step({ n, title }: { n: number; title: string }) {
   return (
-    <h2 className="flex items-center gap-3 text-lg font-bold text-ink mb-4">
-      <span className="w-7 h-7 rounded-full bg-ink text-white text-sm flex items-center justify-center">{n}</span>
+    <h2 className="flex items-baseline gap-3 !text-[clamp(1.375rem,1vw+1rem,1.75rem)] text-ink pt-5 mb-5">
+      <span aria-hidden="true" className="text-accent">{n}</span>
       {title}
     </h2>
   );
@@ -457,7 +457,7 @@ function PayButton({ submitting, label }: { submitting: boolean; label: string }
     <button
       type="submit"
       disabled={submitting}
-      className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-accent text-white font-semibold hover:bg-accent-hover disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
+      className="btn w-full"
     >
       {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
       {label}
