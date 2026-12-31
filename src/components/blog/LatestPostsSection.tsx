@@ -1,54 +1,44 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Calendar } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
-import { pickContent, type PublicPost } from "@/lib/blogLocale";
+import { pickContent, postsForLocale, type PublicPost } from "@/lib/blogLocale";
+import PostCard from "./PostCard";
+
+const SHOWN = 3;
 
 export default function LatestPostsSection({ posts }: { posts: PublicPost[] }) {
   const { t, locale } = useLocale();
+  // English shows only posts written in English; with none the block is left out instead of showing Russian text.
+  const shown = postsForLocale(posts, locale).slice(0, SHOWN);
+  if (shown.length === 0) return null;
 
   return (
-    <section id="blog" className="py-16 sm:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <span className="text-accent text-sm font-semibold uppercase tracking-wider">{t.blog.latestBadge}</span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-ink">{t.blog.latestTitle}</h2>
+    <section id="blog" className="py-[var(--section-gap-s)]">
+      <div className="container">
+        <div className="grid lg:grid-cols-12 gap-x-8 gap-y-4 items-end">
+          <div className="lg:col-span-8">
+            <p className="small">{t.blog.latestBadge}</p>
+            <h2 className="mt-2 text-ink">{t.blog.latestTitle}</h2>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <Link href="/blog" className="btn--plain">
+              {t.blog.allPosts}
+            </Link>
+          </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post) => {
-            const c = pickContent(post, locale);
-            return (
-              <Link
-                key={post.slug}
-                href={`/blog/${encodeURIComponent(post.slug)}`}
-                className="group p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-red-100 transition-all"
-              >
-                <div className="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent transition-colors">
-                  <BookOpen className="w-5 h-5 text-accent group-hover:text-white" />
-                </div>
-                <h3 className="font-bold text-ink mb-2 group-hover:text-accent transition-colors">{c.title}</h3>
-                {c.description && <p className="text-sm text-gray-500 mb-3 line-clamp-3">{c.description}</p>}
-                {post.publishedAt && (
-                  <div className="flex items-center gap-1 text-xs text-gray-500">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {new Date(post.publishedAt).toLocaleDateString(t.blog.dateLocale, { timeZone: "UTC" })}
-                  </div>
-                )}
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/blog"
-            className="inline-flex px-6 py-3 text-sm font-semibold text-accent border border-accent rounded-xl hover:bg-red-50 transition-colors"
-          >
-            {t.blog.allPosts}
-          </Link>
-        </div>
+        <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8">
+          {shown.map((post) => (
+            <PostCard
+              key={post.slug}
+              slug={post.slug}
+              content={pickContent(post, locale)}
+              publishedAt={post.publishedAt}
+              dateLocale={t.blog.dateLocale}
+            />
+          ))}
+        </ul>
       </div>
     </section>
   );

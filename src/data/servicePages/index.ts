@@ -21,6 +21,7 @@ import { tarjimaNamangan } from "./tarjima-namangan";
 import { tarjimaTashkent } from "./tarjima-tashkent";
 import { inglizTiligaTarjima } from "./ingliz-tiliga-tarjima";
 import { koreysTiligaTarjima } from "./koreys-tiliga-tarjima";
+import { koreyaUchunHujjatlar } from "./koreya-uchun-hujjatlar";
 import { rusTiligaTarjima } from "./rus-tiliga-tarjima";
 
 export type { ServiceCopy, ServiceDef } from "./types";
@@ -47,6 +48,7 @@ export const serviceDefs: ServiceDef[] = [
   tarjimaTashkent,
   inglizTiligaTarjima,
   koreysTiligaTarjima,
+  koreyaUchunHujjatlar,
   rusTiligaTarjima,
 ];
 

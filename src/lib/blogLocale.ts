@@ -42,5 +42,20 @@ export function pickContent(post: Pick<PublicPost, "base" | "translations">, loc
 }
 
 export function hasTranslation(post: Pick<PublicPost, "translations">, locale: Locale): boolean {
-  return locale === "ru" || !!post.translations[locale as TranslatedLocale]?.content;
+  if (locale === "ru") return true;
+  const tr = post.translations[locale as TranslatedLocale];
+  return !!(tr && tr.title && tr.content);
+}
+
+/**
+ * Languages whose post lists show only posts actually written in that language — no Russian fallback.
+ * English visitors cannot read Russian, so an untranslated card would look broken; with no English posts
+ * the home-page blog block is hidden and the blog index shows its "coming soon" note.
+ * Uzbek keeps the Russian fallback (most Uzbek readers also read Russian); add "uz" here to make it strict too.
+ */
+export const STRICT_LIST_LOCALES: readonly Locale[] = ["en"];
+
+/** The posts to list for a language: all of them, or for a strict language only the translated ones. */
+export function postsForLocale<T extends Pick<PublicPost, "translations">>(posts: T[], locale: Locale): T[] {
+  return STRICT_LIST_LOCALES.includes(locale) ? posts.filter((p) => hasTranslation(p, locale)) : posts;
 }

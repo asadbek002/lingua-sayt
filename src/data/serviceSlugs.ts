@@ -20,6 +20,7 @@ export const serviceSlugs = [
   "tarjima-tashkent",
   "ingliz-tiliga-tarjima",
   "koreys-tiliga-tarjima",
+  "koreya-uchun-hujjatlar",
   "rus-tiliga-tarjima",
   "uzbek-tiliga-tarjima",
 ] as const;
