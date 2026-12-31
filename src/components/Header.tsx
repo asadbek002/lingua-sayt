@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Send, ChevronDown, Check, Phone } from "lucide-react";
+import { CONTACT_DOCK_HIDDEN } from "@/components/ContactButtons";
 import { company } from "@/data/company";
 import { useLocale } from "@/i18n/LocaleContext";
 import { locales, localeLabels, localeLongLabels, type Locale } from "@/i18n/config";
@@ -33,7 +34,6 @@ const SHORT_ORDER: Record<string, string> = { ru: "Заказать", uz: "Buyur
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { t, locale, setLocale } = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -68,13 +68,6 @@ export default function Header() {
     { label: t.nav.blog, href: "/blog" },
     { label: t.nav.contacts, href: anchor("contacts") },
   ];
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -123,14 +116,12 @@ export default function Header() {
     </div>
   );
 
-  const phone = company.phones[0]?.phone;
+  // Below lg the bottom contact bar carries "Call"; where that bar is hidden (order and payment pages) the header keeps a phone link.
+  const phone = CONTACT_DOCK_HIDDEN.test(pathname) ? company.phones[0]?.phone : undefined;
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-paper/95 backdrop-blur-sm border-b transition-colors ${
-        scrolled ? "border-rule" : "border-transparent"
-      }`}
-    >
+    // Solid paper with a hairline: page text must never show through the logo and menu while scrolling.
+    <header className="fixed top-0 left-0 right-0 z-50 bg-paper border-b border-rule">
       <div className="container">
         <div className="flex items-center justify-between gap-4 h-[var(--nav-height)]">
           <Link href={home} className="flex-shrink-0" aria-label="Lingua Translation" onClick={() => setMenuOpen(false)}>
@@ -162,7 +153,7 @@ export default function Header() {
               <a
                 href={`tel:${phone}`}
                 aria-label={t.contacts.call}
-                className="md:hidden flex w-11 h-11 items-center justify-center text-ink border border-rule rounded-pill active:bg-paper-3"
+                className="lg:hidden flex w-11 h-11 items-center justify-center text-ink border border-rule rounded-pill active:bg-paper-3"
               >
                 <Phone aria-hidden="true" className="w-[18px] h-[18px]" />
               </a>

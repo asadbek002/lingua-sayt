@@ -3,7 +3,6 @@ import { Golos_Text, Yeseva_One } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import { LocaleProvider } from "@/i18n/LocaleContext";
-import ChatWidget from "@/components/ChatWidget";
 import ContactButtons from "@/components/ContactButtons";
 import PageViewTracker from "@/components/PageViewTracker";
 
@@ -95,7 +94,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <PageViewTracker />
           <ContactButtons />
-          <ChatWidget />
         </LocaleProvider>
       </body>
     </html>
