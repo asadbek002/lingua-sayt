@@ -2,6 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const tibbiyHujjatlarTarjimasi: ServiceDef = {
   slug: "tibbiy-hujjatlar-tarjimasi",
+  formService: "medical",
   related: ["notarial-tarjima", "apostil", "metrka-tarjimasi"],
   copy: {
     ru: {

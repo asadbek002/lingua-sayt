@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { applicationSchema } from "@/lib/validations/applicationSchema";
+import { applicationSchema, applicationDefaults } from "@/lib/validations/applicationSchema";
+import { findServiceOption } from "@/data/serviceOptions";
 import { sendAllNotifications } from "@/lib/services/notificationService";
 import { storeUploadedFile } from "@/lib/utils/uploadedFile";
 import { checkRateLimit } from "@/lib/utils/rateLimit";
@@ -20,17 +21,21 @@ export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
 
+    const text = (key: string) => {
+      const v = formData.get(key);
+      return typeof v === "string" && v.trim() !== "" ? v : undefined;
+    };
     const rawData = {
-      fullName: formData.get("fullName") as string,
-      phone: formData.get("phone") as string,
-      city: formData.get("city") as string,
-      preferredMessenger: formData.get("preferredMessenger") as string,
-      messengerContact: (formData.get("messengerContact") as string) || undefined,
-      serviceType: formData.get("serviceType") as string,
-      sourceLanguage: (formData.get("sourceLanguage") as string) || undefined,
-      targetLanguage: (formData.get("targetLanguage") as string) || undefined,
-      urgency: formData.get("urgency") as string,
-      comment: (formData.get("comment") as string) || undefined,
+      fullName: text("fullName"),
+      phone: (formData.get("phone") as string) ?? "",
+      city: text("city"),
+      preferredMessenger: text("preferredMessenger"),
+      messengerContact: text("messengerContact"),
+      serviceType: (formData.get("serviceType") as string) ?? "",
+      sourceLanguage: text("sourceLanguage"),
+      targetLanguage: text("targetLanguage"),
+      urgency: text("urgency"),
+      comment: text("comment"),
     };
 
     const validation = applicationSchema.safeParse(rawData);
@@ -48,12 +53,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: stored.error }, { status: 400 });
     }
 
+    // The form sends a service option id; the stored value is its readable name (same as /buyurtma orders)
+    const service = findServiceOption(sanitizedData.serviceType)!;
+
     const application = await prisma.application.create({
       data: {
-        ...sanitizedData,
+        fullName: sanitizedData.fullName || applicationDefaults.fullName,
+        phone: sanitizedData.phone,
+        city: sanitizedData.city || applicationDefaults.city,
+        preferredMessenger: sanitizedData.preferredMessenger || applicationDefaults.preferredMessenger,
         messengerContact: sanitizedData.messengerContact || null,
+        serviceType: service.stored,
         sourceLanguage: sanitizedData.sourceLanguage || null,
         targetLanguage: sanitizedData.targetLanguage || null,
+        urgency: sanitizedData.urgency || applicationDefaults.urgency,
         comment: sanitizedData.comment || null,
         fileUrl: stored?.fileUrl ?? null,
         fileName: stored?.fileName ?? null,
@@ -74,6 +87,7 @@ export async function POST(req: NextRequest) {
       success: true,
       message: "Application submitted successfully",
       applicationId: application.id,
+      serviceType: application.serviceType,
     });
   } catch (err) {
     console.error("[API/applications] Error:", err);

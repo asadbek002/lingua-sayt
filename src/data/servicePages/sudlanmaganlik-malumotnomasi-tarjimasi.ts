@@ -2,6 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const sudlanmaganlikTarjimasi: ServiceDef = {
   "slug": "sudlanmaganlik-malumotnomasi-tarjimasi",
+  "priceItem": "criminal-record",
   "related": [
     "notarial-tarjima",
     "apostil",

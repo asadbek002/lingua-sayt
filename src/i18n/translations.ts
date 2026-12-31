@@ -40,7 +40,8 @@ export type TranslationSchema = {
   };
   form: {
     badge: string; title: string; subtitle: string;
-    section1: string; section2: string; section3: string; section4: string;
+    section1: string; section2: string;
+    more: string; optional: string;
     name: string; namePlaceholder: string;
     phone: string; phonePlaceholder: string;
     city: string; cityPlaceholder: string;
@@ -50,14 +51,14 @@ export type TranslationSchema = {
     sourceLanguage: string; sourceLangPlaceholder: string;
     targetLanguage: string; targetLangPlaceholder: string;
     urgency: string;
-    fileTitle: string; fileSubtitle: string; fileTooLarge: string;
-    commentPlaceholder: string;
+    fileTitle: string; fileSubtitle: string; fileTooLarge: string; fileHint: string; removeFile: string;
+    filePrivacy: string; filePrivacyLink: string;
+    comment: string; commentPlaceholder: string;
     submit: string; submitting: string; privacy: string;
     successTitle: string; successSubtitle: string; sendAnother: string;
     errorServer: string; errorConnection: string;
     cityOptions: SelectOption[];
     messengerOptions: SelectOption[];
-    serviceOptions: SelectOption[];
     urgencyOptions: SelectOption[];
     languageList: string[];
   };
@@ -154,26 +155,29 @@ const ru: TranslationSchema = {
   form: {
     badge: "Оставить заявку",
     title: "Отправьте заявку онлайн",
-    subtitle: "Заполните форму и мы свяжемся с вами в течение нескольких минут",
-    section1: "Контактные данные", section2: "Информация о переводе",
-    section3: "Документ", section4: "Комментарий",
-    name: "Имя клиента", namePlaceholder: "Ваше имя",
+    subtitle: "Достаточно телефона и фото документа. Ответим в течение 15 минут в рабочее время (09:00–19:00).",
+    section1: "Телефон и документ", section2: "Фото документа",
+    more: "Дополнительно (необязательно)", optional: "необязательно",
+    name: "Имя", namePlaceholder: "Как к вам обращаться",
     phone: "Номер телефона", phonePlaceholder: "+998 90 000 00 00",
     city: "Город", cityPlaceholder: "Выберите город",
     messenger: "Удобный способ связи", messengerPlaceholder: "Выберите способ",
     messengerContact: "Контакт в мессенджере", messengerContactPlaceholder: "@username или номер телефона",
-    service: "Услуга", servicePlaceholder: "Выберите услугу",
+    service: "Документ", servicePlaceholder: "Выберите документ",
     sourceLanguage: "Язык оригинала", sourceLangPlaceholder: "Выберите язык",
     targetLanguage: "Язык перевода", targetLangPlaceholder: "Выберите язык",
     urgency: "Срочность",
     fileTitle: "Загрузить фото или скан документа",
     fileSubtitle: "PDF, JPG, PNG, DOC, DOCX — до 15 МБ",
     fileTooLarge: "Файл слишком большой. Максимальный размер — 15 МБ.",
-    commentPlaceholder: "Дополнительная информация о документе или пожелания...",
+    removeFile: "Удалить файл",
+    fileHint: "По фото назовём точную цену и срок.",
+    filePrivacy: "Файлы видят только переводчики.", filePrivacyLink: "Конфиденциальность",
+    comment: "Комментарий", commentPlaceholder: "Дополнительная информация о документе или пожелания...",
     submit: "Отправить заявку", submitting: "Отправляем...",
     privacy: "Нажимая кнопку, вы соглашаетесь на обработку персональных данных",
     successTitle: "Спасибо! Заявка принята.",
-    successSubtitle: "Мы свяжемся с вами в ближайшее время.",
+    successSubtitle: "Ответим в течение 15 минут в рабочее время (09:00–19:00).",
     sendAnother: "Отправить ещё одну заявку",
     errorServer: "Произошла ошибка. Попробуйте ещё раз.",
     errorConnection: "Ошибка соединения. Проверьте интернет и попробуйте ещё раз.",
@@ -187,15 +191,6 @@ const ru: TranslationSchema = {
       { value: "WhatsApp", label: "WhatsApp" },
       { value: "KakaoTalk", label: "KakaoTalk" },
       { value: "Звонок", label: "Звонок" },
-    ],
-    serviceOptions: [
-      { value: "Notarial tarjima", label: "Нотариальный перевод" },
-      { value: "Apostil", label: "Апостиль" },
-      { value: "Diplom tarjimasi", label: "Перевод дипломов и аттестатов" },
-      { value: "Metrka tarjimasi", label: "Перевод свидетельств" },
-      { value: "Nikoh guvohnomasi tarjimasi", label: "Перевод свидетельства о браке" },
-      { value: "Tibbiy hujjatlar tarjimasi", label: "Медицинский перевод" },
-      { value: "Boshqa hujjat", label: "Другой документ" },
     ],
     urgencyOptions: [
       { value: "Не срочно", label: "Не срочно" },
@@ -335,26 +330,29 @@ const uz: TranslationSchema = {
   form: {
     badge: "Ariza qoldirish",
     title: "Onlayn ariza yuboring",
-    subtitle: "Formani to'ldiring va biz bir necha daqiqa ichida siz bilan bog'lanamiz",
-    section1: "Aloqa ma'lumotlari", section2: "Tarjima haqida ma'lumot",
-    section3: "Hujjat", section4: "Izoh",
-    name: "Mijoz ismi", namePlaceholder: "Ismingiz",
+    subtitle: "Telefon raqami va hujjat fotosi yetarli. Ish vaqtida (09:00–19:00) 15 daqiqa ichida javob beramiz.",
+    section1: "Telefon va hujjat", section2: "Hujjat fotosi",
+    more: "Qo'shimcha (ixtiyoriy)", optional: "ixtiyoriy",
+    name: "Ism", namePlaceholder: "Sizga qanday murojaat qilaylik",
     phone: "Telefon raqami", phonePlaceholder: "+998 90 000 00 00",
     city: "Shahar", cityPlaceholder: "Shaharni tanlang",
     messenger: "Qulay aloqa usuli", messengerPlaceholder: "Usulni tanlang",
     messengerContact: "Messenger kontakti", messengerContactPlaceholder: "@username yoki telefon raqami",
-    service: "Xizmat turi", servicePlaceholder: "Xizmatni tanlang",
+    service: "Hujjat", servicePlaceholder: "Hujjatni tanlang",
     sourceLanguage: "Asl hujjat tili", sourceLangPlaceholder: "Tilni tanlang",
     targetLanguage: "Tarjima tili", targetLangPlaceholder: "Tilni tanlang",
     urgency: "Shoshilinchlik",
     fileTitle: "Hujjat foto yoki skanini yuklang",
     fileSubtitle: "PDF, JPG, PNG, DOC, DOCX — 15 MBgacha",
     fileTooLarge: "Fayl juda katta. Maksimal hajm — 15 MB.",
-    commentPlaceholder: "Hujjat haqida qo'shimcha ma'lumot yoki istaklaringiz...",
+    removeFile: "Faylni o'chirish",
+    fileHint: "Foto bo'yicha aniq narx va muddatni aytamiz.",
+    filePrivacy: "Fayllarni faqat tarjimonlar ko'radi.", filePrivacyLink: "Maxfiylik",
+    comment: "Izoh", commentPlaceholder: "Hujjat haqida qo'shimcha ma'lumot yoki istaklaringiz...",
     submit: "Ariza yuborish", submitting: "Yuborilmoqda...",
     privacy: "Tugmani bosish orqali shaxsiy ma'lumotlarni qayta ishlashga rozilik bildirasiz",
     successTitle: "Rahmat! Ariza qabul qilindi.",
-    successSubtitle: "Tez orada siz bilan bog'lanamiz.",
+    successSubtitle: "Ish vaqtida (09:00–19:00) 15 daqiqa ichida javob beramiz.",
     sendAnother: "Yana ariza yuborish",
     errorServer: "Xatolik yuz berdi. Qayta urinib ko'ring.",
     errorConnection: "Ulanish xatosi. Internetni tekshirib, qayta urinib ko'ring.",
@@ -368,15 +366,6 @@ const uz: TranslationSchema = {
       { value: "WhatsApp", label: "WhatsApp" },
       { value: "KakaoTalk", label: "KakaoTalk" },
       { value: "Звонок", label: "Qo'ng'iroq" },
-    ],
-    serviceOptions: [
-      { value: "Notarial tarjima", label: "Notarial tarjima" },
-      { value: "Apostil", label: "Apostil" },
-      { value: "Diplom tarjimasi", label: "Diplom va attestat tarjimasi" },
-      { value: "Metrka tarjimasi", label: "Guvohnomalar tarjimasi" },
-      { value: "Nikoh guvohnomasi tarjimasi", label: "Nikoh guvohnomasi tarjimasi" },
-      { value: "Tibbiy hujjatlar tarjimasi", label: "Tibbiy hujjatlar tarjimasi" },
-      { value: "Boshqa hujjat", label: "Boshqa hujjat" },
     ],
     urgencyOptions: [
       { value: "Не срочно", label: "Shoshilinch emas" },
@@ -516,26 +505,29 @@ const en: TranslationSchema = {
   form: {
     badge: "Submit Request",
     title: "Submit Your Request Online",
-    subtitle: "Fill out the form and we will contact you within a few minutes",
-    section1: "Contact Details", section2: "Translation Information",
-    section3: "Document", section4: "Comment",
-    name: "Client Name", namePlaceholder: "Your name",
+    subtitle: "A phone number and a photo of the document are enough. We reply within 15 minutes during working hours (09:00–19:00).",
+    section1: "Phone and document", section2: "Photo of the document",
+    more: "More details (optional)", optional: "optional",
+    name: "Name", namePlaceholder: "How should we address you",
     phone: "Phone Number", phonePlaceholder: "+998 90 000 00 00",
     city: "City", cityPlaceholder: "Select city",
     messenger: "Preferred Contact Method", messengerPlaceholder: "Select method",
     messengerContact: "Messenger Contact", messengerContactPlaceholder: "@username or phone number",
-    service: "Service Type", servicePlaceholder: "Select service",
+    service: "Document", servicePlaceholder: "Select document",
     sourceLanguage: "Source Language", sourceLangPlaceholder: "Select language",
     targetLanguage: "Target Language", targetLangPlaceholder: "Select language",
     urgency: "Urgency",
     fileTitle: "Upload a photo or scan of the document",
     fileSubtitle: "PDF, JPG, PNG, DOC, DOCX — up to 15 MB",
     fileTooLarge: "File is too large. Maximum size is 15 MB.",
-    commentPlaceholder: "Additional information about the document or special requests...",
+    removeFile: "Remove file",
+    fileHint: "From the photo we can quote the exact price and turnaround.",
+    filePrivacy: "Only our translators see your files.", filePrivacyLink: "Privacy",
+    comment: "Comment", commentPlaceholder: "Additional information about the document or special requests...",
     submit: "Submit Request", submitting: "Submitting...",
     privacy: "By clicking the button you agree to the processing of personal data",
     successTitle: "Thank you! Your request has been submitted.",
-    successSubtitle: "We will contact you shortly.",
+    successSubtitle: "We reply within 15 minutes during working hours (09:00–19:00).",
     sendAnother: "Submit Another Request",
     errorServer: "An error occurred. Please try again.",
     errorConnection: "Connection error. Check your internet and try again.",
@@ -549,15 +541,6 @@ const en: TranslationSchema = {
       { value: "WhatsApp", label: "WhatsApp" },
       { value: "KakaoTalk", label: "KakaoTalk" },
       { value: "Звонок", label: "Phone Call" },
-    ],
-    serviceOptions: [
-      { value: "Notarial tarjima", label: "Notarized Translation" },
-      { value: "Apostil", label: "Apostille" },
-      { value: "Diplom tarjimasi", label: "Diploma and Certificate Translation" },
-      { value: "Metrka tarjimasi", label: "Certificate Translation" },
-      { value: "Nikoh guvohnomasi tarjimasi", label: "Marriage Certificate Translation" },
-      { value: "Tibbiy hujjatlar tarjimasi", label: "Medical Translation" },
-      { value: "Boshqa hujjat", label: "Other Document" },
     ],
     urgencyOptions: [
       { value: "Не срочно", label: "Not Urgent" },

@@ -2,6 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const diplomTarjimasi: ServiceDef = {
   slug: "diplom-tarjimasi",
+  priceItem: "diploma",
   related: ["notarial-tarjima", "apostil", "metrka-tarjimasi"],
   copy: {
     ru: {
