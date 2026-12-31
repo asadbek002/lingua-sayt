@@ -3,12 +3,20 @@
 import Link from "next/link";
 import { Calendar, ArrowLeft } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
-import { pickContent, type PublicPost } from "@/lib/blogLocale";
+import { hasTranslation, pickContent, STRICT_LIST_LOCALES, type PublicPost } from "@/lib/blogLocale";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+
+const RUSSIAN_ONLY = {
+  ru: "",
+  uz: "Bu maqola hozircha faqat rus tilida.",
+  en: "This article is available in Russian only.",
+} as const;
 
 export default function BlogPostView({ post }: { post: PublicPost }) {
   const { t, locale } = useLocale();
   const c = pickContent(post, locale);
+  // Opened from a direct link in a language the post has no version in: say so instead of silently showing Russian.
+  const untranslated = STRICT_LIST_LOCALES.includes(locale) && !hasTranslation(post, locale);
   useDocumentTitle(`${c.title} | Lingua Translation`);
 
   return (
@@ -31,7 +39,11 @@ export default function BlogPostView({ post }: { post: PublicPost }) {
           className="w-full h-auto rounded-2xl mb-8"
         />
 
-        <h1 className="text-3xl sm:text-4xl font-bold text-ink mb-4">{c.title}</h1>
+        {untranslated && (
+          <p className="small mb-4">{RUSSIAN_ONLY[locale]}</p>
+        )}
+
+        <h1 className="text-3xl sm:text-4xl font-bold text-ink mb-4" lang={untranslated ? "ru" : undefined}>{c.title}</h1>
 
         {post.publishedAt && (
           <div className="flex items-center gap-2 text-sm text-gray-500 mb-8">

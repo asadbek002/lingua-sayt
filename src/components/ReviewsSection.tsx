@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Star } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import type { PublicReviews } from "@/lib/services/publicReviewsService";
+import ClientStories from "./ClientStories";
 
 const TEXT = {
   ru: {
@@ -77,7 +78,7 @@ export default function ReviewsSection({ data }: { data: PublicReviews }) {
     <section id="reviews" className="py-16 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-accent text-sm font-semibold uppercase tracking-wider">{t.badge}</span>
+          <p className="small">{t.badge}</p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-ink">{t.title}</h2>
           {data.averageRating && (
             <div className="mt-4 flex items-center justify-center gap-3 flex-wrap">
@@ -140,12 +141,14 @@ export default function ReviewsSection({ data }: { data: PublicReviews }) {
             <button
               type="button"
               onClick={() => setVisible((v) => v + PAGE_SIZE * 2)}
-              className="px-6 py-3 text-sm font-semibold text-white bg-accent rounded-xl hover:bg-[#a51830] transition-colors"
+              className="px-6 py-3 text-sm font-semibold text-white bg-accent rounded-xl hover:bg-accent-hover transition-colors"
             >
               {t.showMore} (+{Math.min(PAGE_SIZE * 2, filtered.length - shown.length)})
             </button>
           </div>
         )}
+
+        <ClientStories />
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           {links.map((o) => (
