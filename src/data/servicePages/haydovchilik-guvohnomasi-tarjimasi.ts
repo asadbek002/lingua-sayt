@@ -2,6 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const haydovchilikTarjimasi: ServiceDef = {
   "slug": "haydovchilik-guvohnomasi-tarjimasi",
+  "priceItem": "driver-license",
   "related": [
     "notarial-tarjima",
     "pasport-tarjimasi",

@@ -2,6 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const apostil: ServiceDef = {
   slug: "apostil",
+  formService: "apostille",
   related: ["apostil-diplom", "apostil-namangan", "apostil-tashkent", "notarial-tarjima", "diplom-tarjimasi", "sudlanmaganlik-malumotnomasi-tarjimasi"],
   copy: {
     ru: {

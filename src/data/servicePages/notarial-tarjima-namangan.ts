@@ -2,6 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const notarialTarjimaNamangan: ServiceDef = {
   "slug": "notarial-tarjima-namangan",
+  "formService": "notarial",
   "related": ["tarjima-narxlari", "tarjima-namangan", "apostil-namangan", "notarial-tarjima", "diplom-tarjimasi", "notarial-tarjima-toshkent", "onlayn-notarial-tarjima"],
   "copy": {
     "ru": {

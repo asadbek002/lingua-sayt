@@ -2,6 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const pasportTarjimasi: ServiceDef = {
   "slug": "pasport-tarjimasi",
+  "formService": "passport",
   "related": [
     "notarial-tarjima",
     "notarial-tarjima-toshkent",

@@ -9,13 +9,17 @@ import { getServiceDef, serviceLabel } from "@/data/servicePages";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/jsonLd";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { priceList } from "@/data/priceList";
+import { priceList, orderableItems } from "@/data/priceList";
 
 const UI = {
   ru: { prices: "Прайс-лист", doc: "Документ", price: "Цена", term: "Срок", order: "Заказать онлайн", home: "Главная", cta: "Оставить заявку", call: "Позвонить", benefits: "Преимущества", faq: "Часто задаваемые вопросы", other: "Другие услуги" },
   uz: { prices: "Narxlar ro'yxati", doc: "Hujjat", price: "Narx", term: "Muddat", order: "Onlayn buyurtma", home: "Bosh sahifa", cta: "Ariza qoldirish", call: "Qo'ng'iroq", benefits: "Afzalliklar", faq: "Ko'p so'raladigan savollar", other: "Boshqa xizmatlar" },
   en: { prices: "Price list", doc: "Document", price: "Price", term: "Turnaround", order: "Order online", home: "Home", cta: "Send a request", call: "Call", benefits: "Benefits", faq: "Frequently asked questions", other: "Other services" },
 } as const;
+
+/** The online-order page promises ordering and paying online, so its primary button says so. */
+const ORDER_AND_PAY = { ru: "Заказать и оплатить онлайн", uz: "Onlayn buyurtma va to'lov", en: "Order and pay online" } as const;
+const ORDER_AND_PAY_SLUGS = ["onlayn-notarial-tarjima"];
 
 function formatPrice(price: string, lang: Locale) {
   return lang === "ru" ? price.replace("so'm", "сум") : lang === "en" ? price.replace("so'm", "UZS") : price;
@@ -38,6 +42,9 @@ export default function ServicePage({ slug, lang }: { slug: string; lang: Locale
   ];
 
   const phone = company.offices[0]?.phone;
+  const priceItem = orderableItems.some((i) => i.id === def.priceItem) ? def.priceItem : undefined;
+  const orderHref = priceItem ? `/buyurtma?item=${priceItem}` : "/buyurtma";
+  const orderLabel = ORDER_AND_PAY_SLUGS.includes(slug) ? ORDER_AND_PAY[lang] : ui.order;
 
   return (
     <>
@@ -67,8 +74,8 @@ export default function ServicePage({ slug, lang }: { slug: string; lang: Locale
                 <h1 className="text-ink !text-[clamp(2.25rem,3.6vw+1rem,4.25rem)]">{copy.h1}</h1>
                 <p className="lead mt-6 text-ink-2">{copy.intro}</p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-                  <Link href="/buyurtma" className="btn">
-                    {ui.order}
+                  <Link href={orderHref} className="btn">
+                    {orderLabel}
                   </Link>
                   <a href="#application" className="btn--plain">
                     {ui.cta}
@@ -137,14 +144,14 @@ export default function ServicePage({ slug, lang }: { slug: string; lang: Locale
                   ))}
                 </tbody>
               </table>
-              <Link href="/buyurtma" className="btn mt-10">
-                {ui.order}
+              <Link href={orderHref} className="btn mt-10">
+                {orderLabel}
               </Link>
             </div>
           </section>
         )}
 
-        <ContactForm />
+        <ContactForm defaultService={def.formService ?? def.priceItem} />
 
         {/* FAQ */}
         <section className="py-[var(--section-gap-s)]">

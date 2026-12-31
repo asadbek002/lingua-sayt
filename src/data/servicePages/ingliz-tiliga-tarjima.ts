@@ -2,6 +2,7 @@ import type { ServiceDef } from "./types";
 
 export const inglizTiligaTarjima: ServiceDef = {
   slug: "ingliz-tiliga-tarjima",
+  priceItem: "english",
   related: ["koreys-tiliga-tarjima", "rus-tiliga-tarjima", "notarial-tarjima", "pasport-tarjimasi", "uzbek-tiliga-tarjima"],
   copy: {
     ru: {
