@@ -66,6 +66,7 @@ export type TranslationSchema = {
     namangan: string; tashkent: string;
     call: string; map: string; telegram: string; hours: string;
     generalContacts: string;
+    address: string; landmark: string; route: string; entrance: string;
   };
   benefits: {
     badge: string; title: string; items: string[];
@@ -210,6 +211,7 @@ const ru: TranslationSchema = {
     namangan: "Офис Наманган", tashkent: "Офис Ташкент",
     call: "Позвонить", map: "Открыть на карте", telegram: "Написать в Telegram",
     hours: "График работы", generalContacts: "Общие контакты",
+    address: "Адрес", landmark: "Ориентир", route: "Маршрут", entrance: "Вход в офис",
   },
   benefits: {
     badge: "Наши преимущества", title: "Почему выбирают нас",
@@ -390,6 +392,7 @@ const uz: TranslationSchema = {
     namangan: "Namangan ofisi", tashkent: "Toshkent ofisi",
     call: "Qo'ng'iroq qilish", map: "Xaritada ochish", telegram: "Telegram orqali yozish",
     hours: "Ish vaqti", generalContacts: "Umumiy aloqa",
+    address: "Manzil", landmark: "Mo'ljal", route: "Yo'nalish", entrance: "Ofisga kirish",
   },
   benefits: {
     badge: "Afzalliklarimiz", title: "Nima uchun bizni tanlashadi",
@@ -570,6 +573,7 @@ const en: TranslationSchema = {
     namangan: "Namangan Office", tashkent: "Tashkent Office",
     call: "Call", map: "Open Map", telegram: "Message on Telegram",
     hours: "Working Hours", generalContacts: "General Contacts",
+    address: "Address", landmark: "Landmark", route: "Directions", entrance: "Office entrance",
   },
   benefits: {
     badge: "Our Advantages", title: "Why Choose Us",

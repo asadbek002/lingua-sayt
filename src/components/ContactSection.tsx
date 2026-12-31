@@ -1,12 +1,12 @@
 "use client";
 
-import { Phone, MapPin, Send } from "lucide-react";
-import { company } from "@/data/company";
+import { Phone, MapPin, Send, Navigation } from "lucide-react";
+import { company, directionsUrl } from "@/data/company";
 import { formatPhone } from "@/lib/utils/formatPhone";
 import { useLocale } from "@/i18n/LocaleContext";
 
 export default function ContactSection() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const officeLabels = [t.contacts.namangan, t.contacts.tashkent];
 
   return (
@@ -21,24 +21,50 @@ export default function ContactSection() {
           {company.offices.map((office, idx) => (
             <div key={office.city} className="rule-top pt-6">
               <h3 className="text-ink">{officeLabels[idx] ?? office.label}</h3>
-              <a href={`tel:${office.phone}`} className="mt-4 block font-display text-[clamp(1.75rem,2vw+1rem,2.75rem)] leading-tight text-ink hover:text-accent transition-colors num">
+              <address className="mt-4 not-italic">
+                <span className="block small">{t.contacts.address}</span>
+                <span className="mt-1 block text-lg font-medium text-ink">{office.address[locale] ?? office.address.ru}</span>
+                {office.landmark && (
+                  <span className="mt-2 block text-ink-2">
+                    <span className="text-muted">{t.contacts.landmark}: </span>
+                    {office.landmark[locale] ?? office.landmark.ru}
+                  </span>
+                )}
+              </address>
+              <a href={`tel:${office.phone}`} className="mt-5 block font-display text-[clamp(1.75rem,2vw+1rem,2.75rem)] leading-tight text-ink hover:text-accent transition-colors num">
                 {formatPhone(office.phone)}
               </a>
               <p className="mt-2 text-ink-2">{company.workingHours}</p>
+              {office.entrancePhoto && (
+                <figure className="mt-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a plain photo from /public, no sizing pipeline needed */}
+                  <img
+                    src={office.entrancePhoto}
+                    alt={`${t.contacts.entrance}: ${officeLabels[idx] ?? office.label}, ${office.address[locale] ?? office.address.ru}`}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover border border-rule"
+                  />
+                  <figcaption className="mt-2 small">{t.contacts.entrance}</figcaption>
+                </figure>
+              )}
               <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <a href={`tel:${office.phone}`} className="btn">
                   <Phone aria-hidden="true" className="w-4 h-4" />
                   {t.contacts.call}
                 </a>
-                <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className="btn--plain">
-                  <MapPin aria-hidden="true" className="w-4 h-4" />
-                  {t.contacts.map}
+                <a href={directionsUrl(office)} target="_blank" rel="noopener noreferrer" className="btn--plain">
+                  <Navigation aria-hidden="true" className="w-4 h-4" />
+                  {t.contacts.route}
                 </a>
                 <a href={company.socialLinks.telegram} target="_blank" rel="noopener noreferrer" className="btn--plain !text-telegram">
                   <Send aria-hidden="true" className="w-4 h-4" />
                   Telegram
                 </a>
               </div>
+              <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 min-h-11 small link">
+                <MapPin aria-hidden="true" className="w-3.5 h-3.5" />
+                {t.contacts.map}
+              </a>
             </div>
           ))}
         </div>
