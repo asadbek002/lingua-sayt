@@ -18,8 +18,8 @@
   --color-accent-ink: oklch(99.6% 0 0);
   --color-accent-wash: oklch(93% 0.035 35);
   --color-focus: oklch(53.1% 0.197 19.5);
-  --color-gold: oklch(62% 0.16 22);
-  --color-gold-2: oklch(80% 0.1 20);
+  --color-gold: oklch(80% 0.02 260);
+  --color-gold-2: oklch(86% 0.03 255);
   --color-slot: var(--color-gold);
   --color-error: oklch(50% 0.19 25);
   --color-success: oklch(45% 0.11 150);
