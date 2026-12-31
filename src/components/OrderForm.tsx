@@ -208,7 +208,7 @@ export default function OrderForm({ initialItem }: { initialItem?: string }) {
     <section className="pt-[calc(var(--nav-height)+2.5rem)] lg:pt-[calc(var(--nav-height)+4rem)] pb-32 lg:pb-20 bg-paper">
       <div className="container">
         <div className="max-w-2xl mb-8 lg:mb-10">
-          <h1 className="text-ink">{t.title}</h1>
+          <h1 className="text-ink !text-[clamp(2rem,2.4vw+1rem,3.25rem)] !max-w-[22ch]">{t.title}</h1>
           <p className="lead mt-4 text-ink-2">{t.subtitle}</p>
         </div>
 

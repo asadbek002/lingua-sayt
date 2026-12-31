@@ -48,7 +48,7 @@ export default function ContactSection() {
                 </figure>
               )}
               <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <a href={`tel:${office.phone}`} className="btn">
+                <a href={`tel:${office.phone}`} className="btn btn--ink">
                   <Phone aria-hidden="true" className="w-4 h-4" />
                   {t.contacts.call}
                 </a>

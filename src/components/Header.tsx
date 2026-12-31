@@ -158,7 +158,7 @@ export default function Header() {
                 <Phone aria-hidden="true" className="w-[18px] h-[18px]" />
               </a>
             )}
-            <Link href="/buyurtma" className="btn !min-h-11 !px-4 sm:!px-5 text-[15px]">
+            <Link href="/buyurtma" className={`btn !min-h-11 !px-4 sm:!px-5 text-[15px] ${phone ? "" : "!hidden lg:!inline-flex"}`}>
               <span className="sm:hidden">{SHORT_ORDER[locale] ?? SHORT_ORDER.ru}</span>
               <span className="hidden sm:inline">{t.nav.order}</span>
             </Link>
