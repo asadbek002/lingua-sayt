@@ -6,17 +6,17 @@ import { company } from "@/data/company";
 const TEXT = {
   ru: [
     { title: "Бесплатная правка", text: "Если вы нашли ошибку в переводе, мы исправим её бесплатно." },
-    { title: "Ответ за 15 минут", text: `Отвечаем на заявки и сообщения в течение 15 минут в рабочее время (${company.workingHours}).` },
+    { title: "Ответ за 15 минут", text: `Ответим в течение 15 минут в рабочее время (${company.workingHours}).` },
     { title: "Конфиденциальность", text: "Ваши документы не передаются третьим лицам." },
   ],
   uz: [
     { title: "Bepul tuzatish", text: "Tarjimada xato topsangiz, uni bepul tuzatamiz." },
-    { title: "15 daqiqada javob", text: `Ish vaqtida (${company.workingHours}) ariza va xabarlarga 15 daqiqa ichida javob beramiz.` },
+    { title: "15 daqiqada javob", text: `Ish vaqtida (${company.workingHours}) 15 daqiqa ichida javob beramiz.` },
     { title: "Maxfiylik", text: "Hujjatlaringiz uchinchi shaxslarga berilmaydi." },
   ],
   en: [
     { title: "Free corrections", text: "If you find a mistake in the translation, we will fix it for free." },
-    { title: "Reply within 15 minutes", text: `We answer requests and messages within 15 minutes during working hours (${company.workingHours}).` },
+    { title: "Reply within 15 minutes", text: `We reply within 15 minutes during working hours (${company.workingHours}).` },
     { title: "Confidentiality", text: "Your documents are never shared with third parties." },
   ],
 } as const;

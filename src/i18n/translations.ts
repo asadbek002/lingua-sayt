@@ -112,8 +112,8 @@ const ru: TranslationSchema = {
   },
   hero: {
     badge: "Lingua Translation",
-    title: "Бюро переводов в Намангане и Ташкенте",
-    subtitle: "Нотариальный перевод и апостиль документов. Заказ и оплата онлайн.",
+    title: "Документы для Кореи и других стран под ключ",
+    subtitle: "Нотариальный перевод и апостиль в Намангане и Ташкенте — в офисе или онлайн по фото документа.",
     primaryButton: "Оставить заявку",
     telegramButton: "Написать в Telegram",
     officesButton: "Посмотреть офисы",
@@ -147,7 +147,7 @@ const ru: TranslationSchema = {
     regularClients: "Обычные клиенты", partners: "Партнёры",
     price: "Цена", secondCopy: "2 экземпляра", duration: "Срок готовности", tbd: "Уточняется",
     note: "Примечание: сроки готовности документов для апостиля могут изменяться в зависимости от работы министерств и государственных органов.",
-    exactPrice: "Точная стоимость зависит от объёма и сложности документа",
+    exactPrice: "Точная стоимость зависит от объёма и сложности документа. Чтобы начать, достаточно фото документа.",
     askPriceBtn: "Узнать точную цену", orderBtn: "Заказать", orderOnline: "Заказать и оплатить онлайн",
     categoryLabels: { tarjima: "Перевод", additional: "Дополнительные услуги" },
   },
@@ -240,7 +240,7 @@ const ru: TranslationSchema = {
   process: {
     badge: "Как это работает", title: "Как мы работаем",
     subtitle: "Простой и понятный процесс от заявки до получения готового перевода",
-    startNow: "Начать прямо сейчас",
+    startNow: "Отправить фото документа",
     steps: [
       { title: "Вы отправляете документ", description: "Клиент отправляет фото или скан документа через сайт или мессенджер." },
       { title: "Мы оцениваем стоимость и срок", description: "Менеджер проверяет документ и сообщает точную цену и сроки." },
@@ -293,8 +293,8 @@ const uz: TranslationSchema = {
   },
   hero: {
     badge: "Lingua Translation",
-    title: "Namangan va Toshkentda tarjima byurosi",
-    subtitle: "Hujjatlarni notarial tarjima va apostil. Onlayn buyurtma va to'lov.",
+    title: "Koreya va boshqa davlatlar uchun hujjatlar — to'liq tayyorlab beramiz",
+    subtitle: "Namangan va Toshkentda notarial tarjima va apostil — ofisda yoki hujjat rasmi orqali onlayn.",
     primaryButton: "Ariza qoldirish",
     telegramButton: "Telegram orqali yozish",
     officesButton: "Ofislarni ko'rish",
@@ -328,7 +328,7 @@ const uz: TranslationSchema = {
     regularClients: "Oddiy mijozlar", partners: "Hamkorlar",
     price: "Narx", secondCopy: "2 nusxa", duration: "Tayyor bo'lish muddati", tbd: "Aniqlanadi",
     note: "Eslatma: Apostil qilinadigan hujjatlar tayyor bo'lish muddati vazirliklar ish faoliyatiga qarab o'zgarishi mumkin.",
-    exactPrice: "Aniq narx hujjat hajmi va murakkabligiga qarab belgilanadi",
+    exactPrice: "Aniq narx hujjat hajmi va murakkabligiga qarab belgilanadi. Boshlash uchun hujjat rasmi yetarli.",
     askPriceBtn: "Aniq narxni bilish", orderBtn: "Buyurtma berish", orderOnline: "Buyurtma berish va onlayn to'lash",
     categoryLabels: { tarjima: "Tarjima", additional: "Qo'shimcha xizmatlar" },
   },
@@ -421,7 +421,7 @@ const uz: TranslationSchema = {
   process: {
     badge: "Qanday ishlaydi", title: "Ish jarayoni",
     subtitle: "Arizadan tayyor tarjimani olishgacha oddiy va tushunarli jarayon",
-    startNow: "Hoziroq boshlash",
+    startNow: "Hujjat rasmini yuborish",
     steps: [
       { title: "Hujjatni yuboring", description: "Mijoz sayt yoki messenger orqali hujjat foto yoki skanini yuboradi." },
       { title: "Narx va muddatni baholaymiz", description: "Menejer hujjatni tekshirib, aniq narx va muddatni bildiradi." },
@@ -474,8 +474,8 @@ const en: TranslationSchema = {
   },
   hero: {
     badge: "Lingua Translation",
-    title: "Translation agency in Namangan and Tashkent",
-    subtitle: "Notarized translation and apostille, ordered and paid online.",
+    title: "Documents for Korea and other countries, done for you",
+    subtitle: "Notarized translation and apostille in Namangan and Tashkent — at the office or online from a photo of your document.",
     primaryButton: "Submit Request",
     telegramButton: "Message on Telegram",
     officesButton: "View Offices",
@@ -509,7 +509,7 @@ const en: TranslationSchema = {
     regularClients: "Regular Clients", partners: "Partners",
     price: "Price", secondCopy: "2 copies", duration: "Processing Time", tbd: "To be clarified",
     note: "Note: The processing time for apostilled documents may vary depending on the work schedule of ministries and government authorities.",
-    exactPrice: "Exact price depends on the volume and complexity of the document",
+    exactPrice: "Exact price depends on the volume and complexity of the document. A photo of the document is enough to start.",
     askPriceBtn: "Get Exact Price", orderBtn: "Order", orderOnline: "Order and pay online",
     categoryLabels: { tarjima: "Translation", additional: "Additional Services" },
   },
@@ -602,7 +602,7 @@ const en: TranslationSchema = {
   process: {
     badge: "How It Works", title: "How We Work",
     subtitle: "A simple and clear process from application to receiving your completed translation",
-    startNow: "Start Now",
+    startNow: "Send a photo of your document",
     steps: [
       { title: "You Send Your Document", description: "The client sends a photo or scan of the document via the website or messenger." },
       { title: "We Assess the Cost and Timeline", description: "Our manager reviews the document and provides the exact price and timeline." },

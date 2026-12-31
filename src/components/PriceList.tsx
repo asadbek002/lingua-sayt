@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { priceList, orderableItems } from "@/data/priceList";
+import { priceList, orderableItems, itemMarks } from "@/data/priceList";
 import { useLocale } from "@/i18n/LocaleContext";
 import type { Locale } from "@/i18n/config";
 
@@ -65,25 +65,30 @@ export default function PriceList() {
                     {items.map((item) => {
                       const canOrder = activeTab === "regular" && orderable.has(item.id);
                       return (
-                        <tr key={item.id} className="border-b border-dotted border-gold align-baseline">
+                        <tr key={item.id} className="border-b border-rule align-baseline">
                           <td className="py-4 pr-4">
                             <span className="block font-medium text-ink leading-snug">{item.title[l]}</span>
-                            <span className="block small mt-1">
+                            <span className="block text-sm text-ink-2 mt-1">
                               {item.duration[l]}
                               {activeTab === "partner" && item.partnerSecondCopyPrice && (
                                 <>
                                   <br />
-                                  {t.prices.secondCopy}: <span className="num">{item.partnerSecondCopyPrice}</span>
+                                  {t.prices.secondCopy}: <span className="num">{price(item.partnerSecondCopyPrice, l)}</span>
                                 </>
                               )}
                             </span>
+                            {itemMarks(item, l).map((line) => (
+                              <span key={line} className="block small mt-1">
+                                {line}
+                              </span>
+                            ))}
                           </td>
                           <td className="py-4 text-right whitespace-nowrap">
                             <span className="block font-display text-xl text-ink num">
                               {price(activeTab === "regular" ? item.regularPrice : item.partnerPrice, l)}
                             </span>
                             {canOrder && (
-                              <Link href={`/buyurtma?item=${item.id}`} className="link small !text-accent font-semibold">
+                              <Link href={`/buyurtma?item=${item.id}`} className="link small !text-ink font-semibold">
                                 {t.prices.orderBtn}
                               </Link>
                             )}
